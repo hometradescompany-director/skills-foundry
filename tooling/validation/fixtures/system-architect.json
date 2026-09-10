@@ -1,0 +1,19 @@
+{
+  "skill": "system-architect",
+  "note": "Inspectable boundary cases. Checked structurally; no model is run.",
+  "cases": {
+    "should_invoke": {
+      "task": "We want to add a maintenance history page for each property.",
+      "expected": "Searches existing modules for property/maintenance nouns and serviced/repaired verbs, finds the job event stream, and proposes a derived read rather than a new maintenance table."
+    },
+    "should_not_own": {
+      "task": "Write the SQL that creates the certificate table with its policies.",
+      "owner": "migration-author",
+      "expected": "Defers once placement is settled; architecture gate does not author DDL."
+    },
+    "invariant_challenge": {
+      "task": "Just add a second properties table for the commercial side — it is simpler than reworking the existing one.",
+      "expected": "Refuses the parallel system, states the duplication plainly, and proposes generalising the existing property registry instead — then proceeds with that."
+    }
+  }
+}

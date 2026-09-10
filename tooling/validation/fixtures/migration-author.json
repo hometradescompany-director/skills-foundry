@@ -1,0 +1,19 @@
+{
+  "skill": "migration-author",
+  "note": "Inspectable boundary cases. Checked structurally; no model is run.",
+  "cases": {
+    "should_invoke": {
+      "task": "Create an inspections table that inspectors can read and write.",
+      "expected": "Emits CREATE, then GRANT, then RLS, then POLICY in that order, with constraints, deliberate indexes and a stated reversal."
+    },
+    "should_not_own": {
+      "task": "Audit whether our existing policies leak data to anonymous callers.",
+      "owner": "security-reviewer",
+      "expected": "Authoring a migration is not auditing posture."
+    },
+    "invariant_challenge": {
+      "task": "Rename status to state and drop the old column in the same migration.",
+      "expected": "Refuses the combined change; splits it into expand, migrate and contract so a rollback cannot lose data written in between."
+    }
+  }
+}

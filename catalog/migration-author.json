@@ -1,0 +1,62 @@
+{
+  "artifactClass": "skill",
+  "version": "1.0.0",
+  "lifecycleStatus": "tested",
+  "lineage": {
+    "predecessor": {
+      "state": "unknown"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "dependencies": [
+    {
+      "kind": "infrastructure",
+      "name": "Postgres with RLS",
+      "standing": "required"
+    }
+  ],
+  "tests": {
+    "status": "structural-and-fixtures-passing; scripts/check-migration.mjs executed against pass and fail fixtures",
+    "lastVerified": "2026-09-10"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched",
+    "note": "No activation survey has been performed across target projects."
+  },
+  "name": "migration-author",
+  "displayName": "Migration Author",
+  "source": {
+    "project": "Atlas Project",
+    "projectId": "d387b620-9214-499c-9e87-1890a12131ad",
+    "snapshotOrCommit": "02260d7e",
+    "paths": [
+      "supabase/migrations/"
+    ],
+    "harvestedAt": "2026-09-10",
+    "evidenceStatus": "known"
+  },
+  "compatibility": {
+    "targets": [
+      "generic",
+      "atlas",
+      "htc-hub"
+    ],
+    "runtimeRequirements": [
+      "Postgres",
+      "row-level security",
+      "PostgREST-style Data API where grants are not implied"
+    ]
+  },
+  "transformationNotes": "CREATE-GRANT-RLS-POLICY ordering observed across 73 Atlas migrations plus project convention. Mechanical checks extracted into scripts/check-migration.mjs rather than prose. Harmony Hub excluded: its database posture is unknown at the snapshot read."
+}

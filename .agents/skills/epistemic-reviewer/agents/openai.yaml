@@ -1,0 +1,12 @@
+display_name: Epistemic Reviewer
+summary: Checks that a claim's evidence actually supports it — unknown stays unknown, plans and renders prove nothing, misses are not absence.
+category: review
+artifact_class: skill
+when_to_use:
+  - Reporting work as complete
+  - A plan, diff or rendered screen is being treated as proof of behaviour
+  - A search returned nothing and absence is about to be claimed
+  - Two sources disagree
+when_not_to_use:
+  - Recording the origin of data in a system (use Provenance Guardian)
+  - Auditing security posture (use Security Reviewer)

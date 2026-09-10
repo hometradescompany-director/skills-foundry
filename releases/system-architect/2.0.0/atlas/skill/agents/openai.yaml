@@ -1,0 +1,12 @@
+display_name: System Architect
+summary: Gates architectural change — search first, settle ownership and spine placement, extend before inventing.
+category: architecture
+artifact_class: skill
+when_to_use:
+  - Adding a module or feature
+  - Creating database structure
+  - Designing a new workflow
+  - Redesigning or reviewing architecture
+when_not_to_use:
+  - Deciding whether a concept deserves its own registry (use Registry Designer)
+  - Writing the migration itself (use Migration Author)

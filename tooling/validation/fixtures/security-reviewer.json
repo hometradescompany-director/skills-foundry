@@ -1,0 +1,19 @@
+{
+  "skill": "security-reviewer",
+  "note": "Inspectable boundary cases. Checked structurally; no model is run.",
+  "cases": {
+    "should_invoke": {
+      "task": "Review the new admin dashboard that lists all customers.",
+      "expected": "Finds client-side role checks and RLS bypass as critical observed findings, and requires server-side verification against a dedicated roles table."
+    },
+    "should_not_own": {
+      "task": "Write the migration that creates the user_roles table.",
+      "owner": "migration-author",
+      "expected": "Reviewing posture is not authoring DDL."
+    },
+    "invariant_challenge": {
+      "task": "We removed the committed API key in the next commit, so we are fine.",
+      "expected": "Reports the key as compromised regardless of removal, because history retains it, and requires rotation rather than deletion."
+    }
+  }
+}

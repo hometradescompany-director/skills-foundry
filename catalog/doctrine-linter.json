@@ -1,0 +1,57 @@
+{
+  "artifactClass": "tooling",
+  "version": "1.0.0",
+  "lifecycleStatus": "tested",
+  "lineage": {
+    "predecessor": {
+      "state": "unknown"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "dependencies": [],
+  "tests": {
+    "status": "executed against pass and fail fixtures",
+    "lastVerified": "2026-09-10"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched",
+    "note": "No activation survey has been performed across target projects."
+  },
+  "name": "doctrine-linter",
+  "displayName": "Doctrine Linter",
+  "source": {
+    "project": "Skills Foundry",
+    "projectId": "self",
+    "snapshotOrCommit": {
+      "state": "unknown"
+    },
+    "paths": [
+      "tooling/doctrine-linter/"
+    ],
+    "harvestedAt": "2026-09-10",
+    "evidenceStatus": "known"
+  },
+  "compatibility": {
+    "targets": [
+      "generic",
+      "atlas",
+      "htc-hub",
+      "harmony-hub"
+    ],
+    "runtimeRequirements": [
+      "Node 18+"
+    ]
+  },
+  "transformationNotes": "Built as tooling, not as a plugin. Absorbed the mechanical half of the proposed entity-normalizer. Reports heuristics with evidence standing; does not claim to prove architectural truth."
+}

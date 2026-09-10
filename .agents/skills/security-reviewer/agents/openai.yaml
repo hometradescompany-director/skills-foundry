@@ -1,0 +1,12 @@
+display_name: Security Reviewer
+summary: Reviews authorisation, data exposure and trust boundaries — RLS, grants, role tables, secrets, least privilege, dangerous defaults.
+category: review
+artifact_class: skill
+when_to_use:
+  - Adding tables, policies, roles or auth
+  - Handling secrets, credentials or environment variables
+  - Adding an API endpoint or webhook
+  - Before shipping anything touching user data
+when_not_to_use:
+  - Writing the migration itself (use Migration Author)
+  - Judging whether a non-security claim is supported (use Epistemic Reviewer)

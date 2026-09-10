@@ -1,0 +1,12 @@
+display_name: Knowledge Capture
+summary: Converts solved problems into searchable, evidence-linked, teachable institutional knowledge that survives the person who learned it.
+category: stewardship
+artifact_class: skill
+when_to_use:
+  - After a non-obvious debugging session or an incident
+  - A hard decision was made and the reasoning would otherwise be lost
+  - A competency exists in only one person's head
+  - Recording demonstrated capability rather than tenure
+when_not_to_use:
+  - Harvesting reusable competencies out of a codebase (use Skill Harvester)
+  - The content restates what the code or public docs already say clearly

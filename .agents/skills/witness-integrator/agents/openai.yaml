@@ -1,0 +1,17 @@
+display_name: Witness Integrator
+summary: Integrates the Witness tamper-evident capture protocol into a new surface without breaking chain integrity or overstating what it proves.
+category: evidence
+artifact_class: skill
+artifact_portability: project-specific
+requires:
+  - Witness protocol, core, storage adapter and SDK present in the target project
+incompatible_targets:
+  - generic
+  - harmony-hub
+  - htc-hub
+when_to_use:
+  - Adding tamper-evident capture to a surface in a Witness-equipped project
+  - Reviewing an existing Witness integration for chain or verification defects
+when_not_to_use:
+  - The project has no Witness installation - use Provenance Guardian
+  - The need is ordinary document provenance rather than tamper-evidence

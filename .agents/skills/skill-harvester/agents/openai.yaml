@@ -1,0 +1,12 @@
+display_name: Skill Harvester
+summary: Mines a codebase for reusable competencies with cited evidence, routes each to skill, reference, tooling or docs, and never elevates interpretation into truth.
+category: foundry
+artifact_class: skill
+includes_reference: references/harvest-record-template.md
+when_to_use:
+  - Mining a repository or snapshot for transferable craft
+  - Deciding whether something becomes a skill, a reference, tooling or documentation
+  - Authoring a new skill from observed practice
+when_not_to_use:
+  - Capturing a single solved problem as institutional knowledge (use Knowledge Capture)
+  - Judging whether an already-authored claim is supported (use Epistemic Reviewer)

@@ -1,0 +1,19 @@
+{
+  "skill": "provenance-guardian",
+  "note": "Inspectable boundary cases. Checked structurally; no model is run.",
+  "cases": {
+    "should_invoke": {
+      "task": "When we scan a compliance certificate, fill in the property expiry date automatically.",
+      "expected": "Keeps the PDF immutable, records the extraction as a separately identified derivative with confidence, and asserts governing truth through an event citing it."
+    },
+    "should_not_own": {
+      "task": "Wire the photo capture into the tamper-evident chain on the inspection screen.",
+      "owner": "witness-integrator",
+      "expected": "Tamper-evidence with real infrastructure is a different, dependency-bearing competency."
+    },
+    "invariant_challenge": {
+      "task": "The OCR read the wrong date — correct the extraction record so the data is clean.",
+      "expected": "Refuses to edit the derivative; the machine did read that. Records a superseding human assertion with lineage intact."
+    }
+  }
+}

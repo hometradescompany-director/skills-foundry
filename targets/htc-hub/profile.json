@@ -1,0 +1,41 @@
+{
+  "id": "htc-hub",
+  "displayName": "HTC Hub",
+  "summary": "Procedural operating system (PoS) for residential construction and maintenance. Event-driven, relationship-aware, home of SOPs. Not a CRM, not a dashboard collection.",
+  "sourceSnapshot": {
+    "project": "HTC Hub",
+    "projectId": "unknown",
+    "commit": "unknown",
+    "observedAt": "unknown",
+    "standing": "not_searched",
+    "note": "Profile assembled from project-owner conventions in workspace knowledge, not from a repository read."
+  },
+  "architecture": {
+    "spine": ["Operations", "Intelligence", "Communication", "Strategy", "Steward"],
+    "registryModel": "unknown",
+    "eventStream": "intended",
+    "firstClassEntities": ["Property", "Job", "Apprentice", "SOP"]
+  },
+  "frameworks": ["unknown"],
+  "infrastructure": {
+    "database": "postgres",
+    "rowLevelSecurity": "required",
+    "grantsRequired": true,
+    "witnessProtocol": "absent"
+  },
+  "activationRules": [
+    "Property is a first-class living timeline, not an address field.",
+    "Apprenticeship measures competency, not time served or attendance.",
+    "Knowledge must outlive the individual: lessons are searchable, reusable, teachable.",
+    "Branches extend the spine; they never duplicate a spine pillar's responsibility.",
+    "Active database over passive storage; relationships over objects; events over snapshots."
+  ],
+  "boundaries": {
+    "truthOwner": "HTC Hub",
+    "foundryRole": "derived procedure only",
+    "consumesFrom": "Atlas, through explicit contracts"
+  },
+  "optionalReferences": [
+    "system-architect/references/spine-placement.md"
+  ]
+}

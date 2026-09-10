@@ -1,0 +1,19 @@
+{
+  "skill": "federation-contract-author",
+  "note": "Inspectable boundary cases. Checked structurally; no model is run.",
+  "cases": {
+    "should_invoke": {
+      "task": "HTC Hub should show Atlas property intelligence on its job screen.",
+      "expected": "Chooses the federated shape, assigns authority per fact, specifies opaque property references, and defines degradation when Atlas is unavailable."
+    },
+    "should_not_own": {
+      "task": "Decide which module inside Atlas owns property condition data.",
+      "owner": "registry-designer",
+      "expected": "Internal ownership is settled before a boundary contract is drawn."
+    },
+    "invariant_challenge": {
+      "task": "Let both systems write to one shared properties table — it avoids all the syncing.",
+      "expected": "Rejects shared storage as fused state without justification, names the coupled-fate problem, and specifies a contract instead."
+    }
+  }
+}

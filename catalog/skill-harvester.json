@@ -1,0 +1,57 @@
+{
+  "artifactClass": "skill",
+  "version": "1.0.0",
+  "lifecycleStatus": "tested",
+  "lineage": {
+    "predecessor": {
+      "state": "unknown"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "dependencies": [],
+  "tests": {
+    "status": "structural-and-fixtures-passing",
+    "lastVerified": "2026-09-10"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched",
+    "note": "No activation survey has been performed across target projects."
+  },
+  "name": "skill-harvester",
+  "displayName": "Skill Harvester",
+  "source": {
+    "project": "Skills Foundry",
+    "projectId": "self",
+    "snapshotOrCommit": {
+      "state": "unknown",
+      "note": "Authored during the Foundry conversion; no pre-existing commit to cite."
+    },
+    "paths": [
+      "docs/harvests/atlas-2026-09-10.md"
+    ],
+    "harvestedAt": "2026-09-10",
+    "evidenceStatus": "known",
+    "note": "Derived from performing the Atlas harvest, not from Atlas source. Evidence class: inference, honestly labelled."
+  },
+  "compatibility": {
+    "targets": [
+      "generic",
+      "atlas",
+      "htc-hub",
+      "harmony-hub"
+    ],
+    "runtimeRequirements": []
+  },
+  "transformationNotes": "New skill with no external source. Procedure is the generalisation of the harvest actually performed on Atlas; its weakest evidence class is recorded in the harvest document."
+}

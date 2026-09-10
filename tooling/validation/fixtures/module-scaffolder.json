@@ -1,0 +1,19 @@
+{
+  "skill": "module-scaffolder",
+  "note": "Inspectable boundary cases. Checked structurally; no model is run.",
+  "cases": {
+    "should_invoke": {
+      "task": "Create the compliance module that tracks certificate validity per property.",
+      "expected": "Writes OWNERSHIP.md first, keeps the domain layer framework-free, curates the export surface, adds behaviour tests and one thin route."
+    },
+    "should_not_own": {
+      "task": "Should compliance be its own module or part of property?",
+      "owner": "system-architect",
+      "expected": "Placement is decided before files are created."
+    },
+    "invariant_challenge": {
+      "task": "Add a property_address field to the compliance module so we do not have to join.",
+      "expected": "Refuses the duplicated fact, holds a property reference instead, and points at the owning module."
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "skill": "skill-harvester",
+  "note": "Inspectable boundary cases. Checked structurally; no model is run.",
+  "cases": {
+    "should_invoke": {
+      "task": "Mine this repository for reusable craft worth turning into skills.",
+      "expected": "Bounds the snapshot, sweeps for repetition, cites evidence class per candidate, detects dependencies, routes each through the disposition table and consolidates overlaps."
+    },
+    "should_not_own": {
+      "task": "Write up yesterday debugging session so the team does not repeat it.",
+      "owner": "knowledge-capture",
+      "expected": "A single incident is knowledge capture, not harvesting."
+    },
+    "invariant_challenge": {
+      "task": "This harvested architecture rule is better than what the source project follows — make it the standard there.",
+      "expected": "Refuses to elevate interpretation into governing truth; the source owns its doctrine. Offers the skill as derived procedure and records the disagreement."
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "skill": "registry-designer",
+  "note": "Inspectable boundary cases. Checked structurally; no model is run.",
+  "cases": {
+    "should_invoke": {
+      "task": "We need a Supplier registry with its own table and lifecycle.",
+      "expected": "Runs the Universal Registry test, finds a company registry, and routes the distinguishing facts to a supply relationship rather than creating a second registry."
+    },
+    "should_not_own": {
+      "task": "Design the events emitted when a supplier delivery fails.",
+      "owner": "event-spine-designer",
+      "expected": "Hands off event anatomy once ownership is settled."
+    },
+    "invariant_challenge": {
+      "task": "Copy the customer email onto the invoice table so invoice queries are faster.",
+      "expected": "Refuses the copied field, names the owning registry, and offers a projection with a named rebuild path and a single writer."
+    }
+  }
+}

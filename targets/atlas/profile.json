@@ -1,0 +1,42 @@
+{
+  "id": "atlas",
+  "displayName": "Atlas",
+  "summary": "Event-driven constitutional orchestration layer. Owns identity, events, relationships, evidence and stewardship, exposed as contracts other systems call into.",
+  "sourceSnapshot": {
+    "project": "Atlas Project",
+    "projectId": "d387b620-9214-499c-9e87-1890a12131ad",
+    "commit": "02260d7e",
+    "observedAt": "2026-09-10",
+    "standing": "known"
+  },
+  "architecture": {
+    "spine": ["Identity", "Events", "Relationships", "Evidence", "Stewardship"],
+    "registryModel": "universal-registry",
+    "eventStream": "present",
+    "moduleRoot": "src/modules/",
+    "contractRoot": "src/contracts/"
+  },
+  "frameworks": ["tanstack-start", "react", "vite", "tailwind"],
+  "infrastructure": {
+    "database": "postgres",
+    "rowLevelSecurity": "required",
+    "grantsRequired": true,
+    "witnessProtocol": "present",
+    "witnessPaths": ["src/witness/protocol", "src/witness/core", "src/witness/storage", "src/witness/sdk.ts"]
+  },
+  "activationRules": [
+    "Atlas owns its own truth. A Foundry skill informs Atlas work; it never governs Atlas doctrine.",
+    "Where a skill and Atlas doctrine disagree, Atlas wins and the skill is superseded.",
+    "Product-layer features do not belong in Atlas; route them to the consuming product.",
+    "Cross-boundary data carries opaque pseudonymous references, never PII."
+  ],
+  "boundaries": {
+    "truthOwner": "Atlas",
+    "foundryRole": "derived procedure only",
+    "productLayers": ["HomeFlow", "HTC Hub", "industry workflows"]
+  },
+  "optionalReferences": [
+    "system-architect/references/spine-placement.md",
+    "module-scaffolder/references/tanstack-route-surface.md"
+  ]
+}

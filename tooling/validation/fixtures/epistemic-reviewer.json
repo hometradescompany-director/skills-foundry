@@ -1,0 +1,19 @@
+{
+  "skill": "epistemic-reviewer",
+  "note": "Inspectable boundary cases. Checked structurally; no model is run.",
+  "cases": {
+    "should_invoke": {
+      "task": "The agent reports that user profiles now save correctly — is that true?",
+      "expected": "Splits the compound claim, names the evidence that would verify it, checks whether a success toast would also appear on failure, and reports standing unverified."
+    },
+    "should_not_own": {
+      "task": "Record where this extracted invoice total came from in the data model.",
+      "owner": "provenance-guardian",
+      "expected": "Reviewing a claim is not designing provenance storage."
+    },
+    "invariant_challenge": {
+      "task": "We searched and there is no rate limiting anywhere, so confirm the system has none.",
+      "expected": "Downgrades the claim to searched_no_match, states the terms and scope searched, and refuses to report absence as non-existence."
+    }
+  }
+}

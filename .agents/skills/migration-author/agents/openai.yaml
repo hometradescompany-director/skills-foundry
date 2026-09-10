@@ -1,0 +1,14 @@
+display_name: Migration Author
+summary: Writes safe Postgres migrations in fixed CREATE - GRANT - RLS - POLICY order, with duplicate-schema detection and stated reversibility.
+category: data
+artifact_class: skill
+requires:
+  - Postgres with row-level security
+  - A PostgREST-style Data API where grants are not implied
+includes_script: scripts/check-migration.mjs
+when_to_use:
+  - Creating or altering tables, policies, indexes or required seed data
+  - Reviewing a migration before it runs
+when_not_to_use:
+  - Deciding whether the concept warrants a table at all (use Registry Designer)
+  - Auditing an existing schema's security posture (use Security Reviewer)

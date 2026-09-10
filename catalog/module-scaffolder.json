@@ -1,0 +1,55 @@
+{
+  "artifactClass": "skill",
+  "version": "1.0.0",
+  "lifecycleStatus": "tested",
+  "lineage": {
+    "predecessor": {
+      "state": "unknown"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "dependencies": [],
+  "tests": {
+    "status": "structural-and-fixtures-passing",
+    "lastVerified": "2026-09-10"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched",
+    "note": "No activation survey has been performed across target projects."
+  },
+  "name": "module-scaffolder",
+  "displayName": "Module Scaffolder",
+  "source": {
+    "project": "Atlas Project",
+    "projectId": "d387b620-9214-499c-9e87-1890a12131ad",
+    "snapshotOrCommit": "02260d7e",
+    "paths": [
+      "src/modules/ARCHITECTURE.md",
+      "src/modules/",
+      "src/routes/"
+    ],
+    "harvestedAt": "2026-09-10",
+    "evidenceStatus": "known"
+  },
+  "compatibility": {
+    "targets": [
+      "generic",
+      "atlas",
+      "htc-hub",
+      "harmony-hub"
+    ],
+    "runtimeRequirements": []
+  },
+  "transformationNotes": "Module shape inferred from repetition across 60+ Atlas modules; evidence class is observed_code plus inference, weaker than documented doctrine. Absorbed the proposed route-surface-builder as references/tanstack-route-surface.md so the skill itself stays framework-neutral."
+}

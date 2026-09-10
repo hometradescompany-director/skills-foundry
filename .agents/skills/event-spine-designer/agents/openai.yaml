@@ -1,0 +1,12 @@
+display_name: Event Spine Designer
+summary: Models state change as attributable, append-only events — timeline primary, snapshots derived.
+category: architecture
+artifact_class: skill
+when_to_use:
+  - Designing how something changes over time
+  - A status, assignment or current-value field is proposed
+  - Building an audit trail, timeline or history view
+  - Adding a consumer that reacts to state change
+when_not_to_use:
+  - Deciding whether the entity itself deserves a registry (use Registry Designer)
+  - Writing the SQL for the resulting tables (use Migration Author)

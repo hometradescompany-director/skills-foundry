@@ -1,0 +1,38 @@
+{
+  "id": "harmony-hub",
+  "displayName": "Atlas Harmony Hub",
+  "summary": "Early-stage project. At the snapshot read, an unmodified starter template with no modules, doctrine or migrations.",
+  "sourceSnapshot": {
+    "project": "Atlas Harmony Hub",
+    "projectId": "9daa321e-f5ed-4dfc-a51e-7ca72ae5680c",
+    "commit": "bd58f636",
+    "observedAt": "2026-09-10",
+    "standing": "known"
+  },
+  "harvestOutcome": {
+    "state": "searched_no_match",
+    "note": "The snapshot carries no doctrine to harvest. This is not evidence that the project has none — only that this snapshot did. Harmony Hub is a target, not a source."
+  },
+  "architecture": {
+    "spine": "unknown",
+    "registryModel": "unknown",
+    "eventStream": "absent"
+  },
+  "frameworks": ["tanstack-start", "react", "vite", "tailwind"],
+  "infrastructure": {
+    "database": "unknown",
+    "rowLevelSecurity": "unknown",
+    "grantsRequired": true,
+    "witnessProtocol": "absent"
+  },
+  "activationRules": [
+    "Greenfield: prefer establishing the spine and registry model before feature work.",
+    "Do not assume Atlas infrastructure is present; Witness-dependent skills are incompatible here.",
+    "Consume Atlas capability through explicit contracts rather than copying Atlas code."
+  ],
+  "boundaries": {
+    "truthOwner": "Atlas Harmony Hub",
+    "foundryRole": "derived procedure only"
+  },
+  "optionalReferences": []
+}

@@ -1,0 +1,12 @@
+display_name: Module Scaffolder
+summary: Builds a bounded module — ownership declaration first, framework-free domain layer, deliberate exports, events, tests, thin route.
+category: architecture
+artifact_class: skill
+includes_reference: references/tanstack-route-surface.md
+when_to_use:
+  - Creating the files for a new module or bounded feature
+  - Adding a route surface over an existing module
+  - Reviewing whether an existing module is properly bounded
+when_not_to_use:
+  - Placement, ownership or extend-versus-create is still open (use System Architect)
+  - The concept may not deserve its own structure (use Registry Designer)

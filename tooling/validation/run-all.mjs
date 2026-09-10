@@ -1,0 +1,154 @@
+#!/usr/bin/env node
+// Runs every Foundry check and actually executes the tooling against fixtures.
+//   node tooling/validation/run-all.mjs
+
+import { readFileSync, existsSync, rmSync, mkdtempSync, cpSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { tmpdir } from 'node:os';
+import { createHash } from 'node:crypto';
+import { validateAll } from './validate-structure.mjs';
+import { lint, walk } from '../doctrine-linter/index.mjs';
+import { exportSkill, hashFiles, validateSkill } from '../skill-exporter/index.mjs';
+import { checkMigration } from '../../.agents/skills/migration-author/scripts/check-migration.mjs';
+
+const results = [];
+const check = (name, fn) => {
+  try {
+    const detail = fn();
+    results.push({ name, ok: true, detail });
+  } catch (err) {
+    results.push({ name, ok: false, detail: err.message });
+  }
+};
+const assert = (cond, msg) => {
+  if (!cond) throw new Error(msg);
+};
+
+function treeHash(dir) {
+  const files = walk(dir).sort();
+  const h = createHash('sha256');
+  for (const f of files) {
+    h.update(relative(dir, f));
+    h.update(readFileSync(f));
+  }
+  return h.digest('hex');
+}
+
+// 1. Structural validation of all authored skills.
+check('structure: all skills valid', () => {
+  const r = validateAll('.');
+  assert(r.ok, `\n    ${r.problems.join('\n    ')}`);
+  return `${r.count} skills`;
+});
+
+// 2. Doctrine linter on the failing fixture.
+check('linter: reports errors on the failing fixture', () => {
+  const f = lint('tooling/doctrine-linter/fixtures/failing');
+  const codes = new Set(f.filter((x) => x.severity === 'error').map((x) => x.code));
+  for (const expected of ['missing-grant', 'public-table-without-rls', 'rls-without-policy', 'role-on-user-table']) {
+    assert(codes.has(expected), `expected error "${expected}", got [${[...codes].join(', ')}]`);
+  }
+  return `${codes.size} distinct error codes`;
+});
+
+// 3. Doctrine linter on the passing fixture.
+check('linter: clean on the passing fixture', () => {
+  const f = lint('tooling/doctrine-linter/fixtures/passing');
+  const errs = f.filter((x) => x.severity === 'error');
+  assert(errs.length === 0, `unexpected errors: ${errs.map((e) => e.code).join(', ')}`);
+  return 'no errors';
+});
+
+// 4. Doctrine linter on the Foundry itself.
+check('linter: Foundry repository has no error findings', () => {
+  const f = lint('.').filter((x) => x.severity === 'error');
+  assert(f.length === 0, `\n    ${f.map((x) => `${x.code} ${x.file} — ${x.message}`).join('\n    ')}`);
+  return 'no errors';
+});
+
+// 5. Migration script: rejects the bad fixture.
+check('migration script: rejects the bad migration', () => {
+  const sql = readFileSync('tooling/validation/fixtures/migrations/bad.sql', 'utf8');
+  const codes = new Set(checkMigration(sql).filter((f) => f.severity === 'error').map((f) => f.code));
+  for (const expected of ['wrong-order', 'missing-grant', 'rls-without-policy', 'destructive-without-recovery']) {
+    assert(codes.has(expected), `expected "${expected}", got [${[...codes].join(', ')}]`);
+  }
+  return `${codes.size} error codes`;
+});
+
+// 6. Migration script: passes the good fixture.
+check('migration script: passes the good migration', () => {
+  const sql = readFileSync('tooling/validation/fixtures/migrations/good.sql', 'utf8');
+  const errs = checkMigration(sql).filter((f) => f.severity === 'error');
+  assert(errs.length === 0, `unexpected: ${errs.map((e) => e.code).join(', ')}`);
+  return 'no errors';
+});
+
+// 7. Exporter: rejects a skill with a broken reference.
+check('exporter: rejects a broken skill', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'foundry-'));
+  try {
+    cpSync('.agents', join(tmp, '.agents'), { recursive: true });
+    cpSync('catalog', join(tmp, 'catalog'), { recursive: true });
+    cpSync('targets', join(tmp, 'targets'), { recursive: true });
+    rmSync(join(tmp, '.agents/skills/module-scaffolder/references/tanstack-route-surface.md'));
+    const v = validateSkill('module-scaffolder', tmp);
+    assert(!v.ok, 'expected validation to fail with a missing reference');
+    assert(v.problems.some((p) => p.includes('tanstack-route-surface.md')), `problems did not name the missing file: ${v.problems.join('; ')}`);
+    return v.problems[0];
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+// 8. Exporter: incompatible target is refused, not silently shipped.
+check('exporter: refuses witness-integrator for a target without Witness', () => {
+  const r = exportSkill('witness-integrator', 'harmony-hub', { write: false });
+  assert(!r.ok, 'expected refusal');
+  assert(r.problems[0].includes('compatibility'), r.problems[0]);
+  return 'refused';
+});
+
+// 9. Exporter: hash is deterministic and the source is not mutated.
+check('exporter: deterministic hash, source unmutated', () => {
+  const before = treeHash('.agents/skills');
+  const a = exportSkill('system-architect', 'atlas', { out: 'releases', write: true });
+  assert(a.ok, JSON.stringify(a.problems));
+  const b = exportSkill('system-architect', 'atlas', { out: 'releases', write: false });
+  assert(a.release.contentHash === b.release.contentHash, 'hash is not deterministic');
+  const after = treeHash('.agents/skills');
+  assert(before === after, 'exporting mutated .agents/skills');
+  assert(existsSync(join(a.outDir, 'release.json')), 'release.json was not written');
+  return a.release.contentHash.slice(0, 23);
+});
+
+// 10. Exporter: every generic-compatible skill exports cleanly.
+check('exporter: all generic-compatible skills export', () => {
+  const names = readdirSync('.agents/skills').filter((n) => statSync(join('.agents/skills', n)).isDirectory());
+  const rejected = [];
+  let exported = 0;
+  let skipped = 0;
+  for (const n of names) {
+    const r = exportSkill(n, 'generic', { write: false });
+    if (r.ok) exported += 1;
+    else if (r.problems[0].includes('declares compatibility')) skipped += 1;
+    else rejected.push(`${n}: ${r.problems.join('; ')}`);
+  }
+  assert(rejected.length === 0, `\n    ${rejected.join('\n    ')}`);
+  return `${exported} exportable, ${skipped} incompatible by declaration`;
+});
+
+// 11. Hash stability across identical inputs.
+check('exporter: hashFiles is stable', () => {
+  const v = validateSkill('epistemic-reviewer', '.');
+  assert(hashFiles(v.dir, v.files) === hashFiles(v.dir, [...v.files].reverse()), 'hash depends on input order');
+  return 'order-independent';
+});
+
+let failed = 0;
+for (const r of results) {
+  if (!r.ok) failed += 1;
+  console.log(`${r.ok ? 'pass' : 'FAIL'}  ${r.name}${r.detail ? `  (${r.detail})` : ''}`);
+}
+console.log(`\n${results.length - failed}/${results.length} checks passed`);
+process.exit(failed === 0 ? 0 : 1);

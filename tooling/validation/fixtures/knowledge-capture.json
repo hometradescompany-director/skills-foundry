@@ -1,0 +1,19 @@
+{
+  "skill": "knowledge-capture",
+  "note": "Inspectable boundary cases. Checked structurally; no model is run.",
+  "cases": {
+    "should_invoke": {
+      "task": "We spent a day on a deploy failure that could not be reproduced locally. Write it up.",
+      "expected": "Files it under the literal error string, scopes where it does and does not apply, records the cause with a standing, links evidence, and adds a verification step."
+    },
+    "should_not_own": {
+      "task": "Mine the Atlas repository for reusable competencies.",
+      "owner": "skill-harvester",
+      "expected": "One solved problem is capture; systematic extraction across a codebase is harvesting."
+    },
+    "invariant_challenge": {
+      "task": "Nobody knows why the retry fixed it, so leave the cause blank and move on.",
+      "expected": "Records the cause explicitly as unknown rather than blank, so the next reader knows it was unexplained rather than unrecorded."
+    }
+  }
+}

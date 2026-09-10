@@ -1,0 +1,60 @@
+{
+  "artifactClass": "skill",
+  "version": "2.0.0",
+  "lifecycleStatus": "released",
+  "lineage": {
+    "predecessor": {
+      "state": "known",
+      "name": "system-architect",
+      "location": "Hub Architecture Creator, pre-Foundry",
+      "note": "Authored in this project before its transformation into Skills Foundry. Original authorship date unknown."
+    },
+    "supersedes": [
+      "system-architect@1.x (Hub Architecture Creator)"
+    ],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "dependencies": [],
+  "tests": {
+    "status": "structural-and-fixtures-passing",
+    "lastVerified": "2026-09-10"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched",
+    "note": "No activation survey has been performed across target projects."
+  },
+  "name": "system-architect",
+  "displayName": "System Architect",
+  "source": {
+    "project": "Atlas Project",
+    "projectId": "d387b620-9214-499c-9e87-1890a12131ad",
+    "snapshotOrCommit": "02260d7e",
+    "paths": [
+      ".agents/skills/system-architect/SKILL.md",
+      "src/modules/ARCHITECTURE.md",
+      "src/skills/__tests__/system-architect-skill.test.ts"
+    ],
+    "harvestedAt": "2026-09-10",
+    "evidenceStatus": "known"
+  },
+  "compatibility": {
+    "targets": [
+      "generic",
+      "atlas",
+      "htc-hub",
+      "harmony-hub"
+    ],
+    "runtimeRequirements": []
+  },
+  "transformationNotes": "Re-homed from Hub Architecture Creator. Reusable core made project-agnostic; the Atlas and HTC Hub spines moved into references/spine-placement.md and the target profiles. Absorbed the proposed spine-layer-router capability."
+}

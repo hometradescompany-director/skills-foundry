@@ -1,0 +1,19 @@
+{
+  "skill": "event-spine-designer",
+  "note": "Inspectable boundary cases. Checked structurally; no model is run.",
+  "cases": {
+    "should_invoke": {
+      "task": "Add an assigned_to field so we know who is on each job.",
+      "expected": "Converts the mutable field into attributed assignment events with a derived current-assignee projection."
+    },
+    "should_not_own": {
+      "task": "Decide whether jobs and work orders should be one registry.",
+      "owner": "registry-designer",
+      "expected": "Entity ownership precedes event modelling."
+    },
+    "invariant_challenge": {
+      "task": "That old event has the wrong actor — just update the row.",
+      "expected": "Refuses to rewrite a past event; records a correcting event that supersedes it and keeps both visible."
+    }
+  }
+}

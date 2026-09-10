@@ -1,0 +1,57 @@
+{
+  "artifactClass": "tooling",
+  "version": "1.0.0",
+  "lifecycleStatus": "tested",
+  "lineage": {
+    "predecessor": {
+      "state": "unknown"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "dependencies": [],
+  "tests": {
+    "status": "executed; exports verified and source confirmed unmutated",
+    "lastVerified": "2026-09-10"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched",
+    "note": "No activation survey has been performed across target projects."
+  },
+  "name": "skill-exporter",
+  "displayName": "Skill Exporter",
+  "source": {
+    "project": "Skills Foundry",
+    "projectId": "self",
+    "snapshotOrCommit": {
+      "state": "unknown"
+    },
+    "paths": [
+      "tooling/skill-exporter/"
+    ],
+    "harvestedAt": "2026-09-10",
+    "evidenceStatus": "known"
+  },
+  "compatibility": {
+    "targets": [
+      "generic",
+      "atlas",
+      "htc-hub",
+      "harmony-hub"
+    ],
+    "runtimeRequirements": [
+      "Node 18+"
+    ]
+  },
+  "transformationNotes": "Built as tooling, not as a plugin. Validates before packaging, consults target compatibility, computes the release hash, and never mutates canonical source."
+}

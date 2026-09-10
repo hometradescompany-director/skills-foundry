@@ -1,0 +1,11 @@
+display_name: Registry Designer
+summary: Decides whether a concept extends, generalises, branches from, or genuinely warrants a new registry — and resists duplicate truth ownership.
+category: architecture
+artifact_class: skill
+when_to_use:
+  - Someone proposes a new entity, table, registry or domain object
+  - Two modules appear to own the same data
+  - A field is about to be copied from one structure into another
+when_not_to_use:
+  - Placing an already-agreed module on the spine (use System Architect)
+  - Designing a boundary between two separately owned systems (use Federation Contract Author)

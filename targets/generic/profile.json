@@ -1,0 +1,26 @@
+{
+  "id": "generic",
+  "displayName": "Generic",
+  "summary": "Any software project with no assumed architecture, framework or infrastructure.",
+  "architecture": {
+    "spine": "unknown",
+    "registryModel": "unknown",
+    "eventStream": "unknown"
+  },
+  "frameworks": [],
+  "infrastructure": {
+    "database": "unknown",
+    "rowLevelSecurity": "unknown",
+    "witnessProtocol": "absent"
+  },
+  "activationRules": [
+    "Skills must not assume a spine, registry model or event stream exists.",
+    "Skills must state their assumptions before applying project-specific rules.",
+    "Where a skill needs a fact this profile marks unknown, ask rather than assume."
+  ],
+  "boundaries": {
+    "truthOwner": "the target project",
+    "foundryRole": "supplies procedure only; never becomes a runtime dependency"
+  },
+  "optionalReferences": []
+}

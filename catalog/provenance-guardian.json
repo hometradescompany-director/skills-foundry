@@ -1,0 +1,56 @@
+{
+  "artifactClass": "skill",
+  "version": "1.0.0",
+  "lifecycleStatus": "tested",
+  "lineage": {
+    "predecessor": {
+      "state": "unknown"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "dependencies": [],
+  "tests": {
+    "status": "structural-and-fixtures-passing",
+    "lastVerified": "2026-09-10"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched",
+    "note": "No activation survey has been performed across target projects."
+  },
+  "name": "provenance-guardian",
+  "displayName": "Provenance Guardian",
+  "source": {
+    "project": "Atlas Project",
+    "projectId": "d387b620-9214-499c-9e87-1890a12131ad",
+    "snapshotOrCommit": "02260d7e",
+    "paths": [
+      "src/witness/README.md",
+      "src/modules/provenance-intake/",
+      "src/modules/self-provenance/",
+      "src/modules/provenance-docs/"
+    ],
+    "harvestedAt": "2026-09-10",
+    "evidenceStatus": "known"
+  },
+  "compatibility": {
+    "targets": [
+      "generic",
+      "atlas",
+      "htc-hub",
+      "harmony-hub"
+    ],
+    "runtimeRequirements": []
+  },
+  "transformationNotes": "Typed-absence vocabulary and the three-object rule generalised from Atlas provenance modules. Witness-specific mechanics deliberately excluded and left to witness-integrator, keeping this skill portable."
+}

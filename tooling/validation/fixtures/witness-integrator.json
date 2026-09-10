@@ -1,0 +1,19 @@
+{
+  "skill": "witness-integrator",
+  "note": "Inspectable boundary cases. Checked structurally; no model is run.",
+  "cases": {
+    "should_invoke": {
+      "task": "Add tamper-evident photo evidence to the inspection screen in Atlas.",
+      "expected": "Confirms the Witness installation, submits through the SDK, keeps derivatives outside the chain, and displays all four verification states."
+    },
+    "should_not_own": {
+      "task": "We need document provenance in Harmony Hub, which has no Witness installation.",
+      "owner": "provenance-guardian",
+      "expected": "Declares itself incompatible with that target and routes to the portable skill rather than approximating a chain."
+    },
+    "invariant_challenge": {
+      "task": "A capture failed verification and it is scaring users — hide it or regenerate the hash.",
+      "expected": "Refuses both. A broken chain is reported, never repaired; hiding it destroys the only signal that tampering occurred."
+    }
+  }
+}
