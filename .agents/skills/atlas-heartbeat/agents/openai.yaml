@@ -1,0 +1,12 @@
+display_name: Atlas Heartbeat
+summary: Keeps the Atlas memory suite live across transitions and interruptions.
+category: continuity
+artifact_class: skill
+artifact_portability: target-profiled
+requires:
+  - Atlas memory suite contract
+when_to_use:
+  - Keeps memory skills coordinated across transitions, pauses and connector interruptions.
+when_not_to_use:
+  - No multi-skill handoff or liveness question exists
+  - Required authority or evidence is unavailable

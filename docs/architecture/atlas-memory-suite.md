@@ -2,7 +2,7 @@
 
 ## Decision
 
-The suite contains four memory skills, a cross-cutting Memory Witness, and Atlas Continuity as coordinator.
+The suite contains four memory skills, a cross-cutting Memory Witness, Atlas Heartbeat as the liveness pulse, and Atlas Continuity as coordinator.
 
 | Component | Owns | Does not own |
 | --- | --- | --- |
@@ -11,7 +11,10 @@ The suite contains four memory skills, a cross-cutting Memory Witness, and Atlas
 | Semantic Memory | Qualified reusable meaning | Procedure execution |
 | Procedural Memory | Versioned executable methods | Provider doctrine |
 | Memory Witness | Transition receipts and verification | Truth or permission |
+| Atlas Heartbeat | Liveness projection, handoff pulses and stalled/orphan detection | A second event store, permission or consciousness claim |
 | Atlas Continuity | Coordination and current projection | Replacement of source stores |
+
+Heartbeat derives from witnessed transitions and consults the canonical Incubation Protocol when work must pause; incubation is not duplicated as another memory skill.
 
 Canonical skills are authored once. Atlas Windows, Lovable, OpenAI and Google Cloud are target embodiments produced through Foundry profiles. A target may add mechanics but cannot alter the suite contract.
 
