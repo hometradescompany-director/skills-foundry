@@ -1,0 +1,24 @@
+{
+  "name": "causality-gundam",
+  "version": "0.2.0",
+  "description": "Eight bounded Atlas skills for continuity, memory, provenance, liveness and loss-bounded semantic gravity.",
+  "author": {
+    "name": "Endless Technologies"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Causality Gundam",
+    "shortDescription": "Continuity with semantic gravity.",
+    "longDescription": "Coordinates eight bounded Atlas skills to recover relevant history, preserve provenance, witness memory transitions, keep long-running work coherent and compress repeated context into recoverable relational coordinates.",
+    "developerName": "Endless Technologies",
+    "category": "Productivity",
+    "capabilities": [
+      "continuity",
+      "memory",
+      "provenance",
+      "liveness",
+      "semantic-gravity"
+    ],
+    "defaultPrompt": "Use Causality Gundam to recover the relevant evidence, build the smallest loss-bounded current-state projection, and coordinate the appropriate memory skills without rewriting history."
+  }
+}

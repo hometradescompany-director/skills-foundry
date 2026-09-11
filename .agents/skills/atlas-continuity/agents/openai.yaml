@@ -1,0 +1,12 @@
+display_name: Atlas Continuity
+summary: Coordinates the complete Atlas memory cycle without rewriting history.
+category: continuity
+artifact_class: skill
+artifact_portability: target-profiled
+requires:
+  - Atlas memory suite contract
+when_to_use:
+  - Coordinates the complete Atlas memory cycle without rewriting history.
+when_not_to_use:
+  - A narrower existing skill fully covers the request
+  - Required authority or evidence is unavailable

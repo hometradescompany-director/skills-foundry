@@ -1,0 +1,12 @@
+display_name: Atlas Working Memory
+summary: Builds the smallest task-ready projection without losing governing truth.
+category: memory
+artifact_class: skill
+artifact_portability: target-profiled
+requires:
+  - Atlas memory suite contract
+when_to_use:
+  - Builds the smallest task-ready projection without losing governing truth.
+when_not_to_use:
+  - A narrower existing skill fully covers the request
+  - Required authority or evidence is unavailable

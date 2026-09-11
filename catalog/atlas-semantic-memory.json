@@ -1,0 +1,60 @@
+{
+  "artifactClass": "skill",
+  "version": "0.1.0",
+  "lifecycleStatus": "draft",
+  "lineage": {
+    "predecessor": {
+      "state": "unknown"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "dependencies": [
+    {
+      "kind": "suite",
+      "name": "Atlas memory suite contract",
+      "standing": "required"
+    }
+  ],
+  "tests": {
+    "status": "not_run",
+    "lastVerified": "2026-09-11"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched"
+  },
+  "name": "atlas-semantic-memory",
+  "displayName": "Atlas Semantic Memory",
+  "source": {
+    "project": "Atlas memory and token defragmentation research",
+    "projectId": {
+      "state": "unknown"
+    },
+    "snapshotOrCommit": {
+      "state": "unknown"
+    },
+    "paths": [],
+    "harvestedAt": "2026-09-11",
+    "evidenceStatus": "user-directed-and-research-derived"
+  },
+  "compatibility": {
+    "targets": [
+      "atlas-windows",
+      "lovable",
+      "openai",
+      "google-cloud"
+    ],
+    "runtimeRequirements": []
+  },
+  "transformationNotes": "Canonical procedure authored once. Provider mechanics are selected through Foundry target profiles; target exports remain derived and must not become governing source."
+}

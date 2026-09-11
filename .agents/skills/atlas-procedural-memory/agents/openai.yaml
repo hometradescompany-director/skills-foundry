@@ -1,0 +1,12 @@
+display_name: Atlas Procedural Memory
+summary: Turns qualified meaning into versioned executable procedure.
+category: memory
+artifact_class: skill
+artifact_portability: target-profiled
+requires:
+  - Atlas memory suite contract
+when_to_use:
+  - Turns qualified meaning into versioned executable procedure.
+when_not_to_use:
+  - A narrower existing skill fully covers the request
+  - Required authority or evidence is unavailable

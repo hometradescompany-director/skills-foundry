@@ -1,0 +1,17 @@
+{
+  "id": "atlas-windows",
+  "displayName": "Atlas on Windows",
+  "summary": "Local Atlas embodiment for Windows repositories, files, approved connectors and offline recovery.",
+  "platform": "windows",
+  "activationRules": [
+    "Use Windows-safe paths and commands.",
+    "Treat local files and caches as observations unless declared canonical.",
+    "Preserve offline export and reconstruction.",
+    "Never read credentials into memory receipts."
+  ],
+  "infrastructure": {
+    "witnessProtocol": "profiled",
+    "rowLevelSecurity": "unknown",
+    "contextTelemetry": "local-and-connector-dependent"
+  }
+}

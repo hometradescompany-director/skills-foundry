@@ -1,0 +1,12 @@
+display_name: Atlas Episodic Memory
+summary: Captures and retrieves immutable time-aware experience.
+category: memory
+artifact_class: skill
+artifact_portability: target-profiled
+requires:
+  - Atlas memory suite contract
+when_to_use:
+  - Captures and retrieves immutable time-aware experience.
+when_not_to_use:
+  - A narrower existing skill fully covers the request
+  - Required authority or evidence is unavailable

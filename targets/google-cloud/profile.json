@@ -1,0 +1,17 @@
+{
+  "id": "google-cloud",
+  "displayName": "Google Cloud",
+  "summary": "Google Cloud embodiment for Vertex AI, Gemini, Cloud Storage and explicit or implicit context caching.",
+  "platform": "google-cloud",
+  "activationRules": [
+    "Bind observations to project, region and model.",
+    "Record cache TTL, source and expiry.",
+    "Separate cached content from canonical Cloud Storage objects.",
+    "Use usage metadata when available; never infer cache persistence after expiry."
+  ],
+  "infrastructure": {
+    "witnessProtocol": "adapter-required",
+    "rowLevelSecurity": "iam-dependent",
+    "contextTelemetry": "usage-metadata-dependent"
+  }
+}

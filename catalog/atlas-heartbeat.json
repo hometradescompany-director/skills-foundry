@@ -1,0 +1,75 @@
+{
+  "artifactClass": "skill",
+  "version": "0.1.0",
+  "lifecycleStatus": "draft",
+  "lineage": {
+    "predecessor": {
+      "name": "heartbeat4",
+      "location": "Atlas doctrine and runtime",
+      "note": "Canonical lineage is user-directed and corroborated by Atlas auditability heartbeat; exact historical Heartbeat v4 source artifact has not been located in this pass."
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "dependencies": [
+    {
+      "kind": "suite",
+      "name": "Atlas memory suite contract",
+      "standing": "required"
+    },
+    {
+      "kind": "atlas-runtime",
+      "name": "src/modules/auditability/lib/heartbeat.ts",
+      "standing": "canonical-owner"
+    },
+    {
+      "kind": "atlas-governance",
+      "name": "src/modules/incubation",
+      "standing": "consulted-not-duplicated"
+    }
+  ],
+  "tests": {
+    "status": "not_run",
+    "lastVerified": "2026-09-11"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched"
+  },
+  "name": "atlas-heartbeat",
+  "displayName": "Atlas Heartbeat",
+  "source": {
+    "project": "Atlas heartbeat and memory-suite research",
+    "projectId": {
+      "state": "unknown"
+    },
+    "snapshotOrCommit": {
+      "state": "unknown"
+    },
+    "paths": [
+      "src/modules/auditability/lib/heartbeat.ts",
+      "src/modules/incubation"
+    ],
+    "harvestedAt": "2026-09-11",
+    "evidenceStatus": "user-directed-and-repository-corroborated"
+  },
+  "compatibility": {
+    "targets": [
+      "atlas-windows",
+      "lovable",
+      "openai",
+      "google-cloud"
+    ],
+    "runtimeRequirements": []
+  },
+  "transformationNotes": "Canonical procedure authored once. Target mechanics are derived through Foundry profiles. Incubation remains a governed state owned by each target's canonical policy boundary, not a duplicated skill."
+}
