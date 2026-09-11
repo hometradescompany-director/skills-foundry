@@ -1,35 +1,30 @@
 ---
-name: atlas-continuity
-description: Coordinate Atlas identity, events, relationships, evidence and stewardship across working, episodic, semantic and procedural memory without rewriting history.
+name: atlas-procedural-memory
+description: Turn qualified Atlas knowledge into versioned executable procedures and skills with prerequisites, permissions, tests, receipts and rollback boundaries.
 ---
 
-# Atlas Continuity
+# Atlas Procedural Memory
 
-Treat authorised history as an append-only event field and every current answer or state as a bounded projection over it.
+Use when knowledge must become a repeatable method, checklist, skill, tool workflow or provider-specific operating procedure.
 
-## Coordination cycle
+## Outcome
 
-1. Resolve the identity actually in scope.
-2. Recover the narrowest relevant episodic evidence before asking the user to repeat it.
-3. Load qualified semantic memory and the applicable versioned procedure.
-4. Construct working memory for the present objective, consequence and permission boundary.
-5. Ask Atlas Heartbeat to pulse each participating memory skill, detect stalled or orphaned handoffs and name the next required transition.
-6. Route every transition and pulse through Atlas Memory Witness.
-7. Execute only within current authority.
-8. Append outcomes, corrections and typed absences as new episodes.
-9. Reconsider semantic knowledge only through explicit consolidation.
-10. Update the working projection without altering historical events.
+Produce a versioned procedure whose inputs, outputs, prerequisites, authority, failure states, tests and rollback path are explicit.
 
-## Continuity invariants
+## Procedure
 
-- Retrieval indexes, filenames, titles and summaries are navigation layers, not source truth.
-- A miss never establishes non-occurrence.
-- Historical truth and current governing truth remain distinct.
-- Rendered views and captures are observations, not automatically canonical state.
-- Preserve identity to event to transformation to evidence to outcome; a missing bridge is a finding.
-- Continuity does not create authority for a new external action.
+1. Link the procedure to the semantic rule and episodes that justify it.
+2. Define trigger, authorised actor, required inputs, environmental assumptions and prohibited actions.
+3. Separate canonical procedure from provider embodiment. Provider adapters translate mechanics but cannot change doctrine.
+4. Make every external mutation require current authority and live-state verification.
+5. Define observable success and meaningful failure invariants, not wording snapshots.
+6. Test ordinary use, contradiction, missing dependency, stale state, permission denial, partial completion and recovery.
+7. Version rather than overwrite. Preserve the predecessor and migration note.
+8. Ask Memory Witness to record invocation, selected version, inputs, outputs, mutations, cost and test receipt.
 
-Use Atlas Working Memory, Episodic Memory, Semantic Memory, Procedural Memory, Memory Witness and Heartbeat as distinct collaborators. Do not collapse their stores or responsibilities into this coordinator.
+## Stop conditions
+
+Do not activate a procedure on a target's behalf unless currently authorised. Do not publish untested capability as implemented, or generalise a source-specific dependency without declaring it.
 
 ## Suite contract
 
@@ -41,6 +36,7 @@ This skill operates inside the Atlas memory cycle. It does not own all memory an
 - Procedural memory owns executable methods and their validation state.
 - Memory Witness records every promotion, retrieval, compaction, supersession and omission.
 - Atlas Heartbeat keeps the members live, detects stalled or orphaned handoffs and emits attributable pulse receipts.
+- Semantic Gravity compresses task context into stable relational coordinates without erasing source events.
 - Atlas Continuity coordinates the cycle without rewriting history.
 
 Preserve identity, event time, observation time, source, authority, permission, confidence, supersession and typed absence. A retrieval miss is never proof that an event never occurred. Never promote assistant-generated interpretation into user decision or external fact.

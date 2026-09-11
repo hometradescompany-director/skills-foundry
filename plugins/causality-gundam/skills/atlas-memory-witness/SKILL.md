@@ -1,30 +1,32 @@
 ---
-name: atlas-procedural-memory
-description: Turn qualified Atlas knowledge into versioned executable procedures and skills with prerequisites, permissions, tests, receipts and rollback boundaries.
+name: atlas-memory-witness
+description: Witness Atlas memory transitions by recording what moved, changed, disappeared or was reconstructed without claiming that integrity proves factual truth.
 ---
 
-# Atlas Procedural Memory
+# Atlas Memory Witness
 
-Use when knowledge must become a repeatable method, checklist, skill, tool workflow or provider-specific operating procedure.
+This is the evidentiary boundary across the four memory skills. It is distinct from Witness Integrator, which handles Atlas tamper-evident media capture.
 
-## Outcome
+## Required receipt
 
-Produce a versioned procedure whose inputs, outputs, prerequisites, authority, failure states, tests and rollback path are explicit.
+For every capture, retrieval, promotion, compaction, defragmentation, supersession or procedure invocation, record:
 
-## Procedure
+- operation identity and authorised actor;
+- source and destination memory class;
+- input identifiers and output identifiers;
+- transformations and selection criteria;
+- preserved governing decisions;
+- omitted or superseded material;
+- token, credit, latency or storage measurements when observable;
+- evidence and permission standing;
+- verification result and typed absences;
+- reversal or reconstruction route.
 
-1. Link the procedure to the semantic rule and episodes that justify it.
-2. Define trigger, authorised actor, required inputs, environmental assumptions and prohibited actions.
-3. Separate canonical procedure from provider embodiment. Provider adapters translate mechanics but cannot change doctrine.
-4. Make every external mutation require current authority and live-state verification.
-5. Define observable success and meaningful failure invariants, not wording snapshots.
-6. Test ordinary use, contradiction, missing dependency, stale state, permission denial, partial completion and recovery.
-7. Version rather than overwrite. Preserve the predecessor and migration note.
-8. Ask Memory Witness to record invocation, selected version, inputs, outputs, mutations, cost and test receipt.
+## Rules
 
-## Stop conditions
+Witness observes; it does not decide semantic truth, choose the task objective or grant permission. Integrity proves that a recorded object has not changed under the declared mechanism; it does not prove the underlying claim is true. A broken or unavailable verification state stays visible.
 
-Do not activate a procedure on a target's behalf unless currently authorised. Do not publish untested capability as implemented, or generalise a source-specific dependency without declaring it.
+For defragmentation, compare the original and projected contexts using decision survival, provenance survival, reconstruction success, task result, active-token reduction and provider cost. Reject a saving that changes the authorised decision.
 
 ## Suite contract
 
@@ -36,6 +38,7 @@ This skill operates inside the Atlas memory cycle. It does not own all memory an
 - Procedural memory owns executable methods and their validation state.
 - Memory Witness records every promotion, retrieval, compaction, supersession and omission.
 - Atlas Heartbeat keeps the members live, detects stalled or orphaned handoffs and emits attributable pulse receipts.
+- Semantic Gravity compresses task context into stable relational coordinates without erasing source events.
 - Atlas Continuity coordinates the cycle without rewriting history.
 
 Preserve identity, event time, observation time, source, authority, permission, confidence, supersession and typed absence. A retrieval miss is never proof that an event never occurred. Never promote assistant-generated interpretation into user decision or external fact.

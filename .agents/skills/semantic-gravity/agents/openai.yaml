@@ -1,0 +1,12 @@
+display_name: Semantic Gravity
+summary: Compresses context into recoverable relational coordinates.
+category: continuity
+artifact_class: skill
+artifact_portability: target-profiled
+requires:
+  - Atlas memory suite contract
+when_to_use:
+  - Reducing complex or repeated context while preserving decisions and provenance.
+when_not_to_use:
+  - The source path cannot be recovered
+  - Compression would hide disagreement or change authority

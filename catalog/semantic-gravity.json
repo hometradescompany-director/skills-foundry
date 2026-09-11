@@ -1,0 +1,64 @@
+{
+  "artifactClass": "skill",
+  "version": "0.1.0",
+  "lifecycleStatus": "draft",
+  "lineage": {
+    "predecessor": {
+      "state": "unknown"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "dependencies": [
+    {
+      "kind": "suite",
+      "name": "Atlas memory suite contract",
+      "standing": "required"
+    }
+  ],
+  "tests": {
+    "status": "not_run",
+    "lastVerified": "2026-09-12"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched"
+  },
+  "name": "semantic-gravity",
+  "displayName": "Semantic Gravity",
+  "source": {
+    "project": "Atlas memory and token defragmentation research",
+    "projectId": {
+      "state": "unknown"
+    },
+    "snapshotOrCommit": {
+      "state": "unknown"
+    },
+    "paths": [
+      "src/modules/registry/KERNEL.md",
+      "src/modules/ARCHITECTURE.md",
+      "src/modules/auditability/lib/heartbeat.ts"
+    ],
+    "harvestedAt": "2026-09-12",
+    "evidenceStatus": "user-directed-and-repository-grounded"
+  },
+  "compatibility": {
+    "targets": [
+      "atlas-windows",
+      "lovable",
+      "openai",
+      "google-cloud"
+    ],
+    "runtimeRequirements": []
+  },
+  "transformationNotes": "Defines loss-bounded semantic compression as a witnessed transformation over the existing memory suite. It creates no parallel store, event stream or authority."
+}
