@@ -1,0 +1,23 @@
+{
+  "name": "atlas-living-continuity",
+  "version": "0.1.0",
+  "description": "Evidence-backed working, episodic, semantic and procedural memory coordinated by Atlas Continuity, Memory Witness and Heartbeat.",
+  "author": {
+    "name": "Endless Technologies"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Atlas Living Continuity",
+    "shortDescription": "Living continuity across memory, evidence and time.",
+    "longDescription": "Coordinates seven bounded Atlas skills to recover relevant history, preserve provenance, distinguish typed absence, witness memory transitions and keep long-running work coherent across interruptions without inventing background agency.",
+    "developerName": "Endless Technologies",
+    "category": "Productivity",
+    "capabilities": [
+      "continuity",
+      "memory",
+      "provenance",
+      "liveness"
+    ],
+    "defaultPrompt": "Use Atlas Continuity to recover the relevant evidence, build a bounded current-state projection, and coordinate the appropriate memory skills without rewriting history."
+  }
+}
