@@ -1,0 +1,12 @@
+display_name: Atlas Memory Witness
+summary: Records and verifies transitions across the memory cycle.
+category: evidence
+artifact_class: skill
+artifact_portability: target-profiled
+requires:
+  - Atlas memory suite contract
+when_to_use:
+  - Records and verifies transitions across the memory cycle.
+when_not_to_use:
+  - A narrower existing skill fully covers the request
+  - Required authority or evidence is unavailable

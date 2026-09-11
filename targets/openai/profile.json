@@ -1,0 +1,17 @@
+{
+  "id": "openai",
+  "displayName": "OpenAI",
+  "summary": "OpenAI and Codex embodiment for Responses, tools, files, retrieval, compaction and prompt caching.",
+  "platform": "openai",
+  "activationRules": [
+    "Separate logical lineage from billable input.",
+    "Preserve compaction items and source receipts.",
+    "Measure cached and uncached input when usage metadata is available.",
+    "Do not expose hidden reasoning or claim access to proprietary internals."
+  ],
+  "infrastructure": {
+    "witnessProtocol": "adapter-required",
+    "rowLevelSecurity": "service-dependent",
+    "contextTelemetry": "usage-metadata-dependent"
+  }
+}

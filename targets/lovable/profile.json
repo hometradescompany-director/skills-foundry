@@ -1,0 +1,17 @@
+{
+  "id": "lovable",
+  "displayName": "Lovable",
+  "summary": "Lovable project embodiment spanning build chat, repository sync, Cloud runtime and deployed AI.",
+  "platform": "lovable",
+  "activationRules": [
+    "Separate build credits, Cloud usage and deployed AI usage.",
+    "Treat preview, repository and deployment as distinct states.",
+    "Preserve Git history connected to Lovable; never force-push.",
+    "Request explicit approval before a credit-consuming mutation when cost is uncertain."
+  ],
+  "infrastructure": {
+    "witnessProtocol": "adapter-required",
+    "rowLevelSecurity": "project-dependent",
+    "contextTelemetry": "partial"
+  }
+}

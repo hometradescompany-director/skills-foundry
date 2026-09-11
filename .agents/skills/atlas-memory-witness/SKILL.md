@@ -1,0 +1,53 @@
+---
+name: atlas-memory-witness
+description: Witness Atlas memory transitions by recording what moved, changed, disappeared or was reconstructed without claiming that integrity proves factual truth.
+---
+
+# Atlas Memory Witness
+
+This is the evidentiary boundary across the four memory skills. It is distinct from Witness Integrator, which handles Atlas tamper-evident media capture.
+
+## Required receipt
+
+For every capture, retrieval, promotion, compaction, defragmentation, supersession or procedure invocation, record:
+
+- operation identity and authorised actor;
+- source and destination memory class;
+- input identifiers and output identifiers;
+- transformations and selection criteria;
+- preserved governing decisions;
+- omitted or superseded material;
+- token, credit, latency or storage measurements when observable;
+- evidence and permission standing;
+- verification result and typed absences;
+- reversal or reconstruction route.
+
+## Rules
+
+Witness observes; it does not decide semantic truth, choose the task objective or grant permission. Integrity proves that a recorded object has not changed under the declared mechanism; it does not prove the underlying claim is true. A broken or unavailable verification state stays visible.
+
+For defragmentation, compare the original and projected contexts using decision survival, provenance survival, reconstruction success, task result, active-token reduction and provider cost. Reject a saving that changes the authorised decision.
+
+## Suite contract
+
+This skill operates inside the Atlas memory cycle. It does not own all memory and must not silently perform another skill's job.
+
+- Working memory owns the bounded active projection.
+- Episodic memory owns immutable experience records.
+- Semantic memory owns qualified reusable meaning derived from evidence.
+- Procedural memory owns executable methods and their validation state.
+- Memory Witness records every promotion, retrieval, compaction, supersession and omission.
+- Atlas Continuity coordinates the cycle without rewriting history.
+
+Preserve identity, event time, observation time, source, authority, permission, confidence, supersession and typed absence. A retrieval miss is never proof that an event never occurred. Never promote assistant-generated interpretation into user decision or external fact.
+
+## Target embodiment
+
+Read the active Foundry target profile and translate the procedure without changing its doctrine.
+
+- **Atlas Windows:** use local files, repositories and approved connectors; preserve platform paths and offline recovery. Do not treat local cache as canonical history.
+- **Lovable:** treat chat, project files, build output, Cloud usage and deployed AI usage as distinct event streams. Never equate a rendered preview with repository or deployment truth.
+- **OpenAI:** distinguish messages, response items, tool results, compaction items, cached prefixes, files and retrieved context. Track billable input separately from logical lineage.
+- **Google Cloud:** distinguish prompt contents, cached content, Cloud Storage sources, Vertex or Gemini usage metadata, region, TTL and project identity. Never imply a cache persists after expiry.
+
+If required provider telemetry is unavailable, return a typed absence and continue only when the remaining evidence supports the task.
