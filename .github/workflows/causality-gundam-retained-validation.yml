@@ -1,0 +1,80 @@
+name: Causality Gundam retained validation
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/causality-gundam-retained-validation.yml'
+      - 'plugins/causality-gundam/**'
+      - '.agents/skills/**'
+      - 'catalog/**'
+      - 'targets/**'
+      - 'tooling/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Record source and runner
+        shell: bash
+        run: |
+          mkdir -p retained-evidence
+          {
+            echo "workflow_url=https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo "repository=${GITHUB_REPOSITORY}"
+            echo "tested_sha=$(git rev-parse HEAD)"
+            echo "runner_name=${RUNNER_NAME}"
+            echo "runner_os=${RUNNER_OS}"
+            echo "runner_arch=${RUNNER_ARCH}"
+            echo "plugin_version=$(node -p \"require('./plugins/causality-gundam/.codex-plugin/plugin.json').version\")"
+            echo "node=$(node --version)"
+            echo "npm=$(npm --version)"
+          } | tee retained-evidence/run-metadata.txt
+
+      - name: Run retained commands
+        shell: bash
+        run: |
+          set +e
+          run_cmd() {
+            name="$1"; shift
+            printf '%s\n' "$*" > "retained-evidence/${name}.command.txt"
+            "$@" > "retained-evidence/${name}.log" 2>&1
+            code=$?
+            printf '%s\n' "$code" > "retained-evidence/${name}.exit-code.txt"
+            cat "retained-evidence/${name}.log"
+            return $code
+          }
+
+          failed=0
+          run_cmd structural_plugin_validation npm test || failed=1
+          run_cmd doctrine_lint npm run doctrine:lint || failed=1
+          run_cmd export_pass_1 node tooling/skill-exporter/index.mjs --all --target generic --dry-run || failed=1
+          cp retained-evidence/export_pass_1.log retained-evidence/export-pass-1.txt
+          run_cmd export_pass_2 node tooling/skill-exporter/index.mjs --all --target generic --dry-run || failed=1
+          cp retained-evidence/export_pass_2.log retained-evidence/export-pass-2.txt
+          printf '%s\n' 'diff -u retained-evidence/export-pass-1.txt retained-evidence/export-pass-2.txt' > retained-evidence/export_determinism.command.txt
+          diff -u retained-evidence/export-pass-1.txt retained-evidence/export-pass-2.txt > retained-evidence/export-determinism.diff
+          code=$?
+          printf '%s\n' "$code" > retained-evidence/export_determinism.exit-code.txt
+          if [ "$code" -ne 0 ]; then failed=1; fi
+          run_cmd typecheck npx tsc --noEmit || failed=1
+          run_cmd build npm run build || failed=1
+          exit $failed
+
+      - name: Upload retained evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: causality-gundam-${{ github.sha }}
+          path: retained-evidence/
+          retention-days: 90
