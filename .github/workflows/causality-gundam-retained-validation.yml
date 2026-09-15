@@ -62,9 +62,11 @@ jobs:
           cp retained-evidence/export_pass_1.log retained-evidence/export-pass-1.txt
           run_cmd export_pass_2 node tooling/skill-exporter/index.mjs --all --target generic --dry-run || failed=1
           cp retained-evidence/export_pass_2.log retained-evidence/export-pass-2.txt
-          diff -u retained-evidence/export-pass-1.txt retained-evidence/export-pass-2.txt > retained-evidence/export-determinism.diff || failed=1
           printf '%s\n' 'diff -u retained-evidence/export-pass-1.txt retained-evidence/export-pass-2.txt' > retained-evidence/export_determinism.command.txt
-          printf '%s\n' "$?" > retained-evidence/export_determinism.exit-code.txt
+          diff -u retained-evidence/export-pass-1.txt retained-evidence/export-pass-2.txt > retained-evidence/export-determinism.diff
+          code=$?
+          printf '%s\n' "$code" > retained-evidence/export_determinism.exit-code.txt
+          if [ "$code" -ne 0 ]; then failed=1; fi
           run_cmd typecheck npx tsc --noEmit || failed=1
           run_cmd build npm run build || failed=1
           exit $failed
