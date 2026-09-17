@@ -1,0 +1,1 @@
+export interface TransitionMetric{id:string;eventRef:string;startedAt:string;finishedAt:string;status:'passed'|'failed'|'stalled';evidenceRef:string;}export const metricFindings=(xs:readonly TransitionMetric[])=>xs.flatMap(x=>x.finishedAt<x.startedAt?[`${x.id}: negative duration`]:!x.evidenceRef?[`${x.id}: metric lacks evidence`]:[]);
