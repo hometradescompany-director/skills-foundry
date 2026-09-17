@@ -1,0 +1,1 @@
+import{describe,expect,test}from'bun:test';import{hashReceipt,receiptFindings}from'../../src/lib/holonata/receipt-chain';describe('receipts',()=>test('links exact predecessor hash',()=>{const a={id:'a',payloadHash:'p',actorRef:'x',at:'1'};expect(receiptFindings([a,{id:'b',previousHash:hashReceipt(a),payloadHash:'q',actorRef:'y',at:'2'}])).toEqual([]);}));
