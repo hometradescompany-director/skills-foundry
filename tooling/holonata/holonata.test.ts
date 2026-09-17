@@ -2,6 +2,9 @@ import { describe, expect, test } from 'bun:test';
 import { canonicalHSN, decodeHSN, encodeHSN } from '../../src/lib/holonata/hsn';
 import { addIdentity, addRelation, createHIR, validateHIR } from '../../src/lib/holonata/hir';
 import { HSL } from '../../src/lib/holonata/hsl';
+import { holonataCoreFindings, holonataInvariantFindings } from '../../src/lib/holonata/invariants';
+import { HIRDocumentSchema, parseHIRDocument, safeParseHIRDocument } from '../../src/lib/holonata/schema';
+import { HSL_CORE_SYMBOLS, resolveSemanticSymbol, semanticAddress, semanticSymbolRegistryViolations } from '../../src/lib/holonata/symbols';
 
 describe('Holoñata semantic core', () => {
   test('HSL transition produces valid HIR and deterministic HSN round-trip', () => {
@@ -59,5 +62,60 @@ describe('Holoñata semantic core', () => {
     expect(doc.states.some((state) => Object.prototype.hasOwnProperty.call(state.values, 'tone'))).toBe(false);
     expect(doc.projections[0]?.tone).toBe('ominous');
     expect(doc.projections[0]?.genre).toBe('xianxia');
+  });
+
+  test('runtime schema rejects structurally invalid HIR before semantic use', () => {
+    const invalid = { ...createHIR('schema-reject'), events: [{ id: '', type: '' }] };
+    expect(HIRDocumentSchema.safeParse(invalid).success).toBe(false);
+    expect(safeParseHIRDocument(invalid).success).toBe(false);
+  });
+
+  test('runtime parser also enforces HIR semantic references', () => {
+    let doc = createHIR('semantic-reject');
+    doc = addIdentity(doc, { id: 'identity:a' });
+    doc = addRelation(doc, { id: 'relation:1', from: 'identity:a', type: 'knows', to: 'identity:missing' });
+    expect(() => parseHIRDocument(doc)).toThrow('unknown-reference');
+  });
+
+  test('HSL core semantic addresses are stable and collision-free', () => {
+    expect(semanticSymbolRegistryViolations()).toEqual([]);
+    expect(holonataCoreFindings()).toEqual([]);
+    expect(new Set(HSL_CORE_SYMBOLS.map((symbol) => symbol.address)).size).toBe(HSL_CORE_SYMBOLS.length);
+    expect(semanticAddress('core', 'event', '0.1')).toBe('hsl://core/event@0.1');
+    expect(resolveSemanticSymbol('E')?.address).toBe('hsl://core/event@0.1');
+  });
+
+  test('Broken Arrow invariant suite accepts a valid witnessed transition', () => {
+    const doc = HSL.transition({
+      id: 'reviewed',
+      actorId: 'steward',
+      actorKind: 'human',
+      subjectId: 'artifact',
+      subjectKind: 'document',
+      eventType: 'artifact.reviewed',
+      before: { status: 'draft' },
+      after: { status: 'reviewed' },
+      capability: 'review_artifact',
+      authorityEffect: 'require',
+      observerId: 'atlas',
+      observationChannel: 'test',
+      provenanceSource: 'fixture://reviewed',
+    });
+    expect(holonataInvariantFindings(doc)).toEqual([]);
+  });
+
+  test('Broken Arrow invariant suite rejects allow authority without a source', () => {
+    const doc = HSL.transition({
+      id: 'unsafe-allow',
+      actorId: 'agent',
+      subjectId: 'artifact',
+      eventType: 'artifact.changed',
+      before: { status: 'draft' },
+      after: { status: 'changed' },
+      capability: 'change_artifact',
+      authorityEffect: 'allow',
+      provenanceSource: 'fixture://unsafe-allow',
+    });
+    expect(holonataInvariantFindings(doc).some((x) => x.code === 'allow-without-source')).toBe(true);
   });
 });
