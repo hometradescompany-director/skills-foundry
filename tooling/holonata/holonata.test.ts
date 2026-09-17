@@ -4,6 +4,13 @@ import { addIdentity, addRelation, createHIR, validateHIR } from '../../src/lib/
 import { HSL } from '../../src/lib/holonata/hsl';
 import { holonataCoreFindings, holonataInvariantFindings } from '../../src/lib/holonata/invariants';
 import { HIRDocumentSchema, parseHIRDocument, safeParseHIRDocument } from '../../src/lib/holonata/schema';
+import {
+  collapseProjectedCell,
+  createSpotlightProjectionFrame,
+  projectSpotlightMatrix,
+  projectionMultiplicities,
+  spotlightProjectionFindings,
+} from '../../src/lib/holonata/spotlight';
 import { HSL_CORE_SYMBOLS, resolveSemanticSymbol, semanticAddress, semanticSymbolRegistryViolations } from '../../src/lib/holonata/symbols';
 
 describe('Holoñata semantic core', () => {
@@ -129,5 +136,58 @@ describe('Holoñata semantic core', () => {
     expect(HSN_LIMITS.maxSourceChars).toBeGreaterThan(HSN_LIMITS.maxRecordChars);
     const oversized = '🪅HSN/0.1|"x"\n' + 'I|' + 'x'.repeat(HSN_LIMITS.maxRecordChars + 1);
     expect(() => decodeHSN(oversized)).toThrow('line-size limit');
+  });
+
+  test('single-focus projection turns seven canonical holons into eight visible positions without creating an eighth identity', () => {
+    const canonical = ['a', 'b', 'c', 'd', 'e', 'f', 'g'] as const;
+    const frame = createSpotlightProjectionFrame('frame-1', canonical, 'd');
+
+    expect(frame.canonicalIds).toEqual(canonical);
+    expect(frame.axis).toHaveLength(8);
+    expect(new Set(frame.axis.map((face) => face.canonicalId)).size).toBe(7);
+    expect(frame.axis.filter((face) => face.canonicalId === 'd')).toHaveLength(2);
+    expect(frame.authorityGranted).toBe(false);
+    expect(frame.sovereigntyGranted).toBe(false);
+    expect(spotlightProjectionFindings(frame)).toEqual([]);
+  });
+
+  test('seven-by-seven canonical relation space projects to eight-by-eight and collapses losslessly by canonical identity', () => {
+    const frame = createSpotlightProjectionFrame('frame-2', ['a', 'b', 'c', 'd', 'e', 'f', 'g'], 'd');
+    const matrix = projectSpotlightMatrix(frame);
+    const multiplicities = projectionMultiplicities(frame);
+
+    expect(matrix).toHaveLength(64);
+    expect(multiplicities).toHaveLength(49);
+    expect(multiplicities.filter((entry) => entry.projectedCount === 1)).toHaveLength(36);
+    expect(multiplicities.filter((entry) => entry.projectedCount === 2)).toHaveLength(12);
+    expect(multiplicities.filter((entry) => entry.projectedCount === 4)).toHaveLength(1);
+
+    const spotlightSelf = matrix.filter(
+      (cell) => cell.canonicalRowId === 'd' && cell.canonicalColumnId === 'd',
+    );
+    expect(spotlightSelf).toHaveLength(4);
+    expect(spotlightSelf.map(collapseProjectedCell)).toEqual([
+      ['d', 'd'],
+      ['d', 'd'],
+      ['d', 'd'],
+      ['d', 'd'],
+    ]);
+  });
+
+  test('spotlight ownership can rotate without changing the canonical set', () => {
+    const canonical = ['a', 'b', 'c', 'd', 'e', 'f', 'g'] as const;
+    const first = createSpotlightProjectionFrame('frame-a', canonical, 'a');
+    const later = createSpotlightProjectionFrame('frame-g', canonical, 'g');
+
+    expect(first.canonicalIds).toEqual(later.canonicalIds);
+    expect(first.spotlightId).toBe('a');
+    expect(later.spotlightId).toBe('g');
+    expect(first.axis.filter((face) => face.kind === 'spotlight').map((face) => face.canonicalId)).toEqual(['a']);
+    expect(later.axis.filter((face) => face.kind === 'spotlight').map((face) => face.canonicalId)).toEqual(['g']);
+  });
+
+  test('spotlight projection rejects multiple canonical copies or a spotlight outside the canonical set', () => {
+    expect(() => createSpotlightProjectionFrame('dup', ['a', 'a', 'b'], 'a')).toThrow('unique');
+    expect(() => createSpotlightProjectionFrame('outside', ['a', 'b', 'c'], 'z')).toThrow('not present');
   });
 });
