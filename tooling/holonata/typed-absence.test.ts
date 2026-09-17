@@ -1,0 +1,1 @@
+import{describe,expect,test}from'bun:test';import{absenceFindings}from'../../src/lib/holonata/typed-absence';describe('typed absence',()=>test('requires search scope',()=>expect(absenceFindings([{id:'a',targetRef:'x',kind:'cannot-locate',scope:'',observedAt:'2026'}])).toHaveLength(1)));
