@@ -1,0 +1,1 @@
+export interface ImportEnvelope<T>{id:string;sourceSystem:string;sourceRef:string;observedAt:string;payload:T;authorityImported:false;}export const importFindings=<T>(x:ImportEnvelope<T>)=>!x.sourceSystem||!x.sourceRef?['import source incomplete']:x.authorityImported!==false?['imports cannot carry authority']:[];
