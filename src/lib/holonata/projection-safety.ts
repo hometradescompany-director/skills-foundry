@@ -1,0 +1,1 @@
+export interface ProjectionReceipt{id:string;sourceRefs:readonly string[];renderedRefs:readonly string[];authorityGranted:false;canonicalMutation:false;}export const projectionFindings=(x:ProjectionReceipt)=>x.sourceRefs.length===0?['projection needs source']:x.authorityGranted!==false||x.canonicalMutation!==false?['projection crossed canonical boundary']:[];
