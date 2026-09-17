@@ -1,0 +1,1 @@
+export interface SchemaMigration{id:string;from:string;to:string;applyRef:string;reverseRef?:string;evidenceRef:string;}export const migrationFindings=(xs:readonly SchemaMigration[])=>xs.flatMap(x=>x.from===x.to?[`${x.id}: migration does not change version`]:!x.applyRef||!x.evidenceRef?[`${x.id}: migration lacks implementation or evidence`]:[]);
