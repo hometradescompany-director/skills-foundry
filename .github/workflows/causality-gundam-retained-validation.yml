@@ -59,7 +59,7 @@ jobs:
           }
 
           failed=0
-          run_cmd structural_plugin_validation bun test || failed=1
+          run_cmd structural_plugin_validation bun run test || failed=1
           run_cmd doctrine_lint bun run doctrine:lint || failed=1
           run_cmd export_pass_1 node tooling/skill-exporter/index.mjs --all --target generic --dry-run || failed=1
           cp retained-evidence/export_pass_1.log retained-evidence/export-pass-1.txt
