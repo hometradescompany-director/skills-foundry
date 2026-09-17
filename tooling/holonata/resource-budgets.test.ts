@@ -1,0 +1,1 @@
+import{describe,expect,test}from'bun:test';import{admit}from'../../src/lib/holonata/resource-budgets';describe('budgets',()=>test('fails closed above any bound',()=>expect(admit({maxDepth:1,maxRecords:1,maxBytes:1,maxMillis:1},{depth:2,records:1,bytes:1,millis:1})).toBe(false)));
