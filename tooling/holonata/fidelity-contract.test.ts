@@ -1,0 +1,1 @@
+import{describe,expect,test}from'bun:test';import{fidelityFindings,fidelitySatisfied}from'../../src/lib/holonata/fidelity-contract';describe('fidelity',()=>test('required invariant cannot be declared lost',()=>expect(fidelityFindings({id:'f',required:['identity'],permittedLoss:['identity']})).toHaveLength(1)));
