@@ -1,0 +1,1 @@
+export interface ResourceBudget{maxDepth:number;maxRecords:number;maxBytes:number;maxMillis:number;}export interface ResourceDemand{depth:number;records:number;bytes:number;millis:number;}export const admit=(b:ResourceBudget,d:ResourceDemand)=>d.depth<=b.maxDepth&&d.records<=b.maxRecords&&d.bytes<=b.maxBytes&&d.millis<=b.maxMillis;
