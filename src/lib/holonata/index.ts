@@ -5,3 +5,4 @@ export * from './hsl';
 export * from './schema';
 export * from './symbols';
 export * from './invariants';
+export * from './spotlight';
