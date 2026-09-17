@@ -1,0 +1,1 @@
+import{describe,expect,test}from'bun:test';import{migrationFindings}from'../../src/lib/holonata/schema-migrations';describe('migrations',()=>test('rejects no-op version migration',()=>expect(migrationFindings([{id:'m',from:'1',to:'1',applyRef:'a',evidenceRef:'p'}])).toHaveLength(1)));
