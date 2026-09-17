@@ -1,4 +1,11 @@
 import { describe, expect, test } from 'bun:test';
+import {
+  GENERATIVE_ARITY_LADDER,
+  PINATA_LINEAGE,
+  PINATA_MECHANIC,
+  PINATA_OPERATIONS,
+  pinataTransitionFindings,
+} from '../../src/lib/holonata/generative-cycle';
 import { canonicalHSN, decodeHSN, encodeHSN, HSN_LIMITS } from '../../src/lib/holonata/hsn';
 import { addIdentity, addRelation, createHIR, validateHIR } from '../../src/lib/holonata/hir';
 import { HSL } from '../../src/lib/holonata/hsl';
@@ -189,5 +196,40 @@ describe('Holoñata semantic core', () => {
   test('spotlight projection rejects multiple canonical copies or a spotlight outside the canonical set', () => {
     expect(() => createSpotlightProjectionFrame('dup', ['a', 'a', 'b'], 'a')).toThrow('unique');
     expect(() => createSpotlightProjectionFrame('outside', ['a', 'b', 'c'], 'z')).toThrow('not present');
+  });
+
+  test('piñata mechanic records the one-two-three-many ladder and the lineage mnemonic without granting sovereignty', () => {
+    expect(GENERATIVE_ARITY_LADDER).toEqual([1, 2, 3, 'many']);
+    expect(PINATA_LINEAGE.map((stage) => stage.glyph)).toEqual(['•', '○', '◉', '☯']);
+    expect(PINATA_MECHANIC.originStanding).toBe('outside-contract');
+    expect(PINATA_MECHANIC.authorityGranted).toBe(false);
+    expect(PINATA_MECHANIC.sovereigntyGranted).toBe(false);
+    expect(PINATA_OPERATIONS).toContain('receive');
+    expect(PINATA_OPERATIONS).toContain('incubate');
+    expect(PINATA_OPERATIONS).toContain('project');
+    expect(PINATA_OPERATIONS).toContain('recur');
+  });
+
+  test('piñata transitions require attributable input output and provenance, and self-transition is explicit recursion', () => {
+    expect(pinataTransitionFindings({
+      operation: 'transform',
+      inputId: 'event:a',
+      outputId: 'event:b',
+      provenanceRef: 'fixture://a-to-b',
+    })).toEqual([]);
+
+    expect(pinataTransitionFindings({
+      operation: 'transform',
+      inputId: 'event:a',
+      outputId: 'event:a',
+      provenanceRef: 'fixture://same',
+    }).some((finding) => finding.code === 'self-transition-without-recur')).toBe(true);
+
+    expect(pinataTransitionFindings({
+      operation: 'recur',
+      inputId: 'event:a',
+      outputId: 'event:a',
+      provenanceRef: 'fixture://recur',
+    })).toEqual([]);
   });
 });
