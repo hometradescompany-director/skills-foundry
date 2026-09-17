@@ -22,13 +22,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
 
       - name: Record source and runner
         shell: bash
         run: |
           mkdir -p retained-evidence
+          plugin_version="$(node -p 'require("./plugins/causality-gundam/.codex-plugin/plugin.json").version')"
           {
             echo "workflow_url=https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
             echo "repository=${GITHUB_REPOSITORY}"
@@ -36,9 +39,9 @@ jobs:
             echo "runner_name=${RUNNER_NAME}"
             echo "runner_os=${RUNNER_OS}"
             echo "runner_arch=${RUNNER_ARCH}"
-            echo "plugin_version=$(node -p \"require('./plugins/causality-gundam/.codex-plugin/plugin.json').version\")"
+            echo "plugin_version=${plugin_version}"
             echo "node=$(node --version)"
-            echo "npm=$(npm --version)"
+            echo "bun=$(bun --version)"
           } | tee retained-evidence/run-metadata.txt
 
       - name: Run retained commands
@@ -55,9 +58,32 @@ jobs:
             return $code
           }
 
+          validate_causality_gundam() {
+            node --input-type=module <<'NODE'
+          import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+
+          const root = 'plugins/causality-gundam';
+          const manifest = JSON.parse(readFileSync(`${root}/.codex-plugin/plugin.json`, 'utf8'));
+          if (manifest.name !== 'causality-gundam') throw new Error('unexpected plugin name');
+          if (manifest.skills !== './skills/') throw new Error('manifest skills path must be ./skills/');
+
+          const skillsRoot = `${root}/skills`;
+          const skills = readdirSync(skillsRoot).filter((name) =>
+            statSync(`${skillsRoot}/${name}`).isDirectory()
+          );
+          if (skills.length !== 8) throw new Error(`expected 8 skills, found ${skills.length}`);
+          for (const skill of skills) {
+            if (!existsSync(`${skillsRoot}/${skill}/SKILL.md`)) {
+              throw new Error(`${skill} is missing SKILL.md`);
+            }
+          }
+          console.log(`validated Causality Gundam manifest and ${skills.length} packaged skills`);
+          NODE
+          }
+
           failed=0
-          run_cmd structural_plugin_validation npm test || failed=1
-          run_cmd doctrine_lint npm run doctrine:lint || failed=1
+          run_cmd structural_plugin_validation validate_causality_gundam || failed=1
+          run_cmd doctrine_lint bun run doctrine:lint || failed=1
           run_cmd export_pass_1 node tooling/skill-exporter/index.mjs --all --target generic --dry-run || failed=1
           cp retained-evidence/export_pass_1.log retained-evidence/export-pass-1.txt
           run_cmd export_pass_2 node tooling/skill-exporter/index.mjs --all --target generic --dry-run || failed=1
@@ -67,8 +93,8 @@ jobs:
           code=$?
           printf '%s\n' "$code" > retained-evidence/export_determinism.exit-code.txt
           if [ "$code" -ne 0 ]; then failed=1; fi
-          run_cmd typecheck npx tsc --noEmit || failed=1
-          run_cmd build npm run build || failed=1
+          run_cmd typecheck bunx tsc --noEmit || failed=1
+          run_cmd build bun run build || failed=1
           exit $failed
 
       - name: Upload retained evidence
