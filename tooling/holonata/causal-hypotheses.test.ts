@@ -1,0 +1,1 @@
+import{describe,expect,test}from'bun:test';import{causalFindings}from'../../src/lib/holonata/causal-hypotheses';describe('causality',()=>test('rejects unsupported support',()=>expect(causalFindings([{id:'h',causeRef:'a',effectRef:'b',standing:'supported',evidenceRefs:[]}])).toHaveLength(1)));
