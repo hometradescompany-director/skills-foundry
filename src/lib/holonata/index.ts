@@ -7,3 +7,4 @@ export * from './symbols';
 export * from './invariants';
 export * from './spotlight';
 export * from './generative-cycle';
+export * from './identity-registry';
