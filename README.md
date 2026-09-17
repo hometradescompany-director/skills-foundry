@@ -4,6 +4,26 @@ A dedicated home for harvesting, authoring, validating, versioning, testing, vie
 
 This project was previously **Hub Architecture Creator**, which held a single hand-written architecture skill. That lineage is recorded in `docs/provenance/lineage.md`; nothing was silently discarded.
 
+## Holoñata semantic core
+
+The repository also contains the experimental HIR / HSN / HSL semantic core under `src/lib/holonata/`.
+
+Its generative mechanic is intentionally small and explicit:
+
+`1 -> 2 -> 3 -> many`
+
+with composable operations:
+
+`abstract -> bound -> receive -> incubate -> differentiate -> transform -> project -> recur`
+
+The author-declared lineage mnemonic is:
+
+`• -> ○ -> ◉ -> ☯`
+
+The point represents the first distinguishable one; the circle introduces a holon boundary; the differentiated circle introduces an internal relation or distinction; Taiji represents dynamic complementary transformation and recurrence without a permanent sovereign state. This sequence is recorded as design provenance and a mnemonic, not as a universal historical or physical claim.
+
+The executable contract is `PinataGenerativeMechanic/v0` in `src/lib/holonata/generative-cycle.ts`; the longer rationale lives in `docs/holonata-semantic-core-v0.1.md`.
+
 ## The boundary that defines this project
 
 ```text

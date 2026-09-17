@@ -1,7 +1,24 @@
 import { describe, expect, test } from 'bun:test';
-import { canonicalHSN, decodeHSN, encodeHSN } from '../../src/lib/holonata/hsn';
+import {
+  GENERATIVE_ARITY_LADDER,
+  PINATA_LINEAGE,
+  PINATA_MECHANIC,
+  PINATA_OPERATIONS,
+  pinataTransitionFindings,
+} from '../../src/lib/holonata/generative-cycle';
+import { canonicalHSN, decodeHSN, encodeHSN, HSN_LIMITS } from '../../src/lib/holonata/hsn';
 import { addIdentity, addRelation, createHIR, validateHIR } from '../../src/lib/holonata/hir';
 import { HSL } from '../../src/lib/holonata/hsl';
+import { holonataCoreFindings, holonataInvariantFindings } from '../../src/lib/holonata/invariants';
+import { HIRDocumentSchema, parseHIRDocument, safeParseHIRDocument } from '../../src/lib/holonata/schema';
+import {
+  collapseProjectedCell,
+  createSpotlightProjectionFrame,
+  projectSpotlightMatrix,
+  projectionMultiplicities,
+  spotlightProjectionFindings,
+} from '../../src/lib/holonata/spotlight';
+import { HSL_CORE_SYMBOLS, resolveSemanticSymbol, semanticAddress, semanticSymbolRegistryViolations } from '../../src/lib/holonata/symbols';
 
 describe('Holoñata semantic core', () => {
   test('HSL transition produces valid HIR and deterministic HSN round-trip', () => {
@@ -59,5 +76,160 @@ describe('Holoñata semantic core', () => {
     expect(doc.states.some((state) => Object.prototype.hasOwnProperty.call(state.values, 'tone'))).toBe(false);
     expect(doc.projections[0]?.tone).toBe('ominous');
     expect(doc.projections[0]?.genre).toBe('xianxia');
+  });
+
+  test('runtime schema rejects structurally invalid HIR before semantic use', () => {
+    const invalid = { ...createHIR('schema-reject'), events: [{ id: '', type: '' }] };
+    expect(HIRDocumentSchema.safeParse(invalid).success).toBe(false);
+    expect(safeParseHIRDocument(invalid).success).toBe(false);
+  });
+
+  test('runtime parser also enforces HIR semantic references', () => {
+    let doc = createHIR('semantic-reject');
+    doc = addIdentity(doc, { id: 'identity:a' });
+    doc = addRelation(doc, { id: 'relation:1', from: 'identity:a', type: 'knows', to: 'identity:missing' });
+    expect(() => parseHIRDocument(doc)).toThrow('unknown-reference');
+  });
+
+  test('HSL core semantic addresses are stable and collision-free', () => {
+    expect(semanticSymbolRegistryViolations()).toEqual([]);
+    expect(holonataCoreFindings()).toEqual([]);
+    expect(new Set(HSL_CORE_SYMBOLS.map((symbol) => symbol.address)).size).toBe(HSL_CORE_SYMBOLS.length);
+    expect(semanticAddress('core', 'event', '0.1')).toBe('hsl://core/event@0.1');
+    expect(resolveSemanticSymbol('E')?.address).toBe('hsl://core/event@0.1');
+  });
+
+  test('Broken Arrow invariant suite accepts a valid witnessed transition', () => {
+    const doc = HSL.transition({
+      id: 'reviewed',
+      actorId: 'steward',
+      actorKind: 'human',
+      subjectId: 'artifact',
+      subjectKind: 'document',
+      eventType: 'artifact.reviewed',
+      before: { status: 'draft' },
+      after: { status: 'reviewed' },
+      capability: 'review_artifact',
+      authorityEffect: 'require',
+      observerId: 'atlas',
+      observationChannel: 'test',
+      provenanceSource: 'fixture://reviewed',
+    });
+    expect(holonataInvariantFindings(doc)).toEqual([]);
+  });
+
+  test('Broken Arrow invariant suite rejects allow authority without a source', () => {
+    const doc = HSL.transition({
+      id: 'unsafe-allow',
+      actorId: 'agent',
+      subjectId: 'artifact',
+      eventType: 'artifact.changed',
+      before: { status: 'draft' },
+      after: { status: 'changed' },
+      capability: 'change_artifact',
+      authorityEffect: 'allow',
+      provenanceSource: 'fixture://unsafe-allow',
+    });
+    expect(holonataInvariantFindings(doc).some((x) => x.code === 'allow-without-source')).toBe(true);
+  });
+
+  test('HSN parser rejects duplicate metadata, empty payloads and structurally invalid records', () => {
+    expect(() => decodeHSN('🪅HSN/0.1|"x"\nM|{}\nM|{}')).toThrow('at most one metadata');
+    expect(() => decodeHSN('🪅HSN/0.1|"x"\nI|')).toThrow('Empty HSN payload');
+    expect(() => decodeHSN('🪅HSN/0.1|"x"\nE|{"id":"","type":""}')).toThrow();
+  });
+
+  test('HSN parser applies bounded source and record limits', () => {
+    expect(HSN_LIMITS.maxSourceChars).toBeGreaterThan(HSN_LIMITS.maxRecordChars);
+    const oversized = '🪅HSN/0.1|"x"\n' + 'I|' + 'x'.repeat(HSN_LIMITS.maxRecordChars + 1);
+    expect(() => decodeHSN(oversized)).toThrow('line-size limit');
+  });
+
+  test('single-focus projection turns seven canonical holons into eight visible positions without creating an eighth identity', () => {
+    const canonical = ['a', 'b', 'c', 'd', 'e', 'f', 'g'] as const;
+    const frame = createSpotlightProjectionFrame('frame-1', canonical, 'd');
+
+    expect(frame.canonicalIds).toEqual(canonical);
+    expect(frame.axis).toHaveLength(8);
+    expect(new Set(frame.axis.map((face) => face.canonicalId)).size).toBe(7);
+    expect(frame.axis.filter((face) => face.canonicalId === 'd')).toHaveLength(2);
+    expect(frame.authorityGranted).toBe(false);
+    expect(frame.sovereigntyGranted).toBe(false);
+    expect(spotlightProjectionFindings(frame)).toEqual([]);
+  });
+
+  test('seven-by-seven canonical relation space projects to eight-by-eight and collapses losslessly by canonical identity', () => {
+    const frame = createSpotlightProjectionFrame('frame-2', ['a', 'b', 'c', 'd', 'e', 'f', 'g'], 'd');
+    const matrix = projectSpotlightMatrix(frame);
+    const multiplicities = projectionMultiplicities(frame);
+
+    expect(matrix).toHaveLength(64);
+    expect(multiplicities).toHaveLength(49);
+    expect(multiplicities.filter((entry) => entry.projectedCount === 1)).toHaveLength(36);
+    expect(multiplicities.filter((entry) => entry.projectedCount === 2)).toHaveLength(12);
+    expect(multiplicities.filter((entry) => entry.projectedCount === 4)).toHaveLength(1);
+
+    const spotlightSelf = matrix.filter(
+      (cell) => cell.canonicalRowId === 'd' && cell.canonicalColumnId === 'd',
+    );
+    expect(spotlightSelf).toHaveLength(4);
+    expect(spotlightSelf.map(collapseProjectedCell)).toEqual([
+      ['d', 'd'],
+      ['d', 'd'],
+      ['d', 'd'],
+      ['d', 'd'],
+    ]);
+  });
+
+  test('spotlight ownership can rotate without changing the canonical set', () => {
+    const canonical = ['a', 'b', 'c', 'd', 'e', 'f', 'g'] as const;
+    const first = createSpotlightProjectionFrame('frame-a', canonical, 'a');
+    const later = createSpotlightProjectionFrame('frame-g', canonical, 'g');
+
+    expect(first.canonicalIds).toEqual(later.canonicalIds);
+    expect(first.spotlightId).toBe('a');
+    expect(later.spotlightId).toBe('g');
+    expect(first.axis.filter((face) => face.kind === 'spotlight').map((face) => face.canonicalId)).toEqual(['a']);
+    expect(later.axis.filter((face) => face.kind === 'spotlight').map((face) => face.canonicalId)).toEqual(['g']);
+  });
+
+  test('spotlight projection rejects multiple canonical copies or a spotlight outside the canonical set', () => {
+    expect(() => createSpotlightProjectionFrame('dup', ['a', 'a', 'b'], 'a')).toThrow('unique');
+    expect(() => createSpotlightProjectionFrame('outside', ['a', 'b', 'c'], 'z')).toThrow('not present');
+  });
+
+  test('piñata mechanic records the one-two-three-many ladder and the lineage mnemonic without granting sovereignty', () => {
+    expect(GENERATIVE_ARITY_LADDER).toEqual([1, 2, 3, 'many']);
+    expect(PINATA_LINEAGE.map((stage) => stage.glyph)).toEqual(['•', '○', '◉', '☯']);
+    expect(PINATA_MECHANIC.originStanding).toBe('outside-contract');
+    expect(PINATA_MECHANIC.authorityGranted).toBe(false);
+    expect(PINATA_MECHANIC.sovereigntyGranted).toBe(false);
+    expect(PINATA_OPERATIONS).toContain('receive');
+    expect(PINATA_OPERATIONS).toContain('incubate');
+    expect(PINATA_OPERATIONS).toContain('project');
+    expect(PINATA_OPERATIONS).toContain('recur');
+  });
+
+  test('piñata transitions require attributable input output and provenance, and self-transition is explicit recursion', () => {
+    expect(pinataTransitionFindings({
+      operation: 'transform',
+      inputId: 'event:a',
+      outputId: 'event:b',
+      provenanceRef: 'fixture://a-to-b',
+    })).toEqual([]);
+
+    expect(pinataTransitionFindings({
+      operation: 'transform',
+      inputId: 'event:a',
+      outputId: 'event:a',
+      provenanceRef: 'fixture://same',
+    }).some((finding) => finding.code === 'self-transition-without-recur')).toBe(true);
+
+    expect(pinataTransitionFindings({
+      operation: 'recur',
+      inputId: 'event:a',
+      outputId: 'event:a',
+      provenanceRef: 'fixture://recur',
+    })).toEqual([]);
   });
 });
