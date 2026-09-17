@@ -12,7 +12,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test": "node tooling/validation/run-all.mjs && bun test src/lib/holonata",
+    "test": "node tooling/validation/run-all.mjs && bun test tooling/holonata",
     "doctrine:lint": "node tooling/doctrine-linter/index.mjs .",
     "skill:export": "node tooling/skill-exporter/index.mjs"
   },
