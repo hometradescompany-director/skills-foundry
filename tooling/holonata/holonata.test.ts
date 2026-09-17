@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { canonicalHSN, decodeHSN, encodeHSN } from '../../src/lib/holonata/hsn';
+import { canonicalHSN, decodeHSN, encodeHSN, HSN_LIMITS } from '../../src/lib/holonata/hsn';
 import { addIdentity, addRelation, createHIR, validateHIR } from '../../src/lib/holonata/hir';
 import { HSL } from '../../src/lib/holonata/hsl';
 import { holonataCoreFindings, holonataInvariantFindings } from '../../src/lib/holonata/invariants';
@@ -117,5 +117,17 @@ describe('Holoñata semantic core', () => {
       provenanceSource: 'fixture://unsafe-allow',
     });
     expect(holonataInvariantFindings(doc).some((x) => x.code === 'allow-without-source')).toBe(true);
+  });
+
+  test('HSN parser rejects duplicate metadata, empty payloads and structurally invalid records', () => {
+    expect(() => decodeHSN('🪅HSN/0.1|"x"\nM|{}\nM|{}')).toThrow('at most one metadata');
+    expect(() => decodeHSN('🪅HSN/0.1|"x"\nI|')).toThrow('Empty HSN payload');
+    expect(() => decodeHSN('🪅HSN/0.1|"x"\nE|{"id":"","type":""}')).toThrow();
+  });
+
+  test('HSN parser applies bounded source and record limits', () => {
+    expect(HSN_LIMITS.maxSourceChars).toBeGreaterThan(HSN_LIMITS.maxRecordChars);
+    const oversized = '🪅HSN/0.1|"x"\n' + 'I|' + 'x'.repeat(HSN_LIMITS.maxRecordChars + 1);
+    expect(() => decodeHSN(oversized)).toThrow('line-size limit');
   });
 });
