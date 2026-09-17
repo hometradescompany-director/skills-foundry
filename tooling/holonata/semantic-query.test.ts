@@ -1,0 +1,1 @@
+import{describe,expect,test}from'bun:test';import{queryFindings}from'../../src/lib/holonata/semantic-query';describe('query plans',()=>test('rejects unbounded scope',()=>expect(queryFindings({scope:[],limit:10,includeSuperseded:false})).toHaveLength(1)));
