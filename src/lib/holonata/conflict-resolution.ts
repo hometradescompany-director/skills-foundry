@@ -1,0 +1,1 @@
+export interface Conflict{id:string;leftRef:string;rightRef:string;resolutionRef?:string;status:'open'|'resolved';}export const conflictFindings=(xs:readonly Conflict[])=>xs.flatMap(x=>x.leftRef===x.rightRef?[`${x.id}: conflict sides are identical`]:x.status==='resolved'&&!x.resolutionRef?[`${x.id}: resolved conflict lacks resolution evidence`]:[]);
