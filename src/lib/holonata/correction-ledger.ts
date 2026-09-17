@@ -1,0 +1,2 @@
+export interface Correction { id:string; correctsId:string; sourceRef:string; at:string; effect:'corrects'|'narrows'|'renames'|'reattributes'|'supersedes'; }
+export const correctionFindings=(xs:readonly Correction[])=>{const seen=new Set<string>();const out:string[]=[];for(const x of xs){if(seen.has(x.id))out.push(`duplicate correction: ${x.id}`);if(!x.correctsId||!x.sourceRef)out.push(`${x.id}: missing corrected target or source`);if(x.id===x.correctsId)out.push(`${x.id}: correction cannot target itself`);seen.add(x.id);}return out;};
