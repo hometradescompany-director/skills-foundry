@@ -1,0 +1,1 @@
+import{describe,expect,test}from'bun:test';import{conflictFindings}from'../../src/lib/holonata/conflict-resolution';describe('conflicts',()=>test('resolution needs evidence',()=>expect(conflictFindings([{id:'c',leftRef:'a',rightRef:'b',status:'resolved'}])).toHaveLength(1)));
