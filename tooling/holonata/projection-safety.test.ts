@@ -1,0 +1,1 @@
+import{describe,expect,test}from'bun:test';import{projectionFindings}from'../../src/lib/holonata/projection-safety';describe('projection safety',()=>test('source required',()=>expect(projectionFindings({id:'p',sourceRefs:[],renderedRefs:[],authorityGranted:false,canonicalMutation:false})).toHaveLength(1)));
