@@ -1,0 +1,1 @@
+import{describe,expect,test}from'bun:test';import{metricFindings}from'../../src/lib/holonata/observability';describe('observability',()=>test('rejects negative duration',()=>expect(metricFindings([{id:'m',eventRef:'e',startedAt:'2',finishedAt:'1',status:'passed',evidenceRef:'p'}])).toHaveLength(1)));
