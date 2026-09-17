@@ -22,6 +22,31 @@ For every capture, retrieval, promotion, compaction, defragmentation, supersessi
 - verification result and typed absences;
 - reversal or reconstruction route.
 
+## Progress witness
+
+A run can remain live while ceasing to gain information. Witness must therefore keep **liveness**, **progress**, and **warrant to continue** separate.
+
+When a long-running task remains active, record when observable:
+
+- fresh external evidence since the prior meaningful transition;
+- meaningful state transitions in the target system;
+- whether new hypotheses or relationships appeared versus refinements of the same local structure;
+- repeated or semantically equivalent action clusters;
+- repeated outcomes reached by different actions;
+- whether the explored semantic radius is expanding, stable or contracting;
+- age and authority of the evidence currently governing the run;
+- distance from the authorised objective, including whether the work is reducing the original uncertainty.
+
+A useful classification is:
+
+- **progressing** — live activity is accompanied by new evidence, meaningful transition, reduced uncertainty or a justified handoff;
+- **orbiting** — activity continues but marginal information gain is low and equivalent actions or conclusions recur;
+- **gravity_well** — sustained recurrence, contracting semantic radius and stale evidence make another equivalent cycle unwarranted without new input, authoritative re-read, changed objective or explicit authorisation.
+
+`gravity_well` is an observation, not a verdict that the reasoning is false or the worker has failed. Witness must not manufacture novelty, terminate an authorised task by itself, or replace human/owner authority. Its job is to make the condition visible early enough that Continuity, Heartbeat or an authorised steward can choose the next transition.
+
+Do not infer provider thermals, hidden compute state, consciousness or internal model telemetry from these classifications. Use only observable receipts and typed absences.
+
 ## Rules
 
 Witness observes; it does not decide semantic truth, choose the task objective or grant permission. Integrity proves that a recorded object has not changed under the declared mechanism; it does not prove the underlying claim is true. A broken or unavailable verification state stays visible.
