@@ -1,0 +1,1 @@
+import{describe,expect,test}from'bun:test';import{namespaceFindings}from'../../src/lib/holonata/namespace-federation';describe('namespaces',()=>test('rejects collision',()=>expect(namespaceFindings([{namespace:'a',version:'1',ownerRef:'x',sourceRef:'p'},{namespace:'a',version:'1',ownerRef:'y',sourceRef:'q'}])).toHaveLength(1)));
