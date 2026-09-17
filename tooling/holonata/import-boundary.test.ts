@@ -1,0 +1,1 @@
+import{describe,expect,test}from'bun:test';import{importFindings}from'../../src/lib/holonata/import-boundary';describe('imports',()=>test('source is mandatory',()=>expect(importFindings({id:'i',sourceSystem:'',sourceRef:'',observedAt:'1',payload:{},authorityImported:false})).toHaveLength(1)));
