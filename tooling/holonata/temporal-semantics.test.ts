@@ -1,0 +1,1 @@
+import{describe,expect,test}from'bun:test';import{temporalFindings}from'../../src/lib/holonata/temporal-semantics';describe('semantic time',()=>test('detects impossible capture order',()=>expect(temporalFindings({observationTime:'2026-02',captureTime:'2026-01',ingestionTime:'2026-03'})).toContain('capture precedes observation')));
