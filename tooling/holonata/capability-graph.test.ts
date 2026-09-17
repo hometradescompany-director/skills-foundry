@@ -1,0 +1,1 @@
+import{describe,expect,test}from'bun:test';import{capable}from'../../src/lib/holonata/capability-graph';describe('capabilities',()=>test('identity does not imply capability',()=>expect(capable([], 'a','write')).toBe(false)));
