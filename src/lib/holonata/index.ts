@@ -11,3 +11,4 @@ export * from './identity-registry';
 export * from './event-ledger';
 export * from './relationship-graph';
 export * from './evidence-ledger';
+export * from './stewardship';
