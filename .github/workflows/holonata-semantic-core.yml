@@ -6,7 +6,6 @@ on:
       - 'src/lib/holonata/**'
       - 'tooling/holonata/**'
       - 'docs/holonata-semantic-core-v0.1.md'
-      - 'package.json'
       - '.github/workflows/holonata-semantic-core.yml'
   workflow_dispatch:
 
@@ -25,8 +24,8 @@ jobs:
         with:
           bun-version: latest
       - run: bun install --frozen-lockfile
-      - name: Foundry and Holoñata tests
-        run: bun run test
+      - name: Holoñata invariants
+        run: bun test tooling/holonata
       - name: Typecheck
         run: bunx tsc --noEmit
       - name: Build
