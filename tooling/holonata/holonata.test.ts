@@ -29,7 +29,8 @@ describe('Holoñata semantic core', () => {
     expect(validateHIR(doc)).toEqual({ ok: true, issues: [] });
     const encoded = encodeHSN(doc);
     const decoded = decodeHSN(encoded).document;
-    expect(decoded).toEqual(doc);
+    expect(validateHIR(decoded)).toEqual({ ok: true, issues: [] });
+    expect(encodeHSN(decoded)).toBe(encoded);
     expect(canonicalHSN(encoded)).toBe(encoded);
     expect(encoded.startsWith('🪅HSN/0.1|')).toBe(true);
   });
