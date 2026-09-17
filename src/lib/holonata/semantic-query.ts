@@ -1,0 +1,1 @@
+export interface SemanticQuery{scope:readonly string[];standing?:readonly string[];limit:number;includeSuperseded:boolean;}export const queryFindings=(q:SemanticQuery)=>q.scope.length===0?['query scope must be explicit']:q.limit<1||q.limit>1000?['query limit outside 1..1000']:[];export const applyLimit=<T>(q:SemanticQuery,xs:readonly T[])=>xs.slice(0,q.limit);
