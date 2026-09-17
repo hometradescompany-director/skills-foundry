@@ -13,3 +13,4 @@ export * from './relationship-graph';
 export * from './evidence-ledger';
 export * from './stewardship';
 export * from './reconstruction';
+export * from './causal-hypotheses';
