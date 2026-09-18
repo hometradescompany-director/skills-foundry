@@ -158,6 +158,12 @@ export function capabilityStackAssemblyFindings(
   if (!spec.id) findings.push('assembly id is required');
   if (!spec.contextRef) findings.push('assembly contextRef is required');
   if (!spec.provenanceRef) findings.push('assembly provenanceRef is required');
+  if (
+    spec.surfacePolicy !== 'all-qualifying' &&
+    spec.surfacePolicy !== 'minimal-members'
+  ) {
+    findings.push(`unknown assembly surfacePolicy: ${String(spec.surfacePolicy)}`);
+  }
   if (!spec.evaluatedAt || !Number.isFinite(Date.parse(spec.evaluatedAt))) {
     findings.push('assembly evaluatedAt must be a valid timestamp');
   }
