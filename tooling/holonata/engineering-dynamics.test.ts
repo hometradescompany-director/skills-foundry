@@ -98,7 +98,9 @@ describe('HOLNAANATA semantic engineering dynamics', () => {
 
     const encoded = encodeHSN(projected);
     expect(encoded).toContain('hsl://engineering/context-conditions-event@0.1');
-    expect(decodeHSN(encoded).document.relations).toEqual(projected.relations);
+    expect(decodeHSN(encoded).document.relations).toEqual(
+      [...projected.relations].sort((a, b) => a.id.localeCompare(b.id)),
+    );
   });
 
   test('engineering edges require an attributable basis event and provenance receipt', () => {
