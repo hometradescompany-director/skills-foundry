@@ -163,4 +163,4 @@ A later protocol may require both surfaces before granting a higher contextual t
 2. resilience under member or relationship loss;
 3. context perturbation and stack re-composition;
 4. transition cost of replacing/reconnecting members;
-5. Foundry-level skill-hand assembly using explicit requirements while preserving human/steewardship authority.
+5. Foundry-level skill-hand assembly using explicit requirements while preserving human/stewardship authority.
