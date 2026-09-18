@@ -289,7 +289,7 @@ export function capabilityStackResilienceReceipt(
 
         const projectedStack: CapabilityStackSpec = {
           ...stack,
-          id: `${stack.id}:scenario:${perturbation.id}`,
+          id: stack.id,
           memberRefs: projectedMembers,
         };
 
@@ -323,17 +323,9 @@ export function capabilityStackResilienceReceipt(
           evaluatedAt,
         );
 
-        const functionalForComposite = {
-          ...functional,
-          stackRef: stack.id,
-        };
-        const interactionForComposite = {
-          ...interaction,
-          stackRef: stack.id,
-        };
         const composite = capabilityStackCompositeCohesionReceipt(
-          functionalForComposite,
-          interactionForComposite,
+          functional,
+          interaction,
           tierRules,
         );
         const priority = tierPriority(composite, tierRules);
