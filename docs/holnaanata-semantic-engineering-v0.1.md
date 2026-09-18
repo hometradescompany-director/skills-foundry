@@ -179,3 +179,78 @@ Older repository paths and historical artifacts use `holonata` / `Holoñata`.
 The current author-supplied research name is **HOLNAANATA**.
 
 Historical code paths are not renamed in this bounded pass because path migration is a separate event and should not be mixed with semantic-engineering implementation.
+
+## Deepening pass: constraint fields
+
+The first reachability model used hard include/exclude constraints. The deeper pass separates:
+
+- **hard constraint**: changes modeled reachability;
+- **soft pressure**: leaves an event reachable but increases its modeled pressure;
+- **context transition**: compares the reachable set before and after a changed constraint field;
+- **constraint contribution**: removes one declared hard constraint at a time and measures how many possibilities return.
+
+This gives a bounded structural analogue for statements such as "the snow arrives and trajectories collapse toward the bluff" without pretending the model has established motive, destiny, probability, preference or universal causal law.
+
+The distinction is:
+
+`reachable != likely != preferred != authorised != occurred`
+
+A single reachable event is therefore a **modeled convergence**, not proof that an actor must perform it.
+
+## Deepening pass: semantic topology propagation
+
+Parent / subsidiary / sibling topology now has an explicit propagation contract.
+
+The default rule is:
+
+> **Topology inherits nothing.**
+
+A parent relation does not automatically transmit context, authority, truth, ownership, identity or capability.
+
+A sibling relation transmits nothing merely because two forms share a parent or stand beside each other.
+
+A subsidiary receives a constraint only when an attributable propagation rule explicitly names:
+
+- the topology edge;
+- the source constraint;
+- the direction;
+- the carried semantic kind;
+- the basis event;
+- the provenance receipt.
+
+v0.1 permits only `context-constraint` propagation. Every propagated result explicitly retains:
+
+- `authorityInherited: false`
+- `truthInherited: false`
+- `ownershipInherited: false`
+
+This is intended to make family/topology language useful without smuggling social, corporate or runtime semantics into the graph.
+
+## Engineering cycle now represented
+
+The executable pieces now support this bounded cycle:
+
+`context field`
+→ constrains
+`reachable event space`
+→ agency may select
+`candidate transition`
+→ later attributable event may occur
+→ event changes entity / identity / context relationships
+→ changed context can produce a new field
+→ recur
+
+No arrow is automatic.
+
+In particular:
+
+- context constraint does not equal cause;
+- reachability does not equal warrant;
+- agency selection does not equal authority;
+- authority does not equal execution;
+- execution does not equal successful outcome;
+- observation does not equal canonical truth;
+- topology does not equal inheritance.
+
+That separation is the core of this pass.
+
