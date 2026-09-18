@@ -22,6 +22,34 @@ For every capture, retrieval, promotion, compaction, defragmentation, supersessi
 - verification result and typed absences;
 - reversal or reconstruction route.
 
+## Progress witness
+
+A run can remain live while ceasing to gain information. Witness must therefore keep **liveness**, **progress**, and **warrant to continue** separate.
+
+When observable, record:
+
+- fresh external evidence since the prior meaningful transition;
+- meaningful target-state transition delta;
+- relationship or hypothesis novelty;
+- semantically equivalent action recurrence;
+- equivalent outcome recurrence;
+- whether semantic radius is expanding, stable, contracting or unknown;
+- age and authority of governing evidence;
+- movement toward or away from the authorised objective;
+- unresolved typed absences.
+
+Use the executable HOLNAANATA progress-witness contract when available. Its classifications are:
+
+- **progressing** — fresh evidence, meaningful transition, novel relationship, or measurable movement toward the authorised objective is present;
+- **orbiting** — the run remains live but recurrence exceeds an explicit threshold without observed information gain;
+- **gravity_well** — sustained recurrence combines with contracting semantic radius and explicitly stale governing evidence;
+- **idle** — no live activity is currently observed;
+- **unknown** — the available receipts do not establish current liveness/progress standing.
+
+`gravity_well` is an observation, not an autonomous kill switch. Witness must not terminate an authorised task by itself, manufacture novelty to prove progress, or infer provider thermals, hidden compute state, consciousness or undocumented telemetry.
+
+A progress classification may recommend reacquiring authoritative state, awaiting new input, requesting stewardship or requiring explicit continuation. Those recommendations do not grant authority.
+
 ## Rules
 
 Witness observes; it does not decide semantic truth, choose the task objective or grant permission. Integrity proves that a recorded object has not changed under the declared mechanism; it does not prove the underlying claim is true. A broken or unavailable verification state stays visible.
