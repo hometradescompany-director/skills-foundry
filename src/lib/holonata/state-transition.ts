@@ -203,7 +203,7 @@ export function recordStateTransition(
   const event: EventRecord = {
     id: spec.id,
     type: spec.type,
-    actor: spec.actorRef,
+    ...(spec.actorRef ? { actor: spec.actorRef } : {}),
     subject: spec.subjectRef,
     inputState: inputState.id,
     outputState: outputState.id,
