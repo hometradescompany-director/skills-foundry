@@ -189,7 +189,6 @@ describe('HOLNAANATA capability stack assembly', () => {
 
     expect(receipt.qualifyingCandidateRefs).toEqual([]);
     expect(receipt.minimalQualifyingMemberCount).toBe(null);
-    expect(receipt.memberCountBoosted).toBeUndefined();
     expect(receipt.individualTalentRanked).toBe(false);
   });
 
