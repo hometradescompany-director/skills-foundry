@@ -29,3 +29,4 @@ export * from './fidelity-contract';
 export * from './terminal-basins';
 export * from './state-transition';
 export * from './authority-receipts';
+export * from './typed-absence';
