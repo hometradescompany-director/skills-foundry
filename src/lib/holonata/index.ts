@@ -24,3 +24,5 @@ export * from './coupled-fields';
 export * from './cascade';
 export * from './reversibility';
 export * from './progress-witness';
+export * from './fixed-point-basins';
+export * from './fidelity-contract';
