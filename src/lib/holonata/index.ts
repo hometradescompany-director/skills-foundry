@@ -23,3 +23,4 @@ export * from './capability-dynamics';
 export * from './coupled-fields';
 export * from './cascade';
 export * from './reversibility';
+export * from './progress-witness';
