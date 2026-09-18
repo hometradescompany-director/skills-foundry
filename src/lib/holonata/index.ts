@@ -17,3 +17,4 @@ export * from './engineering-dynamics';
 export * from './constraint-field';
 export * from './topology-propagation';
 export * from './transitionability';
+export * from './transition-cost';
