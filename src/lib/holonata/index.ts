@@ -21,3 +21,4 @@ export * from './transition-cost';
 export * from './path-dependence';
 export * from './capability-dynamics';
 export * from './coupled-fields';
+export * from './cascade';
