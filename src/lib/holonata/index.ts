@@ -22,3 +22,4 @@ export * from './path-dependence';
 export * from './capability-dynamics';
 export * from './coupled-fields';
 export * from './cascade';
+export * from './reversibility';
