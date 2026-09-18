@@ -13,3 +13,6 @@ export * from './relationship-graph';
 export * from './evidence-ledger';
 export * from './stewardship';
 export * from './reconstruction';
+export * from './engineering-dynamics';
+export * from './constraint-field';
+export * from './topology-propagation';
