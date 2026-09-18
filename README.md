@@ -24,6 +24,8 @@ The point represents the first distinguishable one; the circle introduces a holo
 
 The executable contract is `PinataGenerativeMechanic/v0` in `src/lib/holonata/generative-cycle.ts`; the longer rationale lives in `docs/holonata-semantic-core-v0.1.md`.
 
+The current **HOLNAANATA** semantic-engineering pass is implemented in `src/lib/holonata/engineering-dynamics.ts`. It treats context, event, agency, entity and identity as explicit engineering roles over the existing HIR / HSN / HSL substrate, and models parent / subsidiary / sibling topology as attributed HIR relations rather than new serialization primitives. See `docs/holnaanata-semantic-engineering-v0.1.md`.
+
 ## The boundary that defines this project
 
 ```text
