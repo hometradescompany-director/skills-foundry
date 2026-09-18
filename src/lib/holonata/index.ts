@@ -19,3 +19,4 @@ export * from './topology-propagation';
 export * from './transitionability';
 export * from './transition-cost';
 export * from './path-dependence';
+export * from './reversibility';
