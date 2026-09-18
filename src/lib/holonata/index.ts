@@ -26,3 +26,4 @@ export * from './reversibility';
 export * from './progress-witness';
 export * from './fixed-point-basins';
 export * from './fidelity-contract';
+export * from './terminal-basins';
