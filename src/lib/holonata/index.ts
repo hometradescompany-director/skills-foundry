@@ -38,4 +38,5 @@ export * from './capability-stack-composite-cohesion';
 export * from './capability-stack-resilience';
 export * from './capability-stack-assembly';
 export * from './holon-transformation';
+export * from './transformation-laws';
 export * from './reality-format';
