@@ -42,7 +42,8 @@
       "sequence": 1,
       "standing": "declared",
       "sourceLocator": "Oahspe opening, verse 1",
-      "sectionId": "section:oahspe:oahspe"
+      "sectionId": "section:oahspe:oahspe",
+      "spanId": "span:oahspe:opening:01"
     },
     {
       "id": "event:oahspe:opening:02",
@@ -52,7 +53,8 @@
       "sequence": 2,
       "standing": "declared",
       "sourceLocator": "Oahspe opening, verse 2",
-      "sectionId": "section:oahspe:oahspe"
+      "sectionId": "section:oahspe:oahspe",
+      "spanId": "span:oahspe:opening:02"
     },
     {
       "id": "event:oahspe:opening:03",
@@ -62,7 +64,8 @@
       "sequence": 3,
       "standing": "declared",
       "sourceLocator": "Oahspe opening, verse 3",
-      "sectionId": "section:oahspe:oahspe"
+      "sectionId": "section:oahspe:oahspe",
+      "spanId": "span:oahspe:opening:03"
     },
     {
       "id": "event:oahspe:opening:04",
@@ -72,7 +75,8 @@
       "sequence": 4,
       "standing": "declared",
       "sourceLocator": "Oahspe opening, verse 4",
-      "sectionId": "section:oahspe:oahspe"
+      "sectionId": "section:oahspe:oahspe",
+      "spanId": "span:oahspe:opening:04"
     },
     {
       "id": "event:oahspe:opening:05",
@@ -82,7 +86,8 @@
       "sequence": 5,
       "standing": "declared",
       "sourceLocator": "Oahspe opening, verse 5",
-      "sectionId": "section:oahspe:oahspe"
+      "sectionId": "section:oahspe:oahspe",
+      "spanId": "span:oahspe:opening:05"
     }
   ],
   "relations": [
@@ -93,7 +98,8 @@
       "to": "event:oahspe:opening:02",
       "standing": "derived",
       "sourceLocator": "Oahspe opening, verses 1-2",
-      "sectionId": "section:oahspe:oahspe"
+      "sectionId": "section:oahspe:oahspe",
+      "spanId": "span:oahspe:opening:01"
     },
     {
       "id": "relation:oahspe:opening:02-03",
@@ -102,7 +108,8 @@
       "to": "event:oahspe:opening:03",
       "standing": "derived",
       "sourceLocator": "Oahspe opening, verses 2-3",
-      "sectionId": "section:oahspe:oahspe"
+      "sectionId": "section:oahspe:oahspe",
+      "spanId": "span:oahspe:opening:02"
     },
     {
       "id": "relation:oahspe:opening:03-04",
@@ -111,7 +118,8 @@
       "to": "event:oahspe:opening:04",
       "standing": "derived",
       "sourceLocator": "Oahspe opening, verses 3-4",
-      "sectionId": "section:oahspe:oahspe"
+      "sectionId": "section:oahspe:oahspe",
+      "spanId": "span:oahspe:opening:03"
     },
     {
       "id": "relation:oahspe:opening:04-05",
@@ -120,7 +128,8 @@
       "to": "event:oahspe:opening:05",
       "standing": "derived",
       "sourceLocator": "Oahspe opening, verses 4-5",
-      "sectionId": "section:oahspe:oahspe"
+      "sectionId": "section:oahspe:oahspe",
+      "spanId": "span:oahspe:opening:04"
     }
   ],
   "sections": [
@@ -139,6 +148,63 @@
       "parentId": "document:oahspe-1882",
       "order": 9,
       "sourceLocator": "Sacred Texts table of contents entry 09 / The Voice of Man"
+    }
+  ],
+  "spans": [
+    {
+      "id": "span:oahspe:opening:01",
+      "sectionId": "section:oahspe:oahspe",
+      "label": "Oahspe opening verse 1",
+      "order": 1,
+      "sourceLocator": "Oahspe opening, verse 1"
+    },
+    {
+      "id": "span:oahspe:opening:02",
+      "sectionId": "section:oahspe:oahspe",
+      "label": "Oahspe opening verse 2",
+      "order": 2,
+      "sourceLocator": "Oahspe opening, verse 2"
+    },
+    {
+      "id": "span:oahspe:opening:03",
+      "sectionId": "section:oahspe:oahspe",
+      "label": "Oahspe opening verse 3",
+      "order": 3,
+      "sourceLocator": "Oahspe opening, verse 3"
+    },
+    {
+      "id": "span:oahspe:opening:04",
+      "sectionId": "section:oahspe:oahspe",
+      "label": "Oahspe opening verse 4",
+      "order": 4,
+      "sourceLocator": "Oahspe opening, verse 4"
+    },
+    {
+      "id": "span:oahspe:opening:05",
+      "sectionId": "section:oahspe:oahspe",
+      "label": "Oahspe opening verse 5",
+      "order": 5,
+      "sourceLocator": "Oahspe opening, verse 5"
+    }
+  ],
+  "chains": [
+    {
+      "id": "relation:oahspe:opening:jehovih-directs-angels",
+      "from": "identity:oahspe:jehovih",
+      "type": "source-directs",
+      "to": "identity:oahspe:angels",
+      "chainKind": "command",
+      "spanId": "span:oahspe:opening:02",
+      "standing": "declared"
+    },
+    {
+      "id": "relation:oahspe:opening:angels-teach-man",
+      "from": "identity:oahspe:angels",
+      "type": "source-teaches",
+      "to": "identity:oahspe:man",
+      "chainKind": "transmission",
+      "spanId": "span:oahspe:opening:03",
+      "standing": "declared"
     }
   ]
 }
