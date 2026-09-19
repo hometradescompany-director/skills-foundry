@@ -369,13 +369,19 @@ export function benchmarkCompressionCorpusCase(
     exactReconstruction: structuralExact,
   };
 
+  const benchmarkOptions: CompressionBenchmarkOptions = {
+    ...(specimen.sharedOverhead !== undefined
+      ? { sharedOverhead: specimen.sharedOverhead }
+      : {}),
+    ...(specimen.reconstructionLimits !== undefined
+      ? { reconstructionLimits: specimen.reconstructionLimits }
+      : {}),
+  };
+
   const holonataBenchmark = benchmarkSnapshotChain(
     specimen.snapshots,
     specimen.fidelityContract,
-    {
-      sharedOverhead: specimen.sharedOverhead,
-      reconstructionLimits: specimen.reconstructionLimits,
-    },
+    benchmarkOptions,
   );
   const holonataCost = strategyCost(
     holonataBenchmark.accounting.representationBytes,
