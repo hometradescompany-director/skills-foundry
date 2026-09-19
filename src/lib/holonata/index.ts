@@ -37,3 +37,4 @@ export * from './capability-stack-interactions';
 export * from './capability-stack-composite-cohesion';
 export * from './capability-stack-resilience';
 export * from './capability-stack-assembly';
+export * from './reality-format';
