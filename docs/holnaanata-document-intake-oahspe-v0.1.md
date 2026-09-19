@@ -134,3 +134,56 @@ The adapter rejects:
 The first Oahspe fixture now records two top-level source sections, **Oahspe** and **The Voice of Man**, and anchors the opening five claims to the **Oahspe** section.
 
 This gives later lineage work somewhere precise to attach instead of treating a thousand-page source as one undifferentiated blob.
+
+
+## v0.3 source spans and chains
+
+The intake surface now distinguishes a **source section** from a **source span**.
+
+A span is a bounded address inside a section. It may carry:
+
+- a stable semantic id;
+- section membership;
+- sibling order;
+- source locator;
+- optional start/end offsets;
+- optional digest.
+
+Spans are structural evidence. They do not inherit the truth standing of the claims they support.
+
+The adapter now derives:
+
+- `source-span-in-section`
+- `source-span-precedes`
+- `source-span-supports-event`
+- `source-span-supports-relation`
+
+### Typed source chains
+
+A document can also declare directed chain edges with:
+
+- explicit source and target;
+- explicit relationship type;
+- a `chainKind` label such as genealogy, succession, command or transmission;
+- one required supporting source span;
+- explicit semantic standing.
+
+The first corpus-zero fixture uses two non-genealogical opening chains only because those source locations are already adjudicated:
+
+`Jehovih -> angels` as a source-declared command/directive edge.
+
+`angels -> man` as a source-declared transmission/teaching edge.
+
+These prove the mechanics without pretending the remembered bloodline material has already been textually located.
+
+### Failure boundaries
+
+The adapter rejects:
+
+- spans attached to unknown sections;
+- inverted start/end offsets;
+- duplicate sibling span order;
+- event/relation anchors whose span belongs to a different section;
+- chain edges whose source span cannot be located.
+
+A chain remains a claim **made by the source**, not a verified causal, historical, biological or metaphysical link.
