@@ -108,17 +108,22 @@ describe('Holoñata corpus compression shootout', () => {
     );
   });
 
-  test('lets the ordinary structural baseline win when it is smaller', () => {
+  test('reports the true smallest amortized representation without privileging Holoñata', () => {
     const receipt = benchmarkCompressionCorpusCase(mixedCase());
 
-    const structural = receipt.structuralDiff.cost.amortizedBytes;
-    const holonata = receipt.holonata.cost.amortizedBytes;
+    const costs = {
+      'full-snapshots': receipt.fullSnapshots.amortizedBytes,
+      'structural-diff': receipt.structuralDiff.cost.amortizedBytes,
+      holonata: receipt.holonata.cost.amortizedBytes,
+    } as const;
+    const minimum = Math.min(...Object.values(costs));
+    const winners = Object.entries(costs)
+      .filter(([, bytes]) => bytes === minimum)
+      .map(([name]) => name);
 
-    if (structural < holonata) {
-      expect(receipt.amortizedByteWinner).toBe('structural-diff');
-    } else {
-      expect(receipt.amortizedByteWinner).not.toBe('structural-diff');
-    }
+    expect(receipt.amortizedByteWinner).toBe(
+      winners.length === 1 ? winners[0] : 'tie',
+    );
   });
 
   test('does not manufacture a compression claim for tiny state', () => {
