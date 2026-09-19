@@ -103,4 +103,56 @@ describe('Holoñata document intake', () => {
     expect(() => documentIntakeToHIR(unknownAnchor)).toThrow('unknown section');
   });
 
+  test('anchors claims to source spans and preserves typed directed chains', () => {
+    const doc = documentIntakeToHIR(oahspeFixture);
+
+    expect(doc.identities.filter((identity) => identity.kind === 'source-span')).toHaveLength(5);
+    expect(doc.relations).toContainEqual(expect.objectContaining({
+      id: 'relation:oahspe:opening:jehovih-directs-angels',
+      from: 'identity:oahspe:jehovih',
+      type: 'source-directs',
+      to: 'identity:oahspe:angels',
+      standing: 'declared',
+    }));
+    expect(doc.relations).toContainEqual(expect.objectContaining({
+      id: 'relation:oahspe:opening:angels-teach-man',
+      from: 'identity:oahspe:angels',
+      type: 'source-teaches',
+      to: 'identity:oahspe:man',
+      standing: 'declared',
+    }));
+
+    expect(doc.relations).toContainEqual(expect.objectContaining({
+      from: 'span:oahspe:opening:02',
+      type: 'source-span-supports-relation',
+      to: 'relation:oahspe:opening:jehovih-directs-angels',
+      standing: 'derived',
+    }));
+
+    const chainReceipt = doc.provenance.find(
+      (receipt) => receipt.target === 'relation:oahspe:opening:jehovih-directs-angels',
+    );
+    expect(chainReceipt?.locator).toBe('Oahspe opening, verse 2');
+    expect(chainReceipt?.standing).toBe('declared');
+  });
+
+  test('source spans fail closed on inverted offsets duplicate order and anchor mismatches', () => {
+    const inverted = structuredClone(oahspeFixture);
+    inverted.spans[0].startOffset = 20;
+    inverted.spans[0].endOffset = 10;
+    expect(() => documentIntakeToHIR(inverted)).toThrow('endOffset before startOffset');
+
+    const duplicateSpanOrder = structuredClone(oahspeFixture);
+    duplicateSpanOrder.spans[1].order = duplicateSpanOrder.spans[0].order;
+    expect(() => documentIntakeToHIR(duplicateSpanOrder)).toThrow('Duplicate source span order');
+
+    const mismatch = structuredClone(oahspeFixture);
+    mismatch.events[0].sectionId = 'section:oahspe:voice-of-man';
+    expect(() => documentIntakeToHIR(mismatch)).toThrow('span/section anchor mismatch');
+
+    const missingChainSpan = structuredClone(oahspeFixture);
+    missingChainSpan.chains[0].spanId = 'span:oahspe:missing';
+    expect(() => documentIntakeToHIR(missingChainSpan)).toThrow('unknown span');
+  });
+
 });
