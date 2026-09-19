@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { createHIR, validateHIR } from './hir';
-import type { HIRDocument, JsonValue } from './types';
+import type { EventRecord, HIRDocument, IdentityRef, JsonValue, TemporalAnchor } from './types';
 
 const importedStandingSchema = z.enum([
   'declared',
@@ -98,7 +98,11 @@ export const documentIntakeToHIR = (input: unknown): HIRDocument => {
         kind: 'intake-observer',
         label: bundle.observerId,
       },
-      ...bundle.nodes,
+      ...bundle.nodes.map((node): IdentityRef => ({
+        id: node.id,
+        ...(node.kind !== undefined ? { kind: node.kind } : {}),
+        ...(node.label !== undefined ? { label: node.label } : {}),
+      })),
     ],
     metadata: metadata(bundle),
   };
@@ -119,11 +123,11 @@ export const documentIntakeToHIR = (input: unknown): HIRDocument => {
           licenseStanding: bundle.source.licenseStanding,
         },
       },
-      ...bundle.events.map((event) => ({
+      ...bundle.events.map((event): EventRecord => ({
         id: event.id,
         type: event.type,
-        actor: event.actor,
-        subject: event.subject,
+        ...(event.actor !== undefined ? { actor: event.actor } : {}),
+        ...(event.subject !== undefined ? { subject: event.subject } : {}),
         standing: event.standing,
       })),
     ],
@@ -143,14 +147,16 @@ export const documentIntakeToHIR = (input: unknown): HIRDocument => {
             clock: 'intake-observation-time',
           }]
         : []),
-      ...bundle.events
-        .filter((event) => event.sequence !== undefined)
-        .map((event) => ({
-          id: `time:${event.id}`,
-          event: event.id,
-          sequence: event.sequence,
-          clock: 'source-sequence',
-        })),
+      ...bundle.events.flatMap((event): TemporalAnchor[] =>
+        event.sequence === undefined
+          ? []
+          : [{
+              id: `time:${event.id}`,
+              event: event.id,
+              sequence: event.sequence,
+              clock: 'source-sequence',
+            }],
+      ),
     ],
     provenance: [
       {
