@@ -128,7 +128,11 @@ describe('HOLNAANATA reality format', () => {
     expect(form.provenanceTimeline[0]?.eventRef).toBe('event:formed');
     expect(form.provenanceTimeline[0]?.temporalStanding).toBe('anchored');
     expect(form.provenanceTimeline[0]?.evidenceStanding).toBe('witnessed');
-    expect(form.provenanceTimeline[0]?.provenanceRefs).toEqual([\n      'prov:form',\n      'prov:formed',\n      'prov:topology',\n    ]);
+    expect(form.provenanceTimeline[0]?.provenanceRefs).toEqual([
+      'prov:form',
+      'prov:formed',
+      'prov:topology',
+    ]);
 
     expect(form.topologyTimeline[0]?.basisEventRef).toBe('event:formed');
     expect(form.topologyTimeline[0]?.basisTemporalStanding).toBe('anchored');
