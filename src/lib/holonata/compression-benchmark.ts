@@ -77,7 +77,9 @@ export function encodeSnapshotChain(
   const deltas: SemanticDelta[] = [];
 
   for (let index = 0; index < snapshots.length; index += 1) {
-    deltas.push(deltaFromSnapshots(snapshots[index - 1], snapshots[index]));
+    const current = snapshots[index];
+    if (!current) throw new Error(`snapshot index out of bounds: ${index}`);
+    deltas.push(deltaFromSnapshots(snapshots[index - 1], current));
   }
 
   return deltas;
