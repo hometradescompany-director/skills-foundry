@@ -57,4 +57,50 @@ describe('Holoñata document intake', () => {
 
     expect(() => documentIntakeToHIR(broken)).toThrow('unknown-reference');
   });
+  test('preserves document section hierarchy order and claim containment', () => {
+    const doc = documentIntakeToHIR(oahspeFixture);
+
+    expect(doc.identities.some((identity) => identity.id === 'section:oahspe:oahspe')).toBe(true);
+    expect(doc.identities.some((identity) => identity.id === 'section:oahspe:voice-of-man')).toBe(true);
+
+    expect(doc.relations).toContainEqual(expect.objectContaining({
+      from: 'section:oahspe:oahspe',
+      type: 'source-section-child-of',
+      to: 'document:oahspe-1882',
+      standing: 'observed',
+    }));
+    expect(doc.relations).toContainEqual(expect.objectContaining({
+      from: 'section:oahspe:oahspe',
+      type: 'source-section-precedes',
+      to: 'section:oahspe:voice-of-man',
+      standing: 'observed',
+    }));
+
+    const containedEvents = doc.relations.filter(
+      (relation) => relation.from === 'section:oahspe:oahspe' && relation.type === 'source-section-contains-event',
+    );
+    expect(containedEvents).toHaveLength(5);
+
+    const sectionReceipt = doc.provenance.find(
+      (receipt) => receipt.target === 'section:oahspe:oahspe',
+    );
+    expect(sectionReceipt?.standing).toBe('observed');
+    expect(sectionReceipt?.locator).toContain('entry 08');
+  });
+
+  test('section topology fails closed on cycles duplicate sibling order and unknown anchors', () => {
+    const cycle = structuredClone(oahspeFixture);
+    cycle.sections[0].parentId = 'section:oahspe:voice-of-man';
+    cycle.sections[1].parentId = 'section:oahspe:oahspe';
+    expect(() => documentIntakeToHIR(cycle)).toThrow('cycle');
+
+    const duplicateOrder = structuredClone(oahspeFixture);
+    duplicateOrder.sections[1].order = duplicateOrder.sections[0].order;
+    expect(() => documentIntakeToHIR(duplicateOrder)).toThrow('Duplicate source section order');
+
+    const unknownAnchor = structuredClone(oahspeFixture);
+    unknownAnchor.events[0].sectionId = 'section:oahspe:missing';
+    expect(() => documentIntakeToHIR(unknownAnchor)).toThrow('unknown section');
+  });
+
 });
