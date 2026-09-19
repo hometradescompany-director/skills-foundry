@@ -52,6 +52,57 @@ describe('Holoñata semantic core', () => {
     expect(encoded.startsWith('🪅HSN/0.1|')).toBe(true);
   });
 
+  test('HSL fusion and fission constructors produce canonical HIR/HSN without collapsing lineage', () => {
+    const fused = HSL.fusion({
+      id: 'crew-formed',
+      sources: [
+        { id: 'alice', kind: 'agent' },
+        { id: 'atlas', kind: 'system' },
+      ],
+      output: { id: 'alice-atlas-dyad', kind: 'composite' },
+      actor: { id: 'steward', kind: 'human' },
+      at: '2026-09-20T06:10:00+10:00',
+      provenanceSource: 'fixture://fusion-hsl',
+    });
+
+    expect(validateHIR(fused)).toEqual({ ok: true, issues: [] });
+    expect(fused.events.map((event) => event.type)).toContain('holon.fused');
+    expect(fused.identities.map((identity) => identity.id).sort()).toEqual([
+      'identity:alice',
+      'identity:alice-atlas-dyad',
+      'identity:atlas',
+      'identity:steward',
+    ]);
+    expect(fused.relations).toHaveLength(2);
+
+    const fusedEncoded = encodeHSN(fused);
+    expect(encodeHSN(decodeHSN(fusedEncoded).document)).toBe(fusedEncoded);
+
+    const split = HSL.fission({
+      id: 'cell-divided',
+      source: { id: 'cell', kind: 'composite' },
+      outputs: [
+        { id: 'cell-a', kind: 'cell' },
+        { id: 'cell-b', kind: 'cell' },
+      ],
+      at: '2026-09-20T06:11:00+10:00',
+      provenanceSource: 'fixture://fission-hsl',
+      declaredLoss: ['shared-transient-state'],
+    });
+
+    expect(validateHIR(split)).toEqual({ ok: true, issues: [] });
+    expect(split.events.map((event) => event.type)).toContain('holon.fissioned');
+    expect(split.identities.map((identity) => identity.id).sort()).toEqual([
+      'identity:cell',
+      'identity:cell-a',
+      'identity:cell-b',
+    ]);
+    expect(split.relations).toHaveLength(2);
+
+    const splitEncoded = encodeHSN(split);
+    expect(encodeHSN(decodeHSN(splitEncoded).document)).toBe(splitEncoded);
+  });
+
   test('HIR rejects dangling semantic references', () => {
     let doc = createHIR('bad-ref');
     doc = addIdentity(doc, { id: 'identity:a' });
