@@ -41,7 +41,8 @@
       "subject": "identity:oahspe:man",
       "sequence": 1,
       "standing": "declared",
-      "sourceLocator": "Oahspe opening, verse 1"
+      "sourceLocator": "Oahspe opening, verse 1",
+      "sectionId": "section:oahspe:oahspe"
     },
     {
       "id": "event:oahspe:opening:02",
@@ -50,7 +51,8 @@
       "subject": "identity:oahspe:angels",
       "sequence": 2,
       "standing": "declared",
-      "sourceLocator": "Oahspe opening, verse 2"
+      "sourceLocator": "Oahspe opening, verse 2",
+      "sectionId": "section:oahspe:oahspe"
     },
     {
       "id": "event:oahspe:opening:03",
@@ -59,7 +61,8 @@
       "subject": "identity:oahspe:man",
       "sequence": 3,
       "standing": "declared",
-      "sourceLocator": "Oahspe opening, verse 3"
+      "sourceLocator": "Oahspe opening, verse 3",
+      "sectionId": "section:oahspe:oahspe"
     },
     {
       "id": "event:oahspe:opening:04",
@@ -68,7 +71,8 @@
       "subject": "identity:oahspe:angels",
       "sequence": 4,
       "standing": "declared",
-      "sourceLocator": "Oahspe opening, verse 4"
+      "sourceLocator": "Oahspe opening, verse 4",
+      "sectionId": "section:oahspe:oahspe"
     },
     {
       "id": "event:oahspe:opening:05",
@@ -77,7 +81,8 @@
       "subject": "identity:oahspe:man",
       "sequence": 5,
       "standing": "declared",
-      "sourceLocator": "Oahspe opening, verse 5"
+      "sourceLocator": "Oahspe opening, verse 5",
+      "sectionId": "section:oahspe:oahspe"
     }
   ],
   "relations": [
@@ -87,7 +92,8 @@
       "type": "source-sequence-precedes",
       "to": "event:oahspe:opening:02",
       "standing": "derived",
-      "sourceLocator": "Oahspe opening, verses 1-2"
+      "sourceLocator": "Oahspe opening, verses 1-2",
+      "sectionId": "section:oahspe:oahspe"
     },
     {
       "id": "relation:oahspe:opening:02-03",
@@ -95,7 +101,8 @@
       "type": "source-sequence-precedes",
       "to": "event:oahspe:opening:03",
       "standing": "derived",
-      "sourceLocator": "Oahspe opening, verses 2-3"
+      "sourceLocator": "Oahspe opening, verses 2-3",
+      "sectionId": "section:oahspe:oahspe"
     },
     {
       "id": "relation:oahspe:opening:03-04",
@@ -103,7 +110,8 @@
       "type": "source-sequence-precedes",
       "to": "event:oahspe:opening:04",
       "standing": "derived",
-      "sourceLocator": "Oahspe opening, verses 3-4"
+      "sourceLocator": "Oahspe opening, verses 3-4",
+      "sectionId": "section:oahspe:oahspe"
     },
     {
       "id": "relation:oahspe:opening:04-05",
@@ -111,7 +119,26 @@
       "type": "source-sequence-precedes",
       "to": "event:oahspe:opening:05",
       "standing": "derived",
-      "sourceLocator": "Oahspe opening, verses 4-5"
+      "sourceLocator": "Oahspe opening, verses 4-5",
+      "sectionId": "section:oahspe:oahspe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section:oahspe:oahspe",
+      "label": "Oahspe",
+      "kind": "front-matter",
+      "parentId": "document:oahspe-1882",
+      "order": 8,
+      "sourceLocator": "Sacred Texts table of contents entry 08 / Oahspe"
+    },
+    {
+      "id": "section:oahspe:voice-of-man",
+      "label": "The Voice of Man",
+      "kind": "book",
+      "parentId": "document:oahspe-1882",
+      "order": 9,
+      "sourceLocator": "Sacred Texts table of contents entry 09 / The Voice of Man"
     }
   ]
 }

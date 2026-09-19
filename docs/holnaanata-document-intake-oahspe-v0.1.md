@@ -98,3 +98,39 @@ The operator also remembers an early passage/edition framing the material explic
 - `src/lib/holonata/document-intake.ts`
 - `research/corpora/oahspe-1882-intake-v0.1.json`
 - `tooling/holonata/document-intake.test.ts`
+
+
+## v0.2 source document topology
+
+The intake surface now admits explicit source sections without creating a parallel document store.
+
+Each section can carry:
+
+- stable semantic identity;
+- label and section kind;
+- an explicit parent;
+- sibling order;
+- a source locator.
+
+The adapter derives only structural relationships:
+
+- `source-section-child-of`
+- `source-section-precedes`
+- `source-section-contains-event`
+- `source-section-contains-relation`
+
+These are observations about the document's rendered/source structure, not claims that the document's content is true.
+
+### Topology failure boundaries
+
+The adapter rejects:
+
+- section self-parenting;
+- section-parent cycles;
+- unknown section parents;
+- duplicate sibling order numbers under one parent;
+- event or relation claims anchored to unknown sections.
+
+The first Oahspe fixture now records two top-level source sections, **Oahspe** and **The Voice of Man**, and anchors the opening five claims to the **Oahspe** section.
+
+This gives later lineage work somewhere precise to attach instead of treating a thousand-page source as one undifferentiated blob.
