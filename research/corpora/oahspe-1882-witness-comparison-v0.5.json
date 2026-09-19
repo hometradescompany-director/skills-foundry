@@ -1,0 +1,17 @@
+{
+  "format": "HolnaanataSourceWitnessComparison/v0.5",
+  "id": "event:oahspe:comparison:opening-01:metadata-review",
+  "actorRef": "identity:skills-foundry",
+  "alignmentRef": "relation:oahspe:locator-alignment:opening-01",
+  "leftLocatorRef": "locator:oahspe:scan:opening-01",
+  "rightLocatorRef": "locator:oahspe:text:opening-01",
+  "method": "metadata-review",
+  "result": "unresolved",
+  "comparedAt": "2026-09-19T05:40:00Z",
+  "evidenceRefs": [
+    "provenance:locator:oahspe:scan:opening-01",
+    "provenance:locator:oahspe:text:opening-01"
+  ],
+  "provenanceSource": "review://skills-foundry/oahspe-opening-01",
+  "note": "Both witness locators address the same semantic span, but no bounded textual equivalence comparison has yet been recorded."
+}
