@@ -1,0 +1,67 @@
+{
+  "format": "HolnaanataSourceWitnessReconciliation/v0.4",
+  "id": "reconciliation:oahspe-1882:opening-v0-4",
+  "sourceDocumentId": "document:oahspe-1882",
+  "witnesses": [
+    {
+      "id": "witness:oahspe:wikimedia-1882-scan",
+      "label": "1882 Oahspe scan",
+      "uri": "https://commons.wikimedia.org/wiki/File:Oahspe.pdf",
+      "edition": "1882 scan",
+      "kind": "scan"
+    },
+    {
+      "id": "witness:oahspe:sacred-texts-transcription",
+      "label": "Sacred Texts Oahspe transcription",
+      "uri": "https://sacred-texts.com/oah/oah/index.htm",
+      "edition": "online transcription",
+      "kind": "transcription"
+    }
+  ],
+  "locators": [
+    {
+      "id": "locator:oahspe:scan:opening-01",
+      "spanId": "span:oahspe:opening:01",
+      "witnessId": "witness:oahspe:wikimedia-1882-scan",
+      "locator": "Oahspe opening, verse 1",
+      "standing": "observed"
+    },
+    {
+      "id": "locator:oahspe:text:opening-01",
+      "spanId": "span:oahspe:opening:01",
+      "witnessId": "witness:oahspe:sacred-texts-transcription",
+      "locator": "Oahspe opening, verse 1",
+      "standing": "observed"
+    },
+    {
+      "id": "locator:oahspe:scan:opening-02",
+      "spanId": "span:oahspe:opening:02",
+      "witnessId": "witness:oahspe:wikimedia-1882-scan",
+      "locator": "Oahspe opening, verse 2",
+      "standing": "observed"
+    },
+    {
+      "id": "locator:oahspe:text:opening-02",
+      "spanId": "span:oahspe:opening:02",
+      "witnessId": "witness:oahspe:sacred-texts-transcription",
+      "locator": "Oahspe opening, verse 2",
+      "standing": "observed"
+    }
+  ],
+  "alignments": [
+    {
+      "id": "relation:oahspe:locator-alignment:opening-01",
+      "fromLocatorId": "locator:oahspe:scan:opening-01",
+      "toLocatorId": "locator:oahspe:text:opening-01",
+      "status": "unresolved",
+      "basis": "Both witnesses address the same hand-adjudicated semantic span; exact textual equivalence has not yet been asserted."
+    },
+    {
+      "id": "relation:oahspe:locator-alignment:opening-02",
+      "fromLocatorId": "locator:oahspe:scan:opening-02",
+      "toLocatorId": "locator:oahspe:text:opening-02",
+      "status": "unresolved",
+      "basis": "Both witnesses address the same hand-adjudicated semantic span; exact textual equivalence has not yet been asserted."
+    }
+  ]
+}
