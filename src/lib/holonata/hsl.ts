@@ -11,7 +11,16 @@ import {
   addUncertainty,
   createHIR,
 } from './hir';
-import type { HIRDocument, JsonValue, SemanticStanding } from './types';
+import {
+  recordHolonFission,
+  recordHolonFusion,
+} from './holon-transformation';
+import type {
+  HIRDocument,
+  IdentityRef,
+  JsonValue,
+  SemanticStanding,
+} from './types';
 
 export interface TransitionSeed {
   id: string;
@@ -36,6 +45,50 @@ export interface TransitionSeed {
   genre?: string;
   standing?: SemanticStanding;
 }
+
+export interface HolonIdentitySeed {
+  id: string;
+  kind?: string;
+  label?: string;
+}
+
+export interface FusionSeed {
+  id: string;
+  sources: readonly HolonIdentitySeed[];
+  output: HolonIdentitySeed;
+  actor?: HolonIdentitySeed;
+  at: string;
+  provenanceSource: string;
+  declaredLoss?: readonly string[];
+  standing?: SemanticStanding;
+}
+
+export interface FissionSeed {
+  id: string;
+  source: HolonIdentitySeed;
+  outputs: readonly HolonIdentitySeed[];
+  actor?: HolonIdentitySeed;
+  at: string;
+  provenanceSource: string;
+  declaredLoss?: readonly string[];
+  standing?: SemanticStanding;
+}
+
+const identityId = (id: string): string => `identity:${id}`;
+
+const identityRef = (seed: HolonIdentitySeed): IdentityRef => ({
+  id: identityId(seed.id),
+  ...(seed.kind ? { kind: seed.kind } : {}),
+  ...(seed.label !== undefined ? { label: seed.label } : {}),
+});
+
+const addIdentityOnce = (
+  doc: HIRDocument,
+  identity: IdentityRef,
+): HIRDocument =>
+  doc.identities.some((item) => item.id === identity.id)
+    ? doc
+    : addIdentity(doc, identity);
 
 /** Standard-library adapter from a causal trajectory into a complete HIR transition envelope. */
 export const transition = (seed: TransitionSeed): HIRDocument => {
@@ -118,6 +171,73 @@ export const transition = (seed: TransitionSeed): HIRDocument => {
   return doc;
 };
 
+/**
+ * HSL constructor for an explicit many -> one holonic transformation.
+ *
+ * Sources remain distinct canonical identities. The output is a higher-order
+ * identity with attributable fusion lineage, not an identity merge.
+ */
+export const fusion = (seed: FusionSeed): HIRDocument => {
+  const standing = seed.standing ?? 'declared';
+  const eventId = `event:${seed.id}`;
+  let doc = createHIR(`fusion:${seed.id}`);
+
+  for (const source of seed.sources) {
+    doc = addIdentityOnce(doc, identityRef(source));
+  }
+  if (seed.actor) {
+    doc = addIdentityOnce(doc, identityRef(seed.actor));
+  }
+
+  return recordHolonFusion(doc, {
+    id: eventId,
+    ...(seed.actor ? { actorRef: identityId(seed.actor.id) } : {}),
+    at: seed.at,
+    standing,
+    provenanceId: `provenance:${seed.id}`,
+    provenanceSource: seed.provenanceSource,
+    declaredLoss: seed.declaredLoss ?? [],
+    sourceRefs: seed.sources.map((source) => identityId(source.id)),
+    output: {
+      mode: 'create',
+      identity: identityRef(seed.output),
+    },
+  }).document;
+};
+
+/**
+ * HSL constructor for an explicit one -> many holonic transformation.
+ *
+ * The source remains addressable in history. Outputs become distinct
+ * identities with attributable fission lineage; no state or authority is
+ * silently partitioned across them.
+ */
+export const fission = (seed: FissionSeed): HIRDocument => {
+  const standing = seed.standing ?? 'declared';
+  const eventId = `event:${seed.id}`;
+  let doc = createHIR(`fission:${seed.id}`);
+
+  doc = addIdentityOnce(doc, identityRef(seed.source));
+  if (seed.actor) {
+    doc = addIdentityOnce(doc, identityRef(seed.actor));
+  }
+
+  return recordHolonFission(doc, {
+    id: eventId,
+    ...(seed.actor ? { actorRef: identityId(seed.actor.id) } : {}),
+    at: seed.at,
+    standing,
+    provenanceId: `provenance:${seed.id}`,
+    provenanceSource: seed.provenanceSource,
+    declaredLoss: seed.declaredLoss ?? [],
+    sourceRef: identityId(seed.source.id),
+    outputs: seed.outputs.map((output) => ({
+      mode: 'create' as const,
+      identity: identityRef(output),
+    })),
+  }).document;
+};
+
 /** Typed absence is data, not a silent missing field. */
 export const typedAbsence = (
   doc: HIRDocument,
@@ -135,4 +255,10 @@ export const projection = (
   options: { renderer?: string; tone?: string; genre?: string; audience?: string; medium?: string },
 ): HIRDocument => addProjection(doc, { id, target, ...options });
 
-export const HSL = Object.freeze({ transition, typedAbsence, projection });
+export const HSL = Object.freeze({
+  transition,
+  fusion,
+  fission,
+  typedAbsence,
+  projection,
+});
