@@ -45,12 +45,24 @@ const sourceSectionSchema = z.object({
   sourceLocator: z.string().min(1),
 });
 
+const sourceSpanSchema = z.object({
+  id: z.string().min(1),
+  sectionId: z.string().min(1),
+  label: z.string().min(1).optional(),
+  order: z.number().int().nonnegative().optional(),
+  sourceLocator: z.string().min(1),
+  startOffset: z.number().int().nonnegative().optional(),
+  endOffset: z.number().int().nonnegative().optional(),
+  digest: z.string().min(1).optional(),
+});
+
 const importedEventSchema = z.object({
   id: z.string().min(1),
   type: z.string().min(1),
   actor: z.string().min(1).optional(),
   subject: z.string().min(1).optional(),
   sectionId: z.string().min(1).optional(),
+  spanId: z.string().min(1).optional(),
   sequence: z.number().int().nonnegative().optional(),
   standing: importedStandingSchema,
   sourceLocator: z.string().min(1),
@@ -62,8 +74,19 @@ const importedRelationSchema = z.object({
   type: z.string().min(1),
   to: z.string().min(1),
   sectionId: z.string().min(1).optional(),
+  spanId: z.string().min(1).optional(),
   standing: importedStandingSchema,
   sourceLocator: z.string().min(1),
+});
+
+const sourceChainSchema = z.object({
+  id: z.string().min(1),
+  from: z.string().min(1),
+  type: z.string().min(1),
+  to: z.string().min(1),
+  chainKind: z.string().min(1),
+  spanId: z.string().min(1),
+  standing: importedStandingSchema,
 });
 
 export const DocumentIntakeBundleSchema = z.object({
@@ -73,8 +96,10 @@ export const DocumentIntakeBundleSchema = z.object({
   source: sourceDescriptorSchema,
   nodes: z.array(nodeSchema).default([]),
   sections: z.array(sourceSectionSchema).default([]),
+  spans: z.array(sourceSpanSchema).default([]),
   events: z.array(importedEventSchema).default([]),
   relations: z.array(importedRelationSchema).default([]),
+  chains: z.array(sourceChainSchema).default([]),
 });
 
 export type DocumentIntakeBundle = z.infer<typeof DocumentIntakeBundleSchema>;
@@ -90,6 +115,8 @@ const metadata = (bundle: DocumentIntakeBundle): Record<string, JsonValue> => ({
   licenseStanding: bundle.source.licenseStanding,
   retrievedAt: bundle.source.retrievedAt ?? null,
   sourceSectionCount: bundle.sections.length,
+  sourceSpanCount: bundle.spans.length,
+  sourceChainCount: bundle.chains.length,
   importedClaimsPromotedToExternalTruth: false,
   authorityImportedFromSource: false,
 });
@@ -139,16 +166,72 @@ const assertSectionTopology = (bundle: DocumentIntakeBundle): void => {
     siblingOrders.add(section.order);
     seenOrder.set(parent, siblingOrders);
   }
+};
+
+const assertSpanTopology = (bundle: DocumentIntakeBundle): void => {
+  const sectionIds = new Set(bundle.sections.map((section) => section.id));
+  const spanIds = new Set(bundle.spans.map((span) => span.id));
+  const spanById = new Map(bundle.spans.map((span) => [span.id, span]));
+
+  const seenOrder = new Map<string, Set<number>>();
+  for (const span of bundle.spans) {
+    if (!sectionIds.has(span.sectionId)) {
+      throw new Error(`Span ${span.id} references unknown section ${span.sectionId}.`);
+    }
+    if (
+      span.startOffset !== undefined
+      && span.endOffset !== undefined
+      && span.endOffset < span.startOffset
+    ) {
+      throw new Error(`Span ${span.id} has endOffset before startOffset.`);
+    }
+    if (span.order !== undefined) {
+      const orders = seenOrder.get(span.sectionId) ?? new Set<number>();
+      if (orders.has(span.order)) {
+        throw new Error(`Duplicate source span order ${span.order} under ${span.sectionId}.`);
+      }
+      orders.add(span.order);
+      seenOrder.set(span.sectionId, orders);
+    }
+  }
 
   for (const event of bundle.events) {
     if (event.sectionId !== undefined && !sectionIds.has(event.sectionId)) {
       throw new Error(`Event ${event.id} references unknown section ${event.sectionId}.`);
+    }
+    if (event.spanId !== undefined) {
+      if (!spanIds.has(event.spanId)) {
+        throw new Error(`Event ${event.id} references unknown span ${event.spanId}.`);
+      }
+      if (
+        event.sectionId !== undefined
+        && spanById.get(event.spanId)?.sectionId !== event.sectionId
+      ) {
+        throw new Error(`Event ${event.id} span/section anchor mismatch.`);
+      }
     }
   }
 
   for (const relation of bundle.relations) {
     if (relation.sectionId !== undefined && !sectionIds.has(relation.sectionId)) {
       throw new Error(`Relation ${relation.id} references unknown section ${relation.sectionId}.`);
+    }
+    if (relation.spanId !== undefined) {
+      if (!spanIds.has(relation.spanId)) {
+        throw new Error(`Relation ${relation.id} references unknown span ${relation.spanId}.`);
+      }
+      if (
+        relation.sectionId !== undefined
+        && spanById.get(relation.spanId)?.sectionId !== relation.sectionId
+      ) {
+        throw new Error(`Relation ${relation.id} span/section anchor mismatch.`);
+      }
+    }
+  }
+
+  for (const chain of bundle.chains) {
+    if (!spanIds.has(chain.spanId)) {
+      throw new Error(`Chain ${chain.id} references unknown span ${chain.spanId}.`);
     }
   }
 };
@@ -160,16 +243,22 @@ const sectionIdentities = (bundle: DocumentIntakeBundle): IdentityRef[] =>
     label: section.label,
   }));
 
+const spanIdentities = (bundle: DocumentIntakeBundle): IdentityRef[] =>
+  bundle.spans.map((span) => ({
+    id: span.id,
+    kind: 'source-span',
+    ...(span.label !== undefined ? { label: span.label } : {}),
+  }));
+
 const sectionRelations = (bundle: DocumentIntakeBundle): RelationRecord[] => {
   const relations: RelationRecord[] = [];
 
   for (const section of bundle.sections) {
-    const parent = effectiveSectionParent(bundle, section);
     relations.push({
       id: `relation:document-topology:child:${section.id}`,
       from: section.id,
       type: 'source-section-child-of',
-      to: parent,
+      to: effectiveSectionParent(bundle, section),
       standing: 'observed',
     });
   }
@@ -183,7 +272,7 @@ const sectionRelations = (bundle: DocumentIntakeBundle): RelationRecord[] => {
     siblingGroups.set(parent, group);
   }
 
-  for (const [parent, siblings] of siblingGroups) {
+  for (const siblings of siblingGroups.values()) {
     const ordered = [...siblings].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
     for (let index = 0; index < ordered.length - 1; index += 1) {
       const current = ordered[index];
@@ -197,34 +286,110 @@ const sectionRelations = (bundle: DocumentIntakeBundle): RelationRecord[] => {
         standing: 'observed',
       });
     }
+  }
 
-    if (ordered.length === 0) siblingGroups.delete(parent);
+  return relations;
+};
+
+const spanRelations = (bundle: DocumentIntakeBundle): RelationRecord[] => {
+  const relations: RelationRecord[] = [];
+  const siblingGroups = new Map<string, DocumentIntakeBundle['spans']>();
+
+  for (const span of bundle.spans) {
+    relations.push({
+      id: `relation:document-topology:span:${span.id}`,
+      from: span.id,
+      type: 'source-span-in-section',
+      to: span.sectionId,
+      standing: 'observed',
+    });
+
+    if (span.order !== undefined) {
+      const group = siblingGroups.get(span.sectionId) ?? [];
+      group.push(span);
+      siblingGroups.set(span.sectionId, group);
+    }
+  }
+
+  for (const spans of siblingGroups.values()) {
+    const ordered = [...spans].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    for (let index = 0; index < ordered.length - 1; index += 1) {
+      const current = ordered[index];
+      const next = ordered[index + 1];
+      if (!current || !next) continue;
+      relations.push({
+        id: `relation:document-topology:span-order:${current.id}:${next.id}`,
+        from: current.id,
+        type: 'source-span-precedes',
+        to: next.id,
+        standing: 'observed',
+      });
+    }
   }
 
   for (const event of bundle.events) {
-    if (event.sectionId === undefined) continue;
-    relations.push({
-      id: `relation:document-topology:event:${event.id}`,
-      from: event.sectionId,
-      type: 'source-section-contains-event',
-      to: event.id,
-      standing: 'observed',
-    });
+    if (event.sectionId !== undefined) {
+      relations.push({
+        id: `relation:document-topology:event-section:${event.id}`,
+        from: event.sectionId,
+        type: 'source-section-contains-event',
+        to: event.id,
+        standing: 'observed',
+      });
+    }
+    if (event.spanId !== undefined) {
+      relations.push({
+        id: `relation:document-topology:event-span:${event.id}`,
+        from: event.spanId,
+        type: 'source-span-supports-event',
+        to: event.id,
+        standing: 'derived',
+      });
+    }
   }
 
   for (const relation of bundle.relations) {
-    if (relation.sectionId === undefined) continue;
+    if (relation.sectionId !== undefined) {
+      relations.push({
+        id: `relation:document-topology:relation-section:${relation.id}`,
+        from: relation.sectionId,
+        type: 'source-section-contains-relation',
+        to: relation.id,
+        standing: 'observed',
+      });
+    }
+    if (relation.spanId !== undefined) {
+      relations.push({
+        id: `relation:document-topology:relation-span:${relation.id}`,
+        from: relation.spanId,
+        type: 'source-span-supports-relation',
+        to: relation.id,
+        standing: 'derived',
+      });
+    }
+  }
+
+  for (const chain of bundle.chains) {
     relations.push({
-      id: `relation:document-topology:relation:${relation.id}`,
-      from: relation.sectionId,
-      type: 'source-section-contains-relation',
-      to: relation.id,
-      standing: 'observed',
+      id: `relation:document-topology:chain-span:${chain.id}`,
+      from: chain.spanId,
+      type: 'source-span-supports-relation',
+      to: chain.id,
+      standing: 'derived',
     });
   }
 
   return relations;
 };
+
+const chainRelations = (bundle: DocumentIntakeBundle): RelationRecord[] =>
+  bundle.chains.map((chain) => ({
+    id: chain.id,
+    from: chain.from,
+    type: chain.type,
+    to: chain.to,
+    standing: chain.standing,
+  }));
 
 const sectionProvenance = (bundle: DocumentIntakeBundle): ProvenanceReceipt[] =>
   bundle.sections.map((section) => ({
@@ -234,6 +399,32 @@ const sectionProvenance = (bundle: DocumentIntakeBundle): ProvenanceReceipt[] =>
     locator: section.sourceLocator,
     standing: 'observed',
   }));
+
+const spanProvenance = (bundle: DocumentIntakeBundle): ProvenanceReceipt[] =>
+  bundle.spans.map((span) => ({
+    id: `provenance:${span.id}`,
+    target: span.id,
+    source: bundle.source.sourceUri,
+    ...(span.digest !== undefined ? { digest: span.digest } : {}),
+    locator: span.sourceLocator,
+    standing: 'observed',
+  }));
+
+const chainProvenance = (bundle: DocumentIntakeBundle): ProvenanceReceipt[] => {
+  const spanById = new Map(bundle.spans.map((span) => [span.id, span]));
+  return bundle.chains.map((chain) => {
+    const span = spanById.get(chain.spanId);
+    if (!span) throw new Error(`Chain ${chain.id} lost source span ${chain.spanId}.`);
+    return {
+      id: `provenance:${chain.id}`,
+      target: chain.id,
+      source: bundle.source.sourceUri,
+      ...(span.digest !== undefined ? { digest: span.digest } : {}),
+      locator: span.sourceLocator,
+      standing: chain.standing,
+    };
+  });
+};
 
 /**
  * Convert a bounded source-document intake bundle into HIR.
@@ -246,6 +437,7 @@ const sectionProvenance = (bundle: DocumentIntakeBundle): ProvenanceReceipt[] =>
 export const documentIntakeToHIR = (input: unknown): HIRDocument => {
   const bundle = DocumentIntakeBundleSchema.parse(input);
   assertSectionTopology(bundle);
+  assertSpanTopology(bundle);
 
   let doc = createHIR(bundle.id);
   doc = {
@@ -267,6 +459,7 @@ export const documentIntakeToHIR = (input: unknown): HIRDocument => {
         ...(node.label !== undefined ? { label: node.label } : {}),
       })),
       ...sectionIdentities(bundle),
+      ...spanIdentities(bundle),
     ],
     metadata: metadata(bundle),
   };
@@ -305,7 +498,9 @@ export const documentIntakeToHIR = (input: unknown): HIRDocument => {
     ],
     relations: [
       ...importedRelations,
+      ...chainRelations(bundle),
       ...sectionRelations(bundle),
+      ...spanRelations(bundle),
     ],
     time: [
       ...(bundle.source.retrievedAt
@@ -336,6 +531,7 @@ export const documentIntakeToHIR = (input: unknown): HIRDocument => {
         standing: 'observed',
       },
       ...sectionProvenance(bundle),
+      ...spanProvenance(bundle),
       ...bundle.events.map((event) => ({
         id: `provenance:${event.id}`,
         target: event.id,
@@ -350,6 +546,7 @@ export const documentIntakeToHIR = (input: unknown): HIRDocument => {
         locator: relation.sourceLocator,
         standing: 'declared' as const,
       })),
+      ...chainProvenance(bundle),
     ],
     authority: [],
   };
