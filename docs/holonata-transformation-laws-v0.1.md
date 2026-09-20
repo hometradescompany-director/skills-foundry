@@ -121,3 +121,65 @@ The distinction prevents a common compression error:
 > same-looking present state != same path != same semantics
 
 That rule applies beyond fusion/fission. It is a reusable causal invariant for recovery, rollback, reconciliation, migration, identity restoration, world-state generation, and any later Holoñata transformation family.
+
+
+## Composition layer added in the same lineage
+
+The executable surface now also includes transformation-chain, chronology, integrity, and lineage-closure receipts.
+
+### Transformation chains
+
+`transformationChainReceipt` replays an explicit sequence over an active identity boundary and reports:
+
+- applicability;
+- first failed transformation;
+- boundary before/after each step;
+- cumulative declared loss;
+- identities introduced and removed from the active projection;
+- net boundary delta;
+- branch/composite peaks;
+- exact boundary restoration.
+
+`chronologicalTransformationChainReceipt` derives order from canonical event-time anchors and exposes equal-time ambiguity instead of using insertion order as hidden causality.
+
+### Commutation
+
+`transformationCommutationReceipt` evaluates whether two transformations can be replayed in either order over the same boundary and produce the same final topology.
+
+This is deliberately weaker than causal independence or execution safety. It is a topology-level statement only.
+
+### Integrity
+
+`transformationIntegrityReceipt` verifies the recorded transformation itself:
+
+- every input/output identity exists;
+- provenance exists;
+- the event has exactly one time anchor;
+- lineage-edge cardinality matches the transformation arity;
+- capability, authority, ownership and truth inheritance remain explicitly false;
+- fusion does not silently synthesize state;
+- fission does not silently partition state.
+
+`transformationFieldIntegrityReceipt` aggregates those checks over a selected transformation field.
+
+### Lineage closure
+
+`lineageClosureReceipt` computes transitive descendants and ancestors across recorded fusion/fission events, including terminal descendants and minimum lineage depth.
+
+`recombinationReceipt` asks whether a later fusion covers a declared set of contributing sources either directly or through transitive descendants.
+
+These receipts are projections over the event field. They do not create ownership, biological ancestry, authority inheritance, causal sufficiency, or occurrence claims.
+
+## Generative-cycle correction
+
+The Piñata operation set now includes `compose`.
+
+This repairs an earlier grammar mismatch in which the invariants referred to repeated composition while no explicit composition operator existed.
+
+The bridge is:
+
+`fusion -> compose`
+
+`fission -> differentiate`
+
+The concrete Holoñata transformation events remain richer than the generic Piñata operators. The bridge connects the layers without flattening them.
