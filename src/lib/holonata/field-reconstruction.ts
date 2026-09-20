@@ -98,7 +98,7 @@ const earliestTo = (queries: readonly TransformationFieldQuery[]): string | unde
 
 const composeLossMode = (
   queries: readonly TransformationFieldQuery[],
-): TransformationFieldQuery['lossMode'] => {
+): NonNullable<TransformationFieldQuery['lossMode']> => {
   const modes = uniqueSorted(
     queries
       .map((query) => query.lossMode)
@@ -114,7 +114,7 @@ const composeLossMode = (
 
 const composeIntegrity = (
   queries: readonly TransformationFieldQuery[],
-): TransformationFieldQuery['integrity'] => {
+): NonNullable<TransformationFieldQuery['integrity']> => {
   const modes = uniqueSorted(
     queries
       .map((query) => query.integrity)
