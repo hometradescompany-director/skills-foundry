@@ -43,4 +43,5 @@ export * from './transformation-chain';
 export * from './transformation-integrity';
 export * from './lineage-closure';
 export * from './transformation-field-query';
+export * from './field-reconstruction';
 export * from './reality-format';
