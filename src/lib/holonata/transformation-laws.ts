@@ -75,7 +75,7 @@ export function transformationShape(
 
   if (event.type === HOLNAANATA_FISSION_EVENT_TYPE) {
     const input = stringValue(payload['sourceRef']);
-    const outputs = stringArray(payload['outputRef']s);
+    const outputs = stringArray(payload['outputRefs']);
     if (!input || outputs.length < 2) {
       throw new Error(`malformed fission event payload: ${eventRef}`);
     }
