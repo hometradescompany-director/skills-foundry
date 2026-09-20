@@ -59,8 +59,8 @@ export function transformationShape(
   const payload = event.payload ?? {};
 
   if (event.type === HOLNAANATA_FUSION_EVENT_TYPE) {
-    const output = stringValue(payload.outputRef);
-    const inputs = stringArray(payload.sourceRefs);
+    const output = stringValue(payload['outputRef']);
+    const inputs = stringArray(payload['sourceRefs']);
     if (!output || inputs.length < 2) {
       throw new Error(`malformed fusion event payload: ${eventRef}`);
     }
@@ -69,13 +69,13 @@ export function transformationShape(
       kind: 'fusion',
       inputs,
       outputs: [output],
-      declaredLoss: stringArray(payload.declaredLoss),
+      declaredLoss: stringArray(payload['declaredLoss']),
     };
   }
 
   if (event.type === HOLNAANATA_FISSION_EVENT_TYPE) {
-    const input = stringValue(payload.sourceRef);
-    const outputs = stringArray(payload.outputRefs);
+    const input = stringValue(payload['sourceRef']);
+    const outputs = stringArray(payload['outputRef']s);
     if (!input || outputs.length < 2) {
       throw new Error(`malformed fission event payload: ${eventRef}`);
     }
@@ -84,7 +84,7 @@ export function transformationShape(
       kind: 'fission',
       inputs: [input],
       outputs,
-      declaredLoss: stringArray(payload.declaredLoss),
+      declaredLoss: stringArray(payload['declaredLoss']),
     };
   }
 
@@ -184,14 +184,19 @@ export function transformationRestorationReceipt(
   ]);
   const lossless = declaredLoss.length === 0;
 
+  const forbiddenInvariants = ['holon-boundary', 'source-identity-set'] as const;
+  const permittedLoss = declaredLoss.filter(
+    (item) => !forbiddenInvariants.includes(item as (typeof forbiddenInvariants)[number]),
+  );
+
   const fidelity = evaluateFidelity(
     {
       id: `fidelity:${forwardEventRef}:${reverseEventRef}`,
       sourceRefs: [forwardEventRef],
       projectionRef: reverseEventRef,
-      requiredInvariants: ['holon-boundary', 'source-identity-set'],
-      permittedLoss: declaredLoss,
-      forbiddenLoss: ['holon-boundary', 'source-identity-set'],
+      requiredInvariants: [...forbiddenInvariants],
+      permittedLoss,
+      forbiddenLoss: [...forbiddenInvariants],
       provenanceRef: reverseEventRef,
     },
     topologyRestoredExactly
