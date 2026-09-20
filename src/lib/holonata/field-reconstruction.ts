@@ -57,17 +57,27 @@ const intersect = <T extends string>(
 const latestFrom = (queries: readonly TransformationFieldQuery[]): string | undefined => {
   const values = queries
     .map((query) => query.from)
-    .filter((value): value is string => Boolean(value))
-    .sort();
-  return values.at(-1);
+    .filter((value): value is string => Boolean(value));
+  return values.reduce<string | undefined>(
+    (latest, value) =>
+      latest === undefined || Date.parse(value) > Date.parse(latest)
+        ? value
+        : latest,
+    undefined,
+  );
 };
 
 const earliestTo = (queries: readonly TransformationFieldQuery[]): string | undefined => {
   const values = queries
     .map((query) => query.to)
-    .filter((value): value is string => Boolean(value))
-    .sort();
-  return values.at(0);
+    .filter((value): value is string => Boolean(value));
+  return values.reduce<string | undefined>(
+    (earliest, value) =>
+      earliest === undefined || Date.parse(value) < Date.parse(earliest)
+        ? value
+        : earliest,
+    undefined,
+  );
 };
 
 const composeLossMode = (
@@ -174,9 +184,6 @@ const eventTime = (doc: HIRDocument, eventRef: string): string => {
   return new Date(Date.parse(anchors[0]!)).toISOString();
 };
 
-const allTransformationEventRefs = (doc: HIRDocument): string[] =>
-  transformationFieldQuery(doc, {}).matchedEventRefs.slice();
-
 const snapshotAtTime = (
   doc: HIRDocument,
   initialBoundaryRefs: readonly string[],
@@ -200,8 +207,10 @@ const snapshotAtTime = (
   );
 
   const included = new Set(queryReceipt.matchedEventRefs);
-  const all = allTransformationEventRefs(doc);
-  const excludedFutureEventRefs = all.filter((eventRef) => !included.has(eventRef));
+  const selectedField = transformationFieldQuery(doc, baseQuery);
+  const excludedFutureEventRefs = selectedField.matchedEventRefs.filter(
+    (eventRef) => !included.has(eventRef),
+  );
 
   return {
     contract: HOLNAANATA_FIELD_RECONSTRUCTION_CONTRACT,
