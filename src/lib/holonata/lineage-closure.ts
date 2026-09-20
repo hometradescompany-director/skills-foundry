@@ -21,6 +21,20 @@ export interface LineageClosureReceipt {
   occurrenceClaimed: false;
 }
 
+export interface LineagePathWitness {
+  contract: typeof HOLNAANATA_LINEAGE_CLOSURE_CONTRACT;
+  sourceRef: string;
+  targetRef: string;
+  found: boolean;
+  identityPath: readonly string[];
+  transformationEventRefs: readonly string[];
+  eventTimes: readonly (string | null)[];
+  chronologyComplete: boolean;
+  temporallyMonotonic: boolean;
+  authorityGranted: false;
+  occurrenceClaimed: false;
+}
+
 export interface RecombinationReceipt {
   contract: typeof HOLNAANATA_LINEAGE_CLOSURE_CONTRACT;
   targetRef: string;
@@ -38,7 +52,17 @@ interface Edge {
   eventRef: string;
   from: string;
   to: string;
+  at: string | null;
 }
+
+const eventAt = (doc: HIRDocument, eventRef: string): string | null => {
+  const anchors = doc.time
+    .filter((anchor) => anchor.event === eventRef && anchor.at)
+    .map((anchor) => anchor.at!)
+    .sort();
+  if (anchors.length !== 1) return null;
+  return new Date(Date.parse(anchors[0]!)).toISOString();
+};
 
 const uniqueSorted = (values: readonly string[]): string[] =>
   [...new Set(values)].sort();
@@ -65,12 +89,22 @@ const transformationEdges = (
     if (shape.kind === 'fusion') {
       const target = shape.outputs[0]!;
       for (const source of shape.inputs) {
-        edges.push({ eventRef: event.id, from: source, to: target });
+        edges.push({
+          eventRef: event.id,
+          from: source,
+          to: target,
+          at: eventAt(doc, event.id),
+        });
       }
     } else {
       const source = shape.inputs[0]!;
       for (const target of shape.outputs) {
-        edges.push({ eventRef: event.id, from: source, to: target });
+        edges.push({
+          eventRef: event.id,
+          from: source,
+          to: target,
+          at: eventAt(doc, event.id),
+        });
       }
     }
   }
@@ -109,13 +143,25 @@ export function lineageClosureReceipt(
   const depthByIdentity: Record<string, number> = { [sourceRef]: 0 };
   let cycleDetected = false;
 
-  const queue: Array<{ ref: string; path: readonly string[] }> = [
-    { ref: sourceRef, path: [sourceRef] },
+  const queue: Array<{
+    ref: string;
+    path: readonly string[];
+    at: string | null;
+  }> = [
+    { ref: sourceRef, path: [sourceRef], at: null },
   ];
 
   while (queue.length > 0) {
     const current = queue.shift()!;
     for (const edge of outgoing.get(current.ref) ?? []) {
+      if (
+        current.at !== null &&
+        edge.at !== null &&
+        edge.at < current.at
+      ) {
+        continue;
+      }
+
       events.add(edge.eventRef);
       if (current.path.includes(edge.to)) {
         cycleDetected = true;
@@ -134,6 +180,7 @@ export function lineageClosureReceipt(
         queue.push({
           ref: edge.to,
           path: [...current.path, edge.to],
+          at: edge.at ?? current.at,
         });
       }
     }
@@ -263,6 +310,144 @@ export function recombinationReceipt(
     sourceCoverageComplete: missingSourceRefs.length === 0,
     missingSourceRefs,
     transformationEventRef: fusion.eventRef,
+    authorityGranted: false,
+    occurrenceClaimed: false,
+  };
+}
+
+
+/**
+ * Return the shortest temporally-valid transformation lineage path from one
+ * identity to another. Equal timestamps are allowed; backwards event-time hops
+ * are not.
+ */
+export function lineagePathWitness(
+  doc: HIRDocument,
+  sourceRef: string,
+  targetRef: string,
+  eventRefs?: readonly string[],
+): LineagePathWitness {
+  if (!doc.identities.some((identity) => identity.id === sourceRef)) {
+    throw new Error(`unknown lineage source identity: ${sourceRef}`);
+  }
+  if (!doc.identities.some((identity) => identity.id === targetRef)) {
+    throw new Error(`unknown lineage target identity: ${targetRef}`);
+  }
+
+  if (sourceRef === targetRef) {
+    return {
+      contract: HOLNAANATA_LINEAGE_CLOSURE_CONTRACT,
+      sourceRef,
+      targetRef,
+      found: true,
+      identityPath: [sourceRef],
+      transformationEventRefs: [],
+      eventTimes: [],
+      chronologyComplete: true,
+      temporallyMonotonic: true,
+      authorityGranted: false,
+      occurrenceClaimed: false,
+    };
+  }
+
+  const edges = transformationEdges(doc, eventRefs);
+  const outgoing = new Map<string, Edge[]>();
+  for (const edge of edges) {
+    outgoing.set(edge.from, [...(outgoing.get(edge.from) ?? []), edge]);
+  }
+  for (const list of outgoing.values()) {
+    list.sort((left, right) => {
+      if (left.at === null && right.at === null) {
+        return left.eventRef.localeCompare(right.eventRef);
+      }
+      if (left.at === null) return 1;
+      if (right.at === null) return -1;
+      return left.at.localeCompare(right.at) ||
+        left.eventRef.localeCompare(right.eventRef);
+    });
+  }
+
+  const queue: Array<{
+    ref: string;
+    identityPath: readonly string[];
+    eventRefs: readonly string[];
+    eventTimes: readonly (string | null)[];
+    at: string | null;
+  }> = [{
+    ref: sourceRef,
+    identityPath: [sourceRef],
+    eventRefs: [],
+    eventTimes: [],
+    at: null,
+  }];
+
+  const bestDepth = new Map<string, number>([[sourceRef, 0]]);
+
+  while (queue.length > 0) {
+    const current = queue.shift()!;
+
+    for (const edge of outgoing.get(current.ref) ?? []) {
+      if (
+        current.at !== null &&
+        edge.at !== null &&
+        edge.at < current.at
+      ) {
+        continue;
+      }
+      if (current.identityPath.includes(edge.to)) continue;
+
+      const identityPath = [...current.identityPath, edge.to];
+      const nextEventRefs = [...current.eventRefs, edge.eventRef];
+      const nextEventTimes = [...current.eventTimes, edge.at];
+
+      if (edge.to === targetRef) {
+        const knownTimes = nextEventTimes.filter(
+          (at): at is string => at !== null,
+        );
+        const temporallyMonotonic = knownTimes.every(
+          (at, index) => index === 0 || at >= knownTimes[index - 1]!,
+        );
+
+        return {
+          contract: HOLNAANATA_LINEAGE_CLOSURE_CONTRACT,
+          sourceRef,
+          targetRef,
+          found: true,
+          identityPath,
+          transformationEventRefs: nextEventRefs,
+          eventTimes: nextEventTimes,
+          chronologyComplete: nextEventTimes.every((at) => at !== null),
+          temporallyMonotonic,
+          authorityGranted: false,
+          occurrenceClaimed: false,
+        };
+      }
+
+      const depth = identityPath.length - 1;
+      const knownDepth = bestDepth.get(edge.to);
+      if (knownDepth !== undefined && knownDepth <= depth) continue;
+      bestDepth.set(edge.to, depth);
+
+      queue.push({
+        ref: edge.to,
+        identityPath,
+        eventRefs: nextEventRefs,
+        eventTimes: nextEventTimes,
+        at: edge.at ?? current.at,
+      });
+    }
+  }
+
+  return {
+    contract: HOLNAANATA_LINEAGE_CLOSURE_CONTRACT,
+    sourceRef,
+    targetRef,
+    found: false,
+    identityPath: [],
+    transformationEventRefs: [],
+    eventTimes: [],
+    chronologyComplete: false,
+    temporallyMonotonic: false,
     authorityGranted: false,
     occurrenceClaimed: false,
   };
