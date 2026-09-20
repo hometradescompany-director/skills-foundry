@@ -183,3 +183,38 @@ The bridge is:
 `fission -> differentiate`
 
 The concrete Holoñata transformation events remain richer than the generic Piñata operators. The bridge connects the layers without flattening them.
+
+
+## Temporal lineage correction
+
+Lineage traversal is event-time aware.
+
+A source may not acquire an identity at a later transformation and then use that identity to traverse an older transformation. This prevents retroactive lineage contamination.
+
+In other words:
+
+`A -> B @ t2`
+
+does not permit Holoñata to infer:
+
+`A -> B -> C`
+
+from a separate `B -> C @ t1` where `t1 < t2`.
+
+### Lineage path witness
+
+`lineagePathWitness(doc, sourceRef, targetRef)` returns the shortest temporally valid transformation path, including:
+
+- identity path;
+- exact transformation event references;
+- event timestamps;
+- chronology completeness;
+- temporal monotonicity.
+
+A missing path remains a negative result. It is not upgraded into proof that no relationship could ever exist outside the selected transformation field.
+
+## Query-path rule
+
+A lineage-scoped transformation query follows the actual lineage event path. It does not include an earlier unrelated event merely because that event touched an identity which became a descendant later.
+
+This rule prevents future topology from rewriting past lineage.
