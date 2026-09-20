@@ -19,6 +19,19 @@ export interface ComposedTransformationQueryReceipt {
   occurrenceClaimed: false;
 }
 
+export interface EqualTimeBoundaryAlternativesReceipt {
+  contract: typeof HOLNAANATA_FIELD_RECONSTRUCTION_CONTRACT;
+  at: string;
+  eventRefs: readonly string[];
+  boundaryBeforeRefs: readonly string[];
+  possibleBoundaryRefs: readonly (readonly string[])[];
+  permutationCount: number;
+  deterministic: boolean;
+  truncated: boolean;
+  authorityGranted: false;
+  occurrenceClaimed: false;
+}
+
 export interface TransformationFieldSnapshotReceipt {
   contract: typeof HOLNAANATA_FIELD_RECONSTRUCTION_CONTRACT;
   cut:
@@ -34,6 +47,8 @@ export interface TransformationFieldSnapshotReceipt {
   applicable: boolean;
   chronologyComplete: boolean;
   ambiguousTimestampGroups: readonly (readonly string[])[];
+  ambiguityAlternatives: readonly EqualTimeBoundaryAlternativesReceipt[];
+  boundaryDeterministic: boolean;
   authorityGranted: false;
   occurrenceClaimed: false;
 }
@@ -184,6 +199,98 @@ const eventTime = (doc: HIRDocument, eventRef: string): string => {
   return new Date(Date.parse(anchors[0]!)).toISOString();
 };
 
+
+const permutations = <T>(
+  values: readonly T[],
+  limit: number,
+): { values: T[][]; truncated: boolean } => {
+  const out: T[][] = [];
+  let truncated = false;
+
+  const walk = (prefix: T[], rest: T[]) => {
+    if (out.length >= limit) {
+      truncated = true;
+      return;
+    }
+    if (rest.length === 0) {
+      out.push(prefix);
+      return;
+    }
+    for (let index = 0; index < rest.length; index += 1) {
+      if (out.length >= limit) {
+        truncated = true;
+        return;
+      }
+      const next = rest[index]!;
+      walk(
+        [...prefix, next],
+        [...rest.slice(0, index), ...rest.slice(index + 1)],
+      );
+    }
+  };
+
+  walk([], [...values]);
+  return { values: out, truncated };
+};
+
+const boundaryKey = (refs: readonly string[]): string =>
+  JSON.stringify([...refs].sort());
+
+export function equalTimeBoundaryAlternatives(
+  doc: HIRDocument,
+  initialBoundaryRefs: readonly string[],
+  at: string,
+  eventRefs: readonly string[],
+  maxPermutations = 720,
+): EqualTimeBoundaryAlternativesReceipt {
+  if (!Number.isFinite(Date.parse(at))) {
+    throw new Error('equal-time analysis requires a valid timestamp');
+  }
+  if (maxPermutations < 1) {
+    throw new Error('maxPermutations must be at least 1');
+  }
+
+  const before = transformationFieldSnapshotAtTime(
+    doc,
+    initialBoundaryRefs,
+    new Date(Date.parse(at) - 1).toISOString(),
+    {},
+  );
+
+  const generated = permutations(eventRefs, maxPermutations);
+  const possibilities = new Map<string, readonly string[]>();
+
+  for (const ordering of generated.values) {
+    const chain = transformationChainReceipt(
+      doc,
+      before.boundaryRefs,
+      ordering,
+    );
+    if (!chain.applicable) continue;
+    possibilities.set(
+      boundaryKey(chain.finalBoundaryRefs),
+      chain.finalBoundaryRefs,
+    );
+  }
+
+  const possibleBoundaryRefs = [...possibilities.values()].sort((left, right) =>
+    boundaryKey(left).localeCompare(boundaryKey(right)),
+  );
+
+  return {
+    contract: HOLNAANATA_FIELD_RECONSTRUCTION_CONTRACT,
+    at: new Date(Date.parse(at)).toISOString(),
+    eventRefs: [...eventRefs].sort(),
+    boundaryBeforeRefs: before.boundaryRefs,
+    possibleBoundaryRefs,
+    permutationCount: generated.values.length,
+    deterministic: !generated.truncated && possibleBoundaryRefs.length === 1,
+    truncated: generated.truncated,
+    authorityGranted: false,
+    occurrenceClaimed: false,
+  };
+}
+
 const snapshotAtTime = (
   doc: HIRDocument,
   initialBoundaryRefs: readonly string[],
@@ -212,6 +319,34 @@ const snapshotAtTime = (
     (eventRef) => !included.has(eventRef),
   );
 
+  const ambiguityAlternatives = queryReceipt.ambiguousTimestampGroups.map(
+    (group) => {
+      const groupAt = queryReceipt.results.find((result) =>
+        group.includes(result.eventRef),
+      )?.at;
+      if (!groupAt) {
+        return {
+          contract: HOLNAANATA_FIELD_RECONSTRUCTION_CONTRACT,
+          at: new Date(Date.parse(at)).toISOString(),
+          eventRefs: [...group],
+          boundaryBeforeRefs: reconstruction.chain.initialBoundaryRefs,
+          possibleBoundaryRefs: [],
+          permutationCount: 0,
+          deterministic: false,
+          truncated: false,
+          authorityGranted: false,
+          occurrenceClaimed: false,
+        } satisfies EqualTimeBoundaryAlternativesReceipt;
+      }
+      return equalTimeBoundaryAlternatives(
+        doc,
+        initialBoundaryRefs,
+        groupAt,
+        group,
+      );
+    },
+  );
+
   return {
     contract: HOLNAANATA_FIELD_RECONSTRUCTION_CONTRACT,
     cut: { mode: 'time', at: new Date(Date.parse(at)).toISOString() },
@@ -227,6 +362,10 @@ const snapshotAtTime = (
         ? reconstruction.chain.chronologyComplete
         : queryReceipt.chronologyComplete,
     ambiguousTimestampGroups: queryReceipt.ambiguousTimestampGroups,
+    ambiguityAlternatives,
+    boundaryDeterministic: ambiguityAlternatives.every(
+      (receipt) => receipt.deterministic,
+    ),
     authorityGranted: false,
     occurrenceClaimed: false,
   };
@@ -306,6 +445,27 @@ export function transformationFieldSnapshotAtEvent(
     ambiguousTimestampGroups: all.ambiguousTimestampGroups.filter((group) =>
       group.includes(eventRef),
     ),
+    ambiguityAlternatives: all.ambiguousTimestampGroups
+      .filter((group) => group.includes(eventRef))
+      .map((group) =>
+        equalTimeBoundaryAlternatives(
+          doc,
+          initialBoundaryRefs,
+          at,
+          group,
+        ),
+      ),
+    boundaryDeterministic: all.ambiguousTimestampGroups
+      .filter((group) => group.includes(eventRef))
+      .every(
+        (group) =>
+          equalTimeBoundaryAlternatives(
+            doc,
+            initialBoundaryRefs,
+            at,
+            group,
+          ).deterministic,
+      ),
     authorityGranted: false,
     occurrenceClaimed: false,
   };
