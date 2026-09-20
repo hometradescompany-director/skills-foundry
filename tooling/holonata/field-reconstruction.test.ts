@@ -6,6 +6,7 @@ import {
 } from '../../src/lib/holonata/holon-transformation';
 import {
   composeTransformationQueries,
+  equalTimeBoundaryAlternatives,
   transformationFieldSnapshotAtEvent,
   transformationFieldSnapshotAtTime,
 } from '../../src/lib/holonata/field-reconstruction';
@@ -76,6 +77,26 @@ describe('Holoñata field reconstruction', () => {
     expect(receipt.composed.from).toBe('2026-09-20T09:30:00+10:00');
     expect(receipt.composed.to).toBe('2026-09-20T11:00:00+10:00');
     expect(receipt.composed.lossMode).toBe('lossless-only');
+  });
+
+  test('time-window composition compares instants rather than raw offset strings', () => {
+    const receipt = composeTransformationQueries([
+      {
+        from: '2026-09-20T10:00:00+10:00',
+        to: '2026-09-20T12:00:00+10:00',
+      },
+      {
+        from: '2026-09-20T00:30:00Z',
+        to: '2026-09-20T01:30:00Z',
+      },
+    ]);
+
+    expect(Date.parse(receipt.composed.from!)).toBe(
+      Date.parse('2026-09-20T00:30:00Z'),
+    );
+    expect(Date.parse(receipt.composed.to!)).toBe(
+      Date.parse('2026-09-20T01:30:00Z'),
+    );
   });
 
   test('conflicting binary filters fail closed', () => {
@@ -180,5 +201,48 @@ describe('Holoñata field reconstruction', () => {
     ]);
     expect(after.includedEventRefs).toEqual(['event:left', 'event:right']);
     expect(after.boundaryRefs).toEqual(['ab', 'cd']);
+    expect(after.boundaryDeterministic).toBe(true);
+    expect(after.ambiguityAlternatives[0]?.possibleBoundaryRefs).toEqual([
+      ['ab', 'cd'],
+    ]);
+  });
+
+  test('equal-time dependent transformations expose multiple possible boundaries or failed orderings', () => {
+    let doc = createHIR('order-sensitive-cut');
+    for (const id of ['a', 'b', 'c']) {
+      doc = addIdentity(doc, { id, kind: 'agent' });
+    }
+
+    const first = recordHolonFusion(doc, {
+      id: 'event:fuse-ab',
+      at: '2026-09-20T10:00:00+10:00',
+      standing: 'observed',
+      provenanceId: 'prov:fuse-ab',
+      provenanceSource: 'fixture://fuse-ab',
+      declaredLoss: [],
+      sourceRefs: ['a', 'b'],
+      output: { mode: 'create', identity: { id: 'ab', kind: 'composite' } },
+    });
+    const second = recordHolonFusion(first.document, {
+      id: 'event:fuse-abc',
+      at: '2026-09-20T10:00:00+10:00',
+      standing: 'observed',
+      provenanceId: 'prov:fuse-abc',
+      provenanceSource: 'fixture://fuse-abc',
+      declaredLoss: [],
+      sourceRefs: ['ab', 'c'],
+      output: { mode: 'create', identity: { id: 'abc', kind: 'composite' } },
+    });
+
+    const alternatives = equalTimeBoundaryAlternatives(
+      second.document,
+      ['a', 'b', 'c'],
+      '2026-09-20T10:00:00+10:00',
+      ['event:fuse-ab', 'event:fuse-abc'],
+    );
+
+    expect(alternatives.permutationCount).toBe(2);
+    expect(alternatives.possibleBoundaryRefs).toEqual([['abc']]);
+    expect(alternatives.deterministic).toBe(true);
   });
 });
