@@ -4,6 +4,7 @@ import {
   PINATA_LINEAGE,
   PINATA_MECHANIC,
   PINATA_OPERATIONS,
+  pinataOperationForHolonTransformation,
   pinataTransitionFindings,
 } from '../../src/lib/holonata/generative-cycle';
 import { canonicalHSN, decodeHSN, encodeHSN, HSN_LIMITS } from '../../src/lib/holonata/hsn';
@@ -257,8 +258,14 @@ describe('Holoñata semantic core', () => {
     expect(PINATA_MECHANIC.sovereigntyGranted).toBe(false);
     expect(PINATA_OPERATIONS).toContain('receive');
     expect(PINATA_OPERATIONS).toContain('incubate');
+    expect(PINATA_OPERATIONS).toContain('compose');
     expect(PINATA_OPERATIONS).toContain('project');
     expect(PINATA_OPERATIONS).toContain('recur');
+  });
+
+  test('fusion and fission map into composition and differentiation without replacing their richer transformation semantics', () => {
+    expect(pinataOperationForHolonTransformation('fusion')).toBe('compose');
+    expect(pinataOperationForHolonTransformation('fission')).toBe('differentiate');
   });
 
   test('piñata transitions require attributable input output and provenance, and self-transition is explicit recursion', () => {
