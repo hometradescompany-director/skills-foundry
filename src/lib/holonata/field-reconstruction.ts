@@ -241,6 +241,7 @@ export function equalTimeBoundaryAlternatives(
   initialBoundaryRefs: readonly string[],
   at: string,
   eventRefs: readonly string[],
+  baseQuery: TransformationFieldQuery = {},
   maxPermutations = 720,
 ): EqualTimeBoundaryAlternativesReceipt {
   if (!Number.isFinite(Date.parse(at))) {
@@ -254,7 +255,7 @@ export function equalTimeBoundaryAlternatives(
     doc,
     initialBoundaryRefs,
     new Date(Date.parse(at) - 1).toISOString(),
-    {},
+    baseQuery,
   );
 
   const generated = permutations(eventRefs, maxPermutations);
@@ -343,6 +344,7 @@ const snapshotAtTime = (
         initialBoundaryRefs,
         groupAt,
         group,
+        baseQuery,
       );
     },
   );
@@ -453,6 +455,7 @@ export function transformationFieldSnapshotAtEvent(
           initialBoundaryRefs,
           at,
           group,
+          baseQuery,
         ),
       ),
     boundaryDeterministic: all.ambiguousTimestampGroups
@@ -464,6 +467,7 @@ export function transformationFieldSnapshotAtEvent(
             initialBoundaryRefs,
             at,
             group,
+            baseQuery,
           ).deterministic,
       ),
     authorityGranted: false,
