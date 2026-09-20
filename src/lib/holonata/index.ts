@@ -40,4 +40,5 @@ export * from './capability-stack-assembly';
 export * from './holon-transformation';
 export * from './transformation-laws';
 export * from './transformation-chain';
+export * from './transformation-integrity';
 export * from './reality-format';
