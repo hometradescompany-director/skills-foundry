@@ -42,4 +42,5 @@ export * from './transformation-laws';
 export * from './transformation-chain';
 export * from './transformation-integrity';
 export * from './lineage-closure';
+export * from './transformation-field-query';
 export * from './reality-format';
