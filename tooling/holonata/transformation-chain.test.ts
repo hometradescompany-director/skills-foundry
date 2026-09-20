@@ -106,7 +106,7 @@ describe('Holoñata transformation chain algebra', () => {
       'handoff-detail',
       'temporary-order',
     ]);
-    expect(receipt.identitiesIntroduced).toEqual(['ab', 'a', 'x']);
+    expect(receipt.identitiesIntroduced).toEqual(['a', 'ab', 'x']);
   });
 
   test('chain refuses impossible order without mutating the active projection', () => {
