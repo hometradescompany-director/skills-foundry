@@ -5,6 +5,7 @@ import {
   recordHolonFusion,
 } from '../../src/lib/holonata/holon-transformation';
 import {
+  chronologicalTransformationChainReceipt,
   transformationChainReceipt,
   transformationCommutationReceipt,
 } from '../../src/lib/holonata/transformation-chain';
@@ -164,6 +165,78 @@ describe('Holoñata transformation chain algebra', () => {
     expect(receipt.commute).toBe(true);
     expect(receipt.leftThenRightBoundary).toEqual(['ab', 'cd']);
     expect(receipt.rightThenLeftBoundary).toEqual(['ab', 'cd']);
+  });
+
+  test('chronological replay derives event order from canonical time anchors', () => {
+    const first = recordHolonFusion(base(), {
+      id: 'event:fuse-ab',
+      at: '2026-09-20T09:10:00+10:00',
+      standing: 'observed',
+      provenanceId: 'prov:fuse-ab',
+      provenanceSource: 'fixture://fuse-ab',
+      declaredLoss: [],
+      sourceRefs: ['a', 'b'],
+      output: { mode: 'create', identity: { id: 'ab', kind: 'composite' } },
+    });
+    const second = recordHolonFusion(first.document, {
+      id: 'event:fuse-abc',
+      at: '2026-09-20T09:11:00+10:00',
+      standing: 'observed',
+      provenanceId: 'prov:fuse-abc',
+      provenanceSource: 'fixture://fuse-abc',
+      declaredLoss: [],
+      sourceRefs: ['ab', 'c'],
+      output: { mode: 'create', identity: { id: 'abc', kind: 'composite' } },
+    });
+
+    const receipt = chronologicalTransformationChainReceipt(
+      second.document,
+      ['a', 'b', 'c'],
+      ['event:fuse-abc', 'event:fuse-ab'],
+    );
+
+    expect(receipt.chronologyComplete).toBe(true);
+    expect(receipt.orderedEventRefs).toEqual([
+      'event:fuse-ab',
+      'event:fuse-abc',
+    ]);
+    expect(receipt.applicable).toBe(true);
+    expect(receipt.finalBoundaryRefs).toEqual(['abc']);
+  });
+
+  test('equal event times remain visible as chronology ambiguity instead of being hidden by array order', () => {
+    const first = recordHolonFusion(base(), {
+      id: 'event:fuse-ab',
+      at: '2026-09-20T09:10:00+10:00',
+      standing: 'declared',
+      provenanceId: 'prov:fuse-ab',
+      provenanceSource: 'fixture://fuse-ab',
+      declaredLoss: [],
+      sourceRefs: ['a', 'b'],
+      output: { mode: 'create', identity: { id: 'ab', kind: 'composite' } },
+    });
+    const second = recordHolonFusion(first.document, {
+      id: 'event:fuse-cd',
+      at: '2026-09-20T09:10:00+10:00',
+      standing: 'declared',
+      provenanceId: 'prov:fuse-cd',
+      provenanceSource: 'fixture://fuse-cd',
+      declaredLoss: [],
+      sourceRefs: ['c', 'd'],
+      output: { mode: 'create', identity: { id: 'cd', kind: 'composite' } },
+    });
+
+    const receipt = chronologicalTransformationChainReceipt(
+      second.document,
+      ['a', 'b', 'c', 'd'],
+      ['event:fuse-cd', 'event:fuse-ab'],
+    );
+
+    expect(receipt.ambiguousTimestampGroups).toEqual([
+      ['event:fuse-ab', 'event:fuse-cd'],
+    ]);
+    expect(receipt.applicable).toBe(true);
+    expect(receipt.finalBoundaryRefs).toEqual(['ab', 'cd']);
   });
 
   test('dependent transformations do not commute merely because both are valid somewhere in the graph', () => {
