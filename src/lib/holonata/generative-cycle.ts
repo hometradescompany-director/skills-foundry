@@ -17,6 +17,7 @@ export type PinataOperation =
   | 'receive'
   | 'incubate'
   | 'differentiate'
+  | 'compose'
   | 'transform'
   | 'project'
   | 'recur';
@@ -32,6 +33,7 @@ export const PINATA_OPERATIONS: readonly PinataOperation[] = [
   'receive',
   'incubate',
   'differentiate',
+  'compose',
   'transform',
   'project',
   'recur',
@@ -130,9 +132,26 @@ export function pinataTransitionFindings(transition: PinataTransition): PinataTr
 export const PINATA_INVARIANTS: readonly string[] = [
   'The mechanic begins at the first distinguishable one and does not invent how the unknown or Dao becomes one.',
   'One may differentiate into two, relational structure may yield three, and repeated composition may yield many without requiring a permanent sovereign state.',
-  'Abstracting, bounding, receiving, incubating, differentiating, transforming, projecting and recurring are explicit semantic operations rather than invisible model behavior.',
+  'Abstracting, bounding, receiving, incubating, differentiating, composing, transforming, projecting and recurring are explicit semantic operations rather than invisible model behavior.',
   'Receiving does not imply accepting as truth; incubation may preserve contradiction and uncertainty.',
   'Projection does not rewrite canonical state and does not grant authority or sovereignty.',
   'Every declared transformation preserves attributable input, output and provenance.',
   'The point -> circle -> differentiated circle -> Taiji sequence is lineage provenance and a mnemonic representation, not a claim that the glyph sequence is a universal historical law.',
 ];
+
+
+export type HolonTransformationOperation = 'fusion' | 'fission';
+
+/**
+ * Bridge first-class holonic topology transformations back into the generative
+ * cycle without collapsing their richer event semantics.
+ *
+ * Fusion is generative composition: many bounded identities participate in one
+ * higher-order boundary. Fission is generative differentiation: one bounded
+ * identity produces multiple distinguishable descendants.
+ */
+export function pinataOperationForHolonTransformation(
+  operation: HolonTransformationOperation,
+): PinataOperation {
+  return operation === 'fusion' ? 'compose' : 'differentiate';
+}
