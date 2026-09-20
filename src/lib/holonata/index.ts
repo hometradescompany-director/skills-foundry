@@ -33,6 +33,7 @@ export * from './authority-receipts';
 export * from './typed-absence';
 export * from './conflict-ledger';
 export * from './causal-hypotheses';
+export * from './counterfactual-interventions';
 export * from './transition-observability';
 export * from './capability-stack-interactions';
 export * from './capability-stack-composite-cohesion';
