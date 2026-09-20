@@ -106,19 +106,6 @@ const integrityMatches = (
   return mode === 'valid-only' ? receipt.valid : !receipt.valid;
 };
 
-const eventTouchesLineage = (
-  inputs: readonly string[],
-  outputs: readonly string[],
-  lineage: LineageClosureReceipt,
-): boolean => {
-  const field = new Set([
-    lineage.sourceRef,
-    ...lineage.ancestorRefs,
-    ...lineage.descendantRefs,
-  ]);
-  return [...inputs, ...outputs].some((ref) => field.has(ref));
-};
-
 export function transformationFieldQuery(
   doc: HIRDocument,
   query: TransformationFieldQuery,
@@ -164,7 +151,10 @@ export function transformationFieldQuery(
     const at = eventAt(doc, event.id);
     if (!inWindow(at, query.from, query.to)) continue;
     if (!lossMatches(shape.declaredLoss, query.lossMode)) continue;
-    if (lineage && !eventTouchesLineage(shape.inputs, shape.outputs, lineage)) {
+    if (
+      lineage &&
+      !lineage.transformationEventRefs.includes(event.id)
+    ) {
       continue;
     }
 
