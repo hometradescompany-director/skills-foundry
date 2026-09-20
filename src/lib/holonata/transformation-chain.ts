@@ -246,3 +246,76 @@ export function transformationCommutationReceipt(
     occurrenceClaimed: false,
   };
 }
+
+
+export interface ChronologicalTransformationChainReceipt
+  extends TransformationChainReceipt {
+  chronological: true;
+  orderedEventRefs: readonly string[];
+  ambiguousTimestampGroups: readonly (readonly string[])[];
+  chronologyComplete: boolean;
+}
+
+const eventTime = (doc: HIRDocument, eventRef: string): string | null => {
+  const anchors = doc.time
+    .filter((anchor) => anchor.event === eventRef && anchor.at)
+    .map((anchor) => anchor.at!)
+    .sort();
+
+  if (anchors.length !== 1) return null;
+  return new Date(Date.parse(anchors[0]!)).toISOString();
+};
+
+/**
+ * Replay a transformation field in canonical event-time order.
+ *
+ * Missing or multiply-defined event timestamps make chronology incomplete.
+ * Equal timestamps remain visible as ambiguity groups rather than being silently
+ * ordered by insertion order.
+ */
+export function chronologicalTransformationChainReceipt(
+  doc: HIRDocument,
+  initialBoundaryRefs: readonly string[],
+  eventRefs: readonly string[],
+): ChronologicalTransformationChainReceipt {
+  const timed = eventRefs.map((eventRef) => ({
+    eventRef,
+    at: eventTime(doc, eventRef),
+  }));
+
+  const chronologyComplete = timed.every((item) => item.at !== null);
+  const ordered = [...timed].sort((left, right) => {
+    if (left.at === null && right.at === null) {
+      return left.eventRef.localeCompare(right.eventRef);
+    }
+    if (left.at === null) return 1;
+    if (right.at === null) return -1;
+    return left.at.localeCompare(right.at) || left.eventRef.localeCompare(right.eventRef);
+  });
+
+  const byTimestamp = new Map<string, string[]>();
+  for (const item of timed) {
+    if (item.at === null) continue;
+    const refs = byTimestamp.get(item.at) ?? [];
+    refs.push(item.eventRef);
+    byTimestamp.set(item.at, refs);
+  }
+  const ambiguousTimestampGroups = [...byTimestamp.values()]
+    .filter((refs) => refs.length > 1)
+    .map((refs) => [...refs].sort())
+    .sort((left, right) => left[0]!.localeCompare(right[0]!));
+
+  const receipt = transformationChainReceipt(
+    doc,
+    initialBoundaryRefs,
+    ordered.map((item) => item.eventRef),
+  );
+
+  return {
+    ...receipt,
+    chronological: true,
+    orderedEventRefs: ordered.map((item) => item.eventRef),
+    ambiguousTimestampGroups,
+    chronologyComplete,
+  };
+}
