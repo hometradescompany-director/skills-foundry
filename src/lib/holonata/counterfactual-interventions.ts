@@ -1,7 +1,6 @@
 import {
   simulateCascade,
   type CascadeReceipt,
-  type CascadeRule,
   type CascadeSignal,
 } from './cascade';
 import {
