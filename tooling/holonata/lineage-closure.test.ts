@@ -6,6 +6,7 @@ import {
 } from '../../src/lib/holonata/holon-transformation';
 import {
   lineageClosureReceipt,
+  lineagePathWitness,
   recombinationReceipt,
 } from '../../src/lib/holonata/lineage-closure';
 
@@ -60,6 +61,78 @@ describe('Holoñata lineage closure and recombination', () => {
     expect(receipt.maxDepth).toBe(3);
     expect(receipt.cycleDetected).toBe(false);
     expect(receipt.authorityGranted).toBe(false);
+  });
+
+  test('lineage path witness returns the exact temporally monotonic transformation path', () => {
+    const first = recordHolonFusion(base(), {
+      id: 'event:fuse-ab',
+      at: '2026-09-20T11:00:00+10:00',
+      standing: 'observed',
+      provenanceId: 'prov:fuse-ab',
+      provenanceSource: 'fixture://fuse-ab',
+      declaredLoss: [],
+      sourceRefs: ['a', 'b'],
+      output: { mode: 'create', identity: { id: 'ab', kind: 'composite' } },
+    });
+    const second = recordHolonFusion(first.document, {
+      id: 'event:fuse-abc',
+      at: '2026-09-20T11:01:00+10:00',
+      standing: 'observed',
+      provenanceId: 'prov:fuse-abc',
+      provenanceSource: 'fixture://fuse-abc',
+      declaredLoss: [],
+      sourceRefs: ['ab', 'c'],
+      output: { mode: 'create', identity: { id: 'abc', kind: 'composite' } },
+    });
+
+    const witness = lineagePathWitness(second.document, 'a', 'abc');
+
+    expect(witness.found).toBe(true);
+    expect(witness.identityPath).toEqual(['a', 'ab', 'abc']);
+    expect(witness.transformationEventRefs).toEqual([
+      'event:fuse-ab',
+      'event:fuse-abc',
+    ]);
+    expect(witness.chronologyComplete).toBe(true);
+    expect(witness.temporallyMonotonic).toBe(true);
+  });
+
+  test('lineage refuses temporal backflow through an identity that existed in an earlier unrelated transformation', () => {
+    let doc = base();
+    doc = addIdentity(doc, { id: 'x', kind: 'agent' });
+    doc = addIdentity(doc, { id: 'bx', kind: 'composite' });
+
+    const old = recordHolonFusion(doc, {
+      id: 'event:old-bx',
+      at: '2026-09-20T10:00:00+10:00',
+      standing: 'observed',
+      provenanceId: 'prov:old-bx',
+      provenanceSource: 'fixture://old-bx',
+      declaredLoss: [],
+      sourceRefs: ['b', 'x'],
+      output: { mode: 'reuse', identity: { id: 'bx', kind: 'composite' } },
+    });
+
+    const later = recordHolonFission(old.document, {
+      id: 'event:later-split',
+      at: '2026-09-20T11:00:00+10:00',
+      standing: 'observed',
+      provenanceId: 'prov:later-split',
+      provenanceSource: 'fixture://later-split',
+      declaredLoss: [],
+      sourceRef: 'a',
+      outputs: [
+        { mode: 'reuse', identity: { id: 'b', kind: 'agent' } },
+        { mode: 'reuse', identity: { id: 'c', kind: 'agent' } },
+      ],
+    });
+
+    const closure = lineageClosureReceipt(later.document, 'a');
+    const witness = lineagePathWitness(later.document, 'a', 'bx');
+
+    expect(closure.descendantRefs).toEqual(['b', 'c']);
+    expect(closure.transformationEventRefs).toEqual(['event:later-split']);
+    expect(witness.found).toBe(false);
   });
 
   test('recombination proves source coverage through transitive descendants', () => {
