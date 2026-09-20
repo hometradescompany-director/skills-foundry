@@ -82,6 +82,20 @@ describe('Holoñata transformation field query', () => {
     expect(receipt.chronologyComplete).toBe(true);
   });
 
+  test('lineage query does not retroactively absorb earlier events touching identities that become descendants later', () => {
+    const receipt = transformationFieldQuery(fixture(), {
+      sourceRef: 'a',
+    });
+
+    expect(receipt.lineage?.descendantRefs).toContain('cd');
+    expect(receipt.matchedEventRefs).not.toContain('event:fuse-cd');
+    expect(receipt.matchedEventRefs).toEqual([
+      'event:fuse-ab',
+      'event:fuse-all',
+      'event:split-all',
+    ]);
+  });
+
   test('filters lossless and lossy transformation subsets independently', () => {
     const lossless = transformationFieldQuery(fixture(), {
       lossMode: 'lossless-only',
