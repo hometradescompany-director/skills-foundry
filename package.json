@@ -12,9 +12,12 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test": "node tooling/validation/run-all.mjs",
-    "doctrine:lint": "node tooling/doctrine-linter/index.mjs .",
-    "skill:export": "node tooling/skill-exporter/index.mjs"
+    "test": "bun tooling/validation/run-all.mjs",
+    "doctrine:lint": "bun tooling/doctrine-linter/index.mjs .",
+    "skill:export": "bun tooling/skill-exporter/index.mjs",
+    "typecheck": "tsc --noEmit",
+    "check": "bun run doctrine:lint && bun run test && bun run typecheck && bun run build",
+    "ci": "bun run check"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
