@@ -19,9 +19,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
@@ -31,7 +28,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p retained-evidence
-          plugin_version="$(node -p 'require("./plugins/causality-gundam/.codex-plugin/plugin.json").version')"
+          plugin_version="$(bun -e 'console.log(require("./plugins/causality-gundam/.codex-plugin/plugin.json").version)')"
           {
             echo "workflow_url=https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
             echo "repository=${GITHUB_REPOSITORY}"
@@ -58,35 +55,12 @@ jobs:
             return $code
           }
 
-          validate_causality_gundam() {
-            node --input-type=module <<'NODE'
-          import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-
-          const root = 'plugins/causality-gundam';
-          const manifest = JSON.parse(readFileSync(`${root}/.codex-plugin/plugin.json`, 'utf8'));
-          if (manifest.name !== 'causality-gundam') throw new Error('unexpected plugin name');
-          if (manifest.skills !== './skills/') throw new Error('manifest skills path must be ./skills/');
-
-          const skillsRoot = `${root}/skills`;
-          const skills = readdirSync(skillsRoot).filter((name) =>
-            statSync(`${skillsRoot}/${name}`).isDirectory()
-          );
-          if (skills.length !== 8) throw new Error(`expected 8 skills, found ${skills.length}`);
-          for (const skill of skills) {
-            if (!existsSync(`${skillsRoot}/${skill}/SKILL.md`)) {
-              throw new Error(`${skill} is missing SKILL.md`);
-            }
-          }
-          console.log(`validated Causality Gundam manifest and ${skills.length} packaged skills`);
-          NODE
-          }
-
           failed=0
-          run_cmd structural_plugin_validation validate_causality_gundam || failed=1
+          run_cmd structural_plugin_validation bun tooling/validation/validate-causality-gundam.mjs || failed=1
           run_cmd doctrine_lint bun run doctrine:lint || failed=1
-          run_cmd export_pass_1 node tooling/skill-exporter/index.mjs --all --target generic --dry-run || failed=1
+          run_cmd export_pass_1 bun tooling/skill-exporter/index.mjs --all --target generic --dry-run || failed=1
           cp retained-evidence/export_pass_1.log retained-evidence/export-pass-1.txt
-          run_cmd export_pass_2 node tooling/skill-exporter/index.mjs --all --target generic --dry-run || failed=1
+          run_cmd export_pass_2 bun tooling/skill-exporter/index.mjs --all --target generic --dry-run || failed=1
           cp retained-evidence/export_pass_2.log retained-evidence/export-pass-2.txt
           printf '%s\n' 'diff -u retained-evidence/export-pass-1.txt retained-evidence/export-pass-2.txt' > retained-evidence/export_determinism.command.txt
           diff -u retained-evidence/export-pass-1.txt retained-evidence/export-pass-2.txt > retained-evidence/export-determinism.diff
