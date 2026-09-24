@@ -83,3 +83,7 @@ Missing information is typed, never blank or invented: `unknown`, `not_searched`
 ## Repository status
 
 Repo-ready, not yet connected to GitHub. That step is deliberately left to the owner; see `roadmap.md`.
+
+## Engineering doctrine
+
+For the shared **POS Systems / “Welcome to the Shit Show”** engineering posture and its application in this repository, see [README.POS.md](README.POS.md).
