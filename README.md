@@ -84,6 +84,10 @@ Missing information is typed, never blank or invented: `unknown`, `not_searched`
 
 Repo-ready, not yet connected to GitHub. That step is deliberately left to the owner; see `roadmap.md`.
 
+## Architectural provenance
+
+The repository carries a dated public architectural provenance and rights-reservation notice covering the Holonata / Codex and Hub directions: [Architectural Developments Notice](docs/provenance/ARCHITECTURAL-DEVELOPMENTS-NOTICE-2026-10-05.md).
+
 ## Engineering doctrine
 
 For the shared **POS Systems / “Welcome to the Shit Show”** engineering posture and its application in this repository, see [README.POS.md](README.POS.md).
