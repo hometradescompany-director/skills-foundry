@@ -36,10 +36,13 @@ explicit compatibility and authority rules.
 1. **Confirm target assumptions.** Read its profile and identify rule, content,
    identity, event, permission, and provenance owners. Unknown infrastructure is not
    a license to invent it.
-2. **Reuse the assembly primitive.** Where the target represents members as
-   capabilities, consult the Foundry's bounded capability-stack assembly and
-   cohesion contracts. They generate contextual candidates, not authority or
-   runtime selection. Do not force lore/content into that model if it does not fit.
+2. **Check assembly contracts.** Where the target represents members as capabilities,
+   first confirm that the bounded capability-stack assembly and cohesion contracts are
+   available in the target. If they are unavailable, request target-owned composition
+   rules; do not assume the exported skill includes Foundry contracts or invent
+   substitutes. Where available, use them to generate contextual candidates, not
+   authority or runtime selection. Do not force lore/content into that model if it does
+   not fit.
 3. **Define independently versioned modules.** A class or content pack declares a
    stable reference, version, owner, scope, source lineage, optional dependencies,
    compatibility predicates, conflicts, and removal behavior. Keep source material
