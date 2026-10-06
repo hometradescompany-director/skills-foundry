@@ -1,0 +1,541 @@
+{
+  "packetType": "CorpusEvidencePacket",
+  "version": "1",
+  "title": "Xīuzhēntú (修真图) — bounded issue-seed extraction",
+  "scope": {
+    "pass": "seed-0",
+    "purpose": "Preserve extraction targets from issue #78 without asserting source verification.",
+    "boundary": "The original PDF is not present in this checkout. These are issue-reported paraphrases, not claims checked against source pages.",
+    "nextPassStopCondition": "Do not promote a claim to verified until the original PDF and page/diagram locators are available."
+  },
+  "sources": [
+    {
+      "id": "issue-78-handoff",
+      "kind": "task-handoff",
+      "title": "Xīuzhēntú extraction mission, hometradescompany-director/skills-foundry#78",
+      "locator": "Problem statement sections 'Source custody / provenance' and 'What we already know from the source'",
+      "custody": {
+        "state": "known",
+        "note": "User-provided issue handoff received in this task."
+      },
+      "attribution": {
+        "state": "known",
+        "actor": "hometradescompany-director"
+      }
+    },
+    {
+      "id": "xiuzhentu-en-pdf",
+      "kind": "reported-primary-source",
+      "title": "XiuZhenTu-en.pdf",
+      "reportedMetadata": {
+        "pageCount": {
+          "value": 47,
+          "standing": "asserted",
+          "reportedBy": "issue-78-handoff"
+        },
+        "license": {
+          "value": "CC BY-NC-SA",
+          "standing": "asserted",
+          "version": {
+            "state": "unknown",
+            "reason": "The PDF is unavailable for inspection."
+          }
+        },
+        "originalAuthor": {
+          "state": "unknown",
+          "reason": "The issue reports that the document says the origin, first version, and author are unknown."
+        },
+        "translatorAttribution": {
+          "state": "unknown",
+          "reason": "No translator attribution details were supplied in the handoff."
+        }
+      },
+      "artifactAvailability": {
+        "state": "searched_no_match",
+        "searchScope": "Repository checkout; searched filenames matching XiuZhenTu, 修真图, and PDF files.",
+        "reason": "No matching source artifact was found in this checkout. This does not establish that the PDF is unavailable elsewhere."
+      },
+      "integrity": {
+        "sha256": {
+          "state": "unknown",
+          "reason": "Original bytes were not available to hash."
+        },
+        "byteSize": {
+          "state": "unknown",
+          "reason": "Original bytes were not available to measure."
+        }
+      }
+    }
+  ],
+  "transformations": [
+    {
+      "id": "seed-transcription-v1",
+      "method": "Issue-summary transcription into a typed source ledger and multi-view graph.",
+      "version": "1.0.0",
+      "actor": "Skills Foundry implementation",
+      "occurredAt": "2026-10-06",
+      "inputSourceIds": ["issue-78-handoff"],
+      "parameters": {
+        "verbatimSourceTextCopied": false,
+        "pageVerificationPerformed": false,
+        "reason": "The primary source artifact was not available."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-body-correspondence",
+      "layer": "source_reported",
+      "standing": "asserted",
+      "assertion": "The human figure/body is presented as a multi-layer correspondence diagram.",
+      "termsFromHandoff": ["human figure", "body"],
+      "sourceRef": "issue-78-handoff",
+      "reportedArtifactRef": "xiuzhentu-en-pdf",
+      "locator": {
+        "state": "unknown",
+        "reason": "No source page or diagram could be checked."
+      },
+      "translationAnnotationStatus": {
+        "state": "unknown",
+        "reason": "The source and translator's annotations could not be inspected."
+      },
+      "confidence": {
+        "state": "unknown",
+        "reason": "Confidence against the primary source cannot be assessed from the issue summary alone."
+      },
+      "transformationRef": "seed-transcription-v1"
+    },
+    {
+      "id": "claim-three-gates",
+      "layer": "source_reported",
+      "standing": "asserted",
+      "assertion": "Three gates are named Wěilǘ, Jiājǐ, and Yùzhěn.",
+      "termsFromHandoff": ["Wěilǘ", "Jiājǐ", "Yùzhěn"],
+      "sourceRef": "issue-78-handoff",
+      "reportedArtifactRef": "xiuzhentu-en-pdf",
+      "locator": {
+        "state": "unknown",
+        "reason": "No source page or diagram could be checked."
+      },
+      "translationAnnotationStatus": {
+        "state": "unknown",
+        "reason": "Transliteration and annotation cannot be compared to the PDF."
+      },
+      "confidence": {
+        "state": "unknown",
+        "reason": "Confidence against the primary source cannot be assessed from the issue summary alone."
+      },
+      "transformationRef": "seed-transcription-v1"
+    },
+    {
+      "id": "claim-three-dantians",
+      "layer": "source_reported",
+      "standing": "asserted",
+      "assertion": "Three dāntiáns are listed as Níwán, Earth Cauldron, and Jade-pool.",
+      "termsFromHandoff": ["Níwán", "Earth Cauldron", "Jade-pool"],
+      "sourceRef": "issue-78-handoff",
+      "reportedArtifactRef": "xiuzhentu-en-pdf",
+      "locator": {
+        "state": "unknown",
+        "reason": "No source page or diagram could be checked."
+      },
+      "translationAnnotationStatus": {
+        "state": "unknown",
+        "reason": "The English renderings and source terms cannot be compared to the PDF."
+      },
+      "confidence": {
+        "state": "unknown",
+        "reason": "Confidence against the primary source cannot be assessed from the issue summary alone."
+      },
+      "transformationRef": "seed-transcription-v1"
+    },
+    {
+      "id": "claim-zang-fu-counts",
+      "layer": "source_reported",
+      "standing": "asserted",
+      "assertion": "The material includes five Zàng and six Fǔ; the handoff names Liver, Heart, Spleen, Lungs, and Kidneys in a Zàng cycle.",
+      "termsFromHandoff": ["five Zàng", "six Fǔ", "Liver", "Heart", "Spleen", "Lungs", "Kidneys"],
+      "sourceRef": "issue-78-handoff",
+      "reportedArtifactRef": "xiuzhentu-en-pdf",
+      "locator": {
+        "state": "unknown",
+        "reason": "No source page or diagram could be checked."
+      },
+      "translationAnnotationStatus": {
+        "state": "unknown",
+        "reason": "The source's category and organ renderings cannot be checked."
+      },
+      "confidence": {
+        "state": "unknown",
+        "reason": "Confidence against the primary source cannot be assessed from the issue summary alone."
+      },
+      "transformationRef": "seed-transcription-v1"
+    },
+    {
+      "id": "claim-hun-po-counts",
+      "layer": "source_reported",
+      "standing": "asserted",
+      "assertion": "The Liver is reported to contain three Hún and the Lungs seven Pò.",
+      "termsFromHandoff": ["Liver", "three Hún", "Lungs", "seven Pò"],
+      "sourceRef": "issue-78-handoff",
+      "reportedArtifactRef": "xiuzhentu-en-pdf",
+      "locator": {
+        "state": "unknown",
+        "reason": "No source page or diagram could be checked."
+      },
+      "translationAnnotationStatus": {
+        "state": "unknown",
+        "reason": "The source and translator's annotations could not be inspected."
+      },
+      "confidence": {
+        "state": "unknown",
+        "reason": "Confidence against the primary source cannot be assessed from the issue summary alone."
+      },
+      "transformationRef": "seed-transcription-v1"
+    },
+    {
+      "id": "claim-zang-cycle",
+      "layer": "source_reported",
+      "standing": "asserted",
+      "assertion": "The reported Zàng generative cycle is Liver → Heart → Spleen → Lungs → Kidneys → Liver, with mother/child language.",
+      "termsFromHandoff": ["Liver", "Heart", "Spleen", "Lungs", "Kidneys", "mother/child"],
+      "sourceRef": "issue-78-handoff",
+      "reportedArtifactRef": "xiuzhentu-en-pdf",
+      "locator": {
+        "state": "unknown",
+        "reason": "No source page or diagram could be checked."
+      },
+      "translationAnnotationStatus": {
+        "state": "unknown",
+        "reason": "The meaning and direction of mother/child language need source review."
+      },
+      "confidence": {
+        "state": "unknown",
+        "reason": "Confidence against the primary source cannot be assessed from the issue summary alone."
+      },
+      "transformationRef": "seed-transcription-v1"
+    },
+    {
+      "id": "claim-waterwheel-flow",
+      "layer": "source_reported",
+      "standing": "asserted",
+      "assertion": "Kidney/waterwheel material describes directional transformation and circulation.",
+      "termsFromHandoff": ["Kidney", "waterwheel", "directional transformation", "circulation"],
+      "sourceRef": "issue-78-handoff",
+      "reportedArtifactRef": "xiuzhentu-en-pdf",
+      "locator": {
+        "state": "unknown",
+        "reason": "No source page or diagram could be checked."
+      },
+      "translationAnnotationStatus": {
+        "state": "unknown",
+        "reason": "The source passage and translator's explanation could not be inspected."
+      },
+      "confidence": {
+        "state": "unknown",
+        "reason": "Confidence against the primary source cannot be assessed from the issue summary alone."
+      },
+      "transformationRef": "seed-transcription-v1"
+    },
+    {
+      "id": "claim-nine-correspondences",
+      "layer": "source_reported",
+      "standing": "asserted",
+      "assertion": "Multiple coordinate systems are reported, including directions, phases, trigrams, stems, branches, celestial animals, organs, openings, liquids, and Qì/Jīng/Shén/Hún/Pò.",
+      "termsFromHandoff": ["directions", "five phases", "trigrams", "heavenly stems", "earthly branches", "celestial animals", "organs", "openings", "liquids", "Qì", "Jīng", "Shén", "Hún", "Pò"],
+      "sourceRef": "issue-78-handoff",
+      "reportedArtifactRef": "xiuzhentu-en-pdf",
+      "locator": {
+        "state": "unknown",
+        "reason": "No source page or diagram could be checked."
+      },
+      "translationAnnotationStatus": {
+        "state": "unknown",
+        "reason": "The source labels and translation choices could not be inspected."
+      },
+      "confidence": {
+        "state": "unknown",
+        "reason": "Confidence against the primary source cannot be assessed from the issue summary alone."
+      },
+      "transformationRef": "seed-transcription-v1"
+    },
+    {
+      "id": "claim-nine-heaven-earth-human",
+      "layer": "source_reported",
+      "standing": "asserted",
+      "assertion": "Heaven/Earth/Human correspondences are reported with nine palaces, nine states, nine openings, and nine caves.",
+      "termsFromHandoff": ["Heaven", "Earth", "Human", "nine palaces", "nine states", "nine openings", "nine caves"],
+      "sourceRef": "issue-78-handoff",
+      "reportedArtifactRef": "xiuzhentu-en-pdf",
+      "locator": {
+        "state": "unknown",
+        "reason": "No source page or diagram could be checked."
+      },
+      "translationAnnotationStatus": {
+        "state": "unknown",
+        "reason": "The source labels and translation choices could not be inspected."
+      },
+      "confidence": {
+        "state": "unknown",
+        "reason": "Confidence against the primary source cannot be assessed from the issue summary alone."
+      },
+      "transformationRef": "seed-transcription-v1"
+    },
+    {
+      "id": "claim-eight-bone-discs",
+      "layer": "source_reported",
+      "standing": "asserted",
+      "assertion": "Eight skull bone discs are reported as corresponding to eight directions.",
+      "termsFromHandoff": ["skull", "eight bone discs", "eight directions"],
+      "sourceRef": "issue-78-handoff",
+      "reportedArtifactRef": "xiuzhentu-en-pdf",
+      "locator": {
+        "state": "unknown",
+        "reason": "No source page or diagram could be checked."
+      },
+      "translationAnnotationStatus": {
+        "state": "unknown",
+        "reason": "The source diagram and annotation could not be inspected."
+      },
+      "confidence": {
+        "state": "unknown",
+        "reason": "Confidence against the primary source cannot be assessed from the issue summary alone."
+      },
+      "transformationRef": "seed-transcription-v1"
+    },
+    {
+      "id": "claim-navel-junction",
+      "layer": "source_reported",
+      "standing": "asserted",
+      "assertion": "The navel is described as Door of Life and a governing junction for life/destiny and 12,000 Jīng.",
+      "termsFromHandoff": ["navel", "Door of Life", "life/destiny", "12,000 Jīng"],
+      "sourceRef": "issue-78-handoff",
+      "reportedArtifactRef": "xiuzhentu-en-pdf",
+      "locator": {
+        "state": "unknown",
+        "reason": "No source page or diagram could be checked."
+      },
+      "translationAnnotationStatus": {
+        "state": "unknown",
+        "reason": "The source passage and translator's explanation could not be inspected."
+      },
+      "confidence": {
+        "state": "unknown",
+        "reason": "Confidence against the primary source cannot be assessed from the issue summary alone."
+      },
+      "transformationRef": "seed-transcription-v1"
+    },
+    {
+      "id": "claim-azure-dragon",
+      "layer": "source_reported",
+      "standing": "asserted",
+      "assertion": "Azure Dragon is reported with East/Wood/Zhèn/Hún/mind/Liver/Sun correspondences.",
+      "termsFromHandoff": ["Azure Dragon", "East", "Wood", "Zhèn", "Hún", "mind", "Liver", "Sun"],
+      "sourceRef": "issue-78-handoff",
+      "reportedArtifactRef": "xiuzhentu-en-pdf",
+      "locator": {
+        "state": "unknown",
+        "reason": "No source page or diagram could be checked."
+      },
+      "translationAnnotationStatus": {
+        "state": "unknown",
+        "reason": "The source labels and translation choices could not be inspected."
+      },
+      "confidence": {
+        "state": "unknown",
+        "reason": "Confidence against the primary source cannot be assessed from the issue summary alone."
+      },
+      "transformationRef": "seed-transcription-v1"
+    },
+    {
+      "id": "claim-white-tiger",
+      "layer": "source_reported",
+      "standing": "asserted",
+      "assertion": "White Tiger is reported with West/Metal/Duì/Pò/character/Lungs/Moon correspondences.",
+      "termsFromHandoff": ["White Tiger", "West", "Metal", "Duì", "Pò", "character", "Lungs", "Moon"],
+      "sourceRef": "issue-78-handoff",
+      "reportedArtifactRef": "xiuzhentu-en-pdf",
+      "locator": {
+        "state": "unknown",
+        "reason": "No source page or diagram could be checked."
+      },
+      "translationAnnotationStatus": {
+        "state": "unknown",
+        "reason": "The source labels and translation choices could not be inspected."
+      },
+      "confidence": {
+        "state": "unknown",
+        "reason": "Confidence against the primary source cannot be assessed from the issue summary alone."
+      },
+      "transformationRef": "seed-transcription-v1"
+    },
+    {
+      "id": "claim-nine-authentic",
+      "layer": "source_reported",
+      "standing": "asserted",
+      "assertion": "“Nine authentic” is reported as a nine-term semantic constellation, not evidence of a nine-stage progression.",
+      "termsFromHandoff": ["Nine authentic"],
+      "sourceRef": "issue-78-handoff",
+      "reportedArtifactRef": "xiuzhentu-en-pdf",
+      "locator": {
+        "state": "unknown",
+        "reason": "No source page or diagram could be checked."
+      },
+      "translationAnnotationStatus": {
+        "state": "unknown",
+        "reason": "The phrase and its semantic context are not source-verified."
+      },
+      "confidence": {
+        "state": "unknown",
+        "reason": "Confidence against the primary source cannot be assessed from the issue summary alone."
+      },
+      "transformationRef": "seed-transcription-v1"
+    }
+  ],
+  "graph": {
+    "views": ["structure", "flow", "correspondence", "function", "boundary", "transformation", "cycle"],
+    "nodes": [
+      { "id": "human-figure", "kind": "entity", "label": "Human figure/body", "claimRefs": ["claim-body-correspondence"] },
+      { "id": "gate-weilu", "kind": "entity", "label": "Wěilǘ", "claimRefs": ["claim-three-gates"] },
+      { "id": "gate-jiaji", "kind": "entity", "label": "Jiājǐ", "claimRefs": ["claim-three-gates"] },
+      { "id": "gate-yuzhen", "kind": "entity", "label": "Yùzhěn", "claimRefs": ["claim-three-gates"] },
+      { "id": "dantian-niwan", "kind": "entity", "label": "Níwán", "claimRefs": ["claim-three-dantians"] },
+      { "id": "dantian-earth-cauldron", "kind": "entity", "label": "Earth Cauldron", "claimRefs": ["claim-three-dantians"] },
+      { "id": "dantian-jade-pool", "kind": "entity", "label": "Jade-pool", "claimRefs": ["claim-three-dantians"] },
+      { "id": "zang-liver", "kind": "entity", "label": "Liver", "claimRefs": ["claim-zang-fu-counts", "claim-hun-po-counts", "claim-zang-cycle"] },
+      { "id": "zang-heart", "kind": "entity", "label": "Heart", "claimRefs": ["claim-zang-fu-counts", "claim-zang-cycle"] },
+      { "id": "zang-spleen", "kind": "entity", "label": "Spleen", "claimRefs": ["claim-zang-fu-counts", "claim-zang-cycle"] },
+      { "id": "zang-lungs", "kind": "entity", "label": "Lungs", "claimRefs": ["claim-zang-fu-counts", "claim-hun-po-counts", "claim-zang-cycle"] },
+      { "id": "zang-kidneys", "kind": "entity", "label": "Kidneys", "claimRefs": ["claim-zang-fu-counts", "claim-zang-cycle", "claim-waterwheel-flow"] },
+      { "id": "hun-in-liver", "kind": "unidentified_count_group", "label": "Hún in Liver", "claimRefs": ["claim-hun-po-counts"] },
+      { "id": "po-in-lungs", "kind": "unidentified_count_group", "label": "Pò in Lungs", "claimRefs": ["claim-hun-po-counts"] },
+      { "id": "skull-bone-discs", "kind": "unidentified_count_group", "label": "Skull bone discs", "claimRefs": ["claim-eight-bone-discs"] },
+      { "id": "nine-palaces", "kind": "unidentified_count_group", "label": "Nine palaces", "claimRefs": ["claim-nine-heaven-earth-human"] },
+      { "id": "nine-states", "kind": "unidentified_count_group", "label": "Nine states", "claimRefs": ["claim-nine-heaven-earth-human"] },
+      { "id": "nine-openings", "kind": "unidentified_count_group", "label": "Nine openings", "claimRefs": ["claim-nine-heaven-earth-human"] },
+      { "id": "nine-caves", "kind": "unidentified_count_group", "label": "Nine caves", "claimRefs": ["claim-nine-heaven-earth-human"] },
+      { "id": "heaven-earth-human-set", "kind": "correspondence_set", "label": "Heaven / Earth / Human", "claimRefs": ["claim-nine-heaven-earth-human"] },
+      { "id": "nine-coordinate-set", "kind": "correspondence_set", "label": "Nine palaces / states / openings / caves", "claimRefs": ["claim-nine-heaven-earth-human"] },
+      { "id": "eight-directions", "kind": "coordinate_group", "label": "Eight directions", "claimRefs": ["claim-eight-bone-discs"] },
+      { "id": "waterwheel-material", "kind": "reported_concept", "label": "Kidney/waterwheel material", "claimRefs": ["claim-waterwheel-flow"] },
+      { "id": "fu-count-slot-1", "kind": "unidentified_count_slot", "label": { "state": "unknown", "reason": "The handoff reports six Fǔ but does not enumerate their names." }, "claimRefs": ["claim-zang-fu-counts"] },
+      { "id": "fu-count-slot-2", "kind": "unidentified_count_slot", "label": { "state": "unknown", "reason": "The handoff reports six Fǔ but does not enumerate their names." }, "claimRefs": ["claim-zang-fu-counts"] },
+      { "id": "fu-count-slot-3", "kind": "unidentified_count_slot", "label": { "state": "unknown", "reason": "The handoff reports six Fǔ but does not enumerate their names." }, "claimRefs": ["claim-zang-fu-counts"] },
+      { "id": "fu-count-slot-4", "kind": "unidentified_count_slot", "label": { "state": "unknown", "reason": "The handoff reports six Fǔ but does not enumerate their names." }, "claimRefs": ["claim-zang-fu-counts"] },
+      { "id": "fu-count-slot-5", "kind": "unidentified_count_slot", "label": { "state": "unknown", "reason": "The handoff reports six Fǔ but does not enumerate their names." }, "claimRefs": ["claim-zang-fu-counts"] },
+      { "id": "fu-count-slot-6", "kind": "unidentified_count_slot", "label": { "state": "unknown", "reason": "The handoff reports six Fǔ but does not enumerate their names." }, "claimRefs": ["claim-zang-fu-counts"] },
+      { "id": "azure-dragon", "kind": "coordinate", "label": "Azure Dragon", "claimRefs": ["claim-azure-dragon"] },
+      { "id": "coordinate-east", "kind": "coordinate", "label": "East", "claimRefs": ["claim-azure-dragon"] },
+      { "id": "coordinate-wood", "kind": "coordinate", "label": "Wood", "claimRefs": ["claim-azure-dragon"] },
+      { "id": "coordinate-zhen", "kind": "coordinate", "label": "Zhèn", "claimRefs": ["claim-azure-dragon"] },
+      { "id": "coordinate-hun", "kind": "coordinate", "label": "Hún", "claimRefs": ["claim-azure-dragon"] },
+      { "id": "coordinate-mind", "kind": "coordinate", "label": "mind", "claimRefs": ["claim-azure-dragon"] },
+      { "id": "coordinate-liver", "kind": "coordinate", "label": "Liver", "claimRefs": ["claim-azure-dragon"] },
+      { "id": "coordinate-sun", "kind": "coordinate", "label": "Sun", "claimRefs": ["claim-azure-dragon"] },
+      { "id": "white-tiger", "kind": "coordinate", "label": "White Tiger", "claimRefs": ["claim-white-tiger"] },
+      { "id": "coordinate-west", "kind": "coordinate", "label": "West", "claimRefs": ["claim-white-tiger"] },
+      { "id": "coordinate-metal", "kind": "coordinate", "label": "Metal", "claimRefs": ["claim-white-tiger"] },
+      { "id": "coordinate-dui", "kind": "coordinate", "label": "Duì", "claimRefs": ["claim-white-tiger"] },
+      { "id": "coordinate-po", "kind": "coordinate", "label": "Pò", "claimRefs": ["claim-white-tiger"] },
+      { "id": "coordinate-character", "kind": "coordinate", "label": "character", "claimRefs": ["claim-white-tiger"] },
+      { "id": "coordinate-lungs", "kind": "coordinate", "label": "Lungs", "claimRefs": ["claim-white-tiger"] },
+      { "id": "coordinate-moon", "kind": "coordinate", "label": "Moon", "claimRefs": ["claim-white-tiger"] },
+      { "id": "navel", "kind": "entity", "label": "Navel / Door of Life", "claimRefs": ["claim-navel-junction"] }
+    ],
+    "edges": [
+      { "id": "edge-body-gate-weilu", "from": "human-figure", "to": "gate-weilu", "relationType": "diagram_association_candidate", "direction": "directed", "layer": "architectural_inference", "standing": "inferred", "views": ["structure", "boundary"], "claimRefs": ["claim-body-correspondence", "claim-three-gates"], "cardinality": { "state": "unknown", "reason": "The handoff supplies an overall count, not containment cardinality." }, "flow": { "state": "unknown", "reason": "No direction of movement is reported for this gate." }, "boundary": { "state": "known", "note": "Named as one of three gates." }, "transitionImplication": { "state": "unknown", "reason": "No transition rule is established." }, "correspondences": [] },
+      { "id": "edge-body-gate-jiaji", "from": "human-figure", "to": "gate-jiaji", "relationType": "diagram_association_candidate", "direction": "directed", "layer": "architectural_inference", "standing": "inferred", "views": ["structure", "boundary"], "claimRefs": ["claim-body-correspondence", "claim-three-gates"], "cardinality": { "state": "unknown", "reason": "The handoff supplies an overall count, not containment cardinality." }, "flow": { "state": "unknown", "reason": "No direction of movement is reported for this gate." }, "boundary": { "state": "known", "note": "Named as one of three gates." }, "transitionImplication": { "state": "unknown", "reason": "No transition rule is established." }, "correspondences": [] },
+      { "id": "edge-body-gate-yuzhen", "from": "human-figure", "to": "gate-yuzhen", "relationType": "diagram_association_candidate", "direction": "directed", "layer": "architectural_inference", "standing": "inferred", "views": ["structure", "boundary"], "claimRefs": ["claim-body-correspondence", "claim-three-gates"], "cardinality": { "state": "unknown", "reason": "The handoff supplies an overall count, not containment cardinality." }, "flow": { "state": "unknown", "reason": "No direction of movement is reported for this gate." }, "boundary": { "state": "known", "note": "Named as one of three gates." }, "transitionImplication": { "state": "unknown", "reason": "No transition rule is established." }, "correspondences": [] },
+      { "id": "edge-body-dantian-niwan", "from": "human-figure", "to": "dantian-niwan", "relationType": "diagram_association_candidate", "direction": "directed", "layer": "architectural_inference", "standing": "inferred", "views": ["structure"], "claimRefs": ["claim-body-correspondence", "claim-three-dantians"], "cardinality": { "state": "unknown", "reason": "The handoff supplies an overall count, not containment cardinality." }, "flow": { "state": "unknown", "reason": "No direction of movement is reported." }, "boundary": { "state": "unknown", "reason": "No boundary is specified in the handoff." }, "transitionImplication": { "state": "unknown", "reason": "No transition rule is established." }, "correspondences": [] },
+      { "id": "edge-body-dantian-earth", "from": "human-figure", "to": "dantian-earth-cauldron", "relationType": "diagram_association_candidate", "direction": "directed", "layer": "architectural_inference", "standing": "inferred", "views": ["structure"], "claimRefs": ["claim-body-correspondence", "claim-three-dantians"], "cardinality": { "state": "unknown", "reason": "The handoff supplies an overall count, not containment cardinality." }, "flow": { "state": "unknown", "reason": "No direction of movement is reported." }, "boundary": { "state": "unknown", "reason": "No boundary is specified in the handoff." }, "transitionImplication": { "state": "unknown", "reason": "No transition rule is established." }, "correspondences": [] },
+      { "id": "edge-body-dantian-jade", "from": "human-figure", "to": "dantian-jade-pool", "relationType": "diagram_association_candidate", "direction": "directed", "layer": "architectural_inference", "standing": "inferred", "views": ["structure"], "claimRefs": ["claim-body-correspondence", "claim-three-dantians"], "cardinality": { "state": "unknown", "reason": "The handoff supplies an overall count, not containment cardinality." }, "flow": { "state": "unknown", "reason": "No direction of movement is reported." }, "boundary": { "state": "unknown", "reason": "No boundary is specified in the handoff." }, "transitionImplication": { "state": "unknown", "reason": "No transition rule is established." }, "correspondences": [] },
+      { "id": "edge-zang-liver-heart", "from": "zang-liver", "to": "zang-heart", "relationType": "generative_cycle", "direction": "directed", "views": ["flow", "cycle"], "claimRefs": ["claim-zang-cycle"], "cardinality": { "state": "known", "note": "One directed successor in the reported five-node cycle." }, "flow": { "state": "known", "direction": "from-to", "note": "Direction transcribed from issue-reported cycle order." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "Cycle relation is not a software state-transition claim." }, "correspondences": [] },
+      { "id": "edge-zang-heart-spleen", "from": "zang-heart", "to": "zang-spleen", "relationType": "generative_cycle", "direction": "directed", "views": ["flow", "cycle"], "claimRefs": ["claim-zang-cycle"], "cardinality": { "state": "known", "note": "One directed successor in the reported five-node cycle." }, "flow": { "state": "known", "direction": "from-to", "note": "Direction transcribed from issue-reported cycle order." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "Cycle relation is not a software state-transition claim." }, "correspondences": [] },
+      { "id": "edge-zang-spleen-lungs", "from": "zang-spleen", "to": "zang-lungs", "relationType": "generative_cycle", "direction": "directed", "views": ["flow", "cycle"], "claimRefs": ["claim-zang-cycle"], "cardinality": { "state": "known", "note": "One directed successor in the reported five-node cycle." }, "flow": { "state": "known", "direction": "from-to", "note": "Direction transcribed from issue-reported cycle order." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "Cycle relation is not a software state-transition claim." }, "correspondences": [] },
+      { "id": "edge-zang-lungs-kidneys", "from": "zang-lungs", "to": "zang-kidneys", "relationType": "generative_cycle", "direction": "directed", "views": ["flow", "cycle"], "claimRefs": ["claim-zang-cycle"], "cardinality": { "state": "known", "note": "One directed successor in the reported five-node cycle." }, "flow": { "state": "known", "direction": "from-to", "note": "Direction transcribed from issue-reported cycle order." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "Cycle relation is not a software state-transition claim." }, "correspondences": [] },
+      { "id": "edge-zang-kidneys-liver", "from": "zang-kidneys", "to": "zang-liver", "relationType": "generative_cycle", "direction": "directed", "views": ["flow", "cycle"], "claimRefs": ["claim-zang-cycle"], "cardinality": { "state": "known", "note": "One directed successor in the reported five-node cycle." }, "flow": { "state": "known", "direction": "from-to", "note": "Direction transcribed from issue-reported cycle order." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "Cycle relation is not a software state-transition claim." }, "correspondences": [] },
+      { "id": "edge-liver-hun-correspondence", "from": "zang-liver", "to": "hun-in-liver", "relationType": "contains", "direction": "directed", "views": ["structure", "correspondence"], "claimRefs": ["claim-hun-po-counts"], "cardinality": { "state": "known", "note": "Three Hún reported within Liver; members are not individually represented." }, "flow": { "state": "unknown", "reason": "No flow is reported." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "No transition rule is established." }, "correspondences": [{ "coordinate": "Hún", "basis": "issue-reported organ association" }] },
+      { "id": "edge-lungs-po-correspondence", "from": "zang-lungs", "to": "po-in-lungs", "relationType": "contains", "direction": "directed", "views": ["structure", "correspondence"], "claimRefs": ["claim-hun-po-counts"], "cardinality": { "state": "known", "note": "Seven Pò reported within Lungs; members are not individually represented." }, "flow": { "state": "unknown", "reason": "No flow is reported." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "No transition rule is established." }, "correspondences": [{ "coordinate": "Pò", "basis": "issue-reported organ association" }] },
+      { "id": "edge-navel-function", "from": "human-figure", "to": "navel", "relationType": "governing_junction", "direction": "directed", "views": ["structure", "function"], "claimRefs": ["claim-body-correspondence", "claim-navel-junction"], "cardinality": { "state": "unknown", "reason": "No cardinality is stated." }, "flow": { "state": "unknown", "reason": "No directed flow is stated." }, "boundary": { "state": "unknown", "reason": "Junction is reported; boundary semantics are unverified." }, "transitionImplication": { "state": "unknown", "reason": "No software transition is asserted." }, "correspondences": [{ "coordinate": "life/destiny and 12,000 Jīng", "basis": "issue-reported functional association" }] },
+      { "id": "edge-heaven-earth-nine-groups", "from": "heaven-earth-human-set", "to": "nine-coordinate-set", "relationType": "correspondence_set", "direction": "directed", "views": ["correspondence"], "claimRefs": ["claim-nine-heaven-earth-human"], "cardinality": { "state": "unknown", "reason": "Individual group membership and pairwise cardinality are not supplied." }, "flow": { "state": "unknown", "reason": "Correspondence is not flow." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "No transition is implied." }, "correspondences": [{ "coordinate": "collective set", "basis": "Nine palaces, states, openings, and caves are reported together; exact alignment is unspecified." }] },
+      { "id": "edge-bone-disc-direction-set", "from": "skull-bone-discs", "to": "eight-directions", "relationType": "corresponds_in_count_to", "direction": "directed", "views": ["correspondence"], "claimRefs": ["claim-eight-bone-discs"], "cardinality": { "state": "known", "note": "Eight discs and eight directions are reported; individual pairs are not enumerated." }, "flow": { "state": "unknown", "reason": "Correspondence is not flow." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "No transition is implied." }, "correspondences": [{ "coordinate": "direction", "basis": "eight directions; individual mapping unknown" }] },
+      { "id": "edge-kidney-waterwheel-candidate", "from": "zang-kidneys", "to": "waterwheel-material", "relationType": "candidate_association", "direction": "directed", "layer": "architectural_inference", "standing": "inferred", "views": ["transformation"], "claimRefs": ["claim-waterwheel-flow"], "cardinality": { "state": "unknown", "reason": "No cardinality is supplied." }, "flow": { "state": "unknown", "reason": "Direction requires verification against the missing passage." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "No software transition is established." }, "correspondences": [] },
+      { "id": "edge-azure-east", "from": "azure-dragon", "to": "coordinate-east", "relationType": "corresponds_to", "direction": "directed", "views": ["correspondence"], "claimRefs": ["claim-azure-dragon"], "cardinality": { "state": "unknown", "reason": "Cross-coordinate cardinality is not established." }, "flow": { "state": "unknown", "reason": "Correspondence is not flow." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "No transition is implied." }, "correspondences": [{ "coordinate": "direction", "basis": "East" }] },
+      { "id": "edge-azure-wood", "from": "azure-dragon", "to": "coordinate-wood", "relationType": "corresponds_to", "direction": "directed", "views": ["correspondence"], "claimRefs": ["claim-azure-dragon"], "cardinality": { "state": "unknown", "reason": "Cross-coordinate cardinality is not established." }, "flow": { "state": "unknown", "reason": "Correspondence is not flow." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "No transition is implied." }, "correspondences": [{ "coordinate": "phase", "basis": "Wood" }] },
+      { "id": "edge-azure-zhen", "from": "azure-dragon", "to": "coordinate-zhen", "relationType": "corresponds_to", "direction": "directed", "views": ["correspondence"], "claimRefs": ["claim-azure-dragon"], "cardinality": { "state": "unknown", "reason": "Cross-coordinate cardinality is not established." }, "flow": { "state": "unknown", "reason": "Correspondence is not flow." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "No transition is implied." }, "correspondences": [{ "coordinate": "trigram", "basis": "Zhèn" }] },
+      { "id": "edge-azure-hun", "from": "azure-dragon", "to": "coordinate-hun", "relationType": "corresponds_to", "direction": "directed", "views": ["correspondence"], "claimRefs": ["claim-azure-dragon"], "cardinality": { "state": "unknown", "reason": "Cross-coordinate cardinality is not established." }, "flow": { "state": "unknown", "reason": "Correspondence is not flow." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "No transition is implied." }, "correspondences": [{ "coordinate": "Hún", "basis": "Hún" }] },
+      { "id": "edge-azure-mind", "from": "azure-dragon", "to": "coordinate-mind", "relationType": "corresponds_to", "direction": "directed", "views": ["correspondence"], "claimRefs": ["claim-azure-dragon"], "cardinality": { "state": "unknown", "reason": "Cross-coordinate cardinality is not established." }, "flow": { "state": "unknown", "reason": "Correspondence is not flow." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "No transition is implied." }, "correspondences": [{ "coordinate": "mind/function", "basis": "mind" }] },
+      { "id": "edge-azure-liver", "from": "azure-dragon", "to": "coordinate-liver", "relationType": "corresponds_to", "direction": "directed", "views": ["correspondence"], "claimRefs": ["claim-azure-dragon"], "cardinality": { "state": "unknown", "reason": "Cross-coordinate cardinality is not established." }, "flow": { "state": "unknown", "reason": "Correspondence is not flow." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "No transition is implied." }, "correspondences": [{ "coordinate": "organ", "basis": "Liver" }] },
+      { "id": "edge-azure-sun", "from": "azure-dragon", "to": "coordinate-sun", "relationType": "corresponds_to", "direction": "directed", "views": ["correspondence"], "claimRefs": ["claim-azure-dragon"], "cardinality": { "state": "unknown", "reason": "Cross-coordinate cardinality is not established." }, "flow": { "state": "unknown", "reason": "Correspondence is not flow." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "No transition is implied." }, "correspondences": [{ "coordinate": "celestial body", "basis": "Sun" }] },
+      { "id": "edge-tiger-west", "from": "white-tiger", "to": "coordinate-west", "relationType": "corresponds_to", "direction": "directed", "views": ["correspondence"], "claimRefs": ["claim-white-tiger"], "cardinality": { "state": "unknown", "reason": "Cross-coordinate cardinality is not established." }, "flow": { "state": "unknown", "reason": "Correspondence is not flow." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "No transition is implied." }, "correspondences": [{ "coordinate": "direction", "basis": "West" }] },
+      { "id": "edge-tiger-metal", "from": "white-tiger", "to": "coordinate-metal", "relationType": "corresponds_to", "direction": "directed", "views": ["correspondence"], "claimRefs": ["claim-white-tiger"], "cardinality": { "state": "unknown", "reason": "Cross-coordinate cardinality is not established." }, "flow": { "state": "unknown", "reason": "Correspondence is not flow." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "No transition is implied." }, "correspondences": [{ "coordinate": "phase", "basis": "Metal" }] },
+      { "id": "edge-tiger-dui", "from": "white-tiger", "to": "coordinate-dui", "relationType": "corresponds_to", "direction": "directed", "views": ["correspondence"], "claimRefs": ["claim-white-tiger"], "cardinality": { "state": "unknown", "reason": "Cross-coordinate cardinality is not established." }, "flow": { "state": "unknown", "reason": "Correspondence is not flow." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "No transition is implied." }, "correspondences": [{ "coordinate": "trigram", "basis": "Duì" }] },
+      { "id": "edge-tiger-po", "from": "white-tiger", "to": "coordinate-po", "relationType": "corresponds_to", "direction": "directed", "views": ["correspondence"], "claimRefs": ["claim-white-tiger"], "cardinality": { "state": "unknown", "reason": "Cross-coordinate cardinality is not established." }, "flow": { "state": "unknown", "reason": "Correspondence is not flow." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "No transition is implied." }, "correspondences": [{ "coordinate": "Pò", "basis": "Pò" }] },
+      { "id": "edge-tiger-character", "from": "white-tiger", "to": "coordinate-character", "relationType": "corresponds_to", "direction": "directed", "views": ["correspondence"], "claimRefs": ["claim-white-tiger"], "cardinality": { "state": "unknown", "reason": "Cross-coordinate cardinality is not established." }, "flow": { "state": "unknown", "reason": "Correspondence is not flow." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "No transition is implied." }, "correspondences": [{ "coordinate": "character/function", "basis": "character" }] },
+      { "id": "edge-tiger-lungs", "from": "white-tiger", "to": "coordinate-lungs", "relationType": "corresponds_to", "direction": "directed", "views": ["correspondence"], "claimRefs": ["claim-white-tiger"], "cardinality": { "state": "unknown", "reason": "Cross-coordinate cardinality is not established." }, "flow": { "state": "unknown", "reason": "Correspondence is not flow." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "No transition is implied." }, "correspondences": [{ "coordinate": "organ", "basis": "Lungs" }] },
+      { "id": "edge-tiger-moon", "from": "white-tiger", "to": "coordinate-moon", "relationType": "corresponds_to", "direction": "directed", "views": ["correspondence"], "claimRefs": ["claim-white-tiger"], "cardinality": { "state": "unknown", "reason": "Cross-coordinate cardinality is not established." }, "flow": { "state": "unknown", "reason": "Correspondence is not flow." }, "boundary": { "state": "unknown", "reason": "No boundary is specified." }, "transitionImplication": { "state": "unknown", "reason": "No transition is implied." }, "correspondences": [{ "coordinate": "celestial body", "basis": "Moon" }] }
+    ],
+    "cardinalityGroups": [
+      { "id": "three-gates", "claimRef": "claim-three-gates", "expectedCount": 3, "memberNodeIds": ["gate-weilu", "gate-jiaji", "gate-yuzhen"] },
+      { "id": "three-dantians", "claimRef": "claim-three-dantians", "expectedCount": 3, "memberNodeIds": ["dantian-niwan", "dantian-earth-cauldron", "dantian-jade-pool"] },
+      { "id": "five-zang-cycle", "claimRef": "claim-zang-cycle", "expectedCount": 5, "memberNodeIds": ["zang-liver", "zang-heart", "zang-spleen", "zang-lungs", "zang-kidneys"], "cycleEdgeIds": ["edge-zang-liver-heart", "edge-zang-heart-spleen", "edge-zang-spleen-lungs", "edge-zang-lungs-kidneys", "edge-zang-kidneys-liver"] },
+      { "id": "three-hun-in-liver", "claimRef": "claim-hun-po-counts", "expectedCount": 3, "memberNodeIds": ["hun-in-liver"], "membersNotEnumerated": true },
+      { "id": "seven-po-in-lungs", "claimRef": "claim-hun-po-counts", "expectedCount": 7, "memberNodeIds": ["po-in-lungs"], "membersNotEnumerated": true },
+      { "id": "eight-skull-bone-discs", "claimRef": "claim-eight-bone-discs", "expectedCount": 8, "memberNodeIds": ["skull-bone-discs"], "membersNotEnumerated": true },
+      { "id": "nine-palaces", "claimRef": "claim-nine-heaven-earth-human", "expectedCount": 9, "memberNodeIds": ["nine-palaces"], "membersNotEnumerated": true },
+      { "id": "nine-states", "claimRef": "claim-nine-heaven-earth-human", "expectedCount": 9, "memberNodeIds": ["nine-states"], "membersNotEnumerated": true },
+      { "id": "nine-openings", "claimRef": "claim-nine-heaven-earth-human", "expectedCount": 9, "memberNodeIds": ["nine-openings"], "membersNotEnumerated": true },
+      { "id": "nine-caves", "claimRef": "claim-nine-heaven-earth-human", "expectedCount": 9, "memberNodeIds": ["nine-caves"], "membersNotEnumerated": true },
+      { "id": "six-fu-reported-slots", "claimRef": "claim-zang-fu-counts", "expectedCount": 6, "memberNodeIds": ["fu-count-slot-1", "fu-count-slot-2", "fu-count-slot-3", "fu-count-slot-4", "fu-count-slot-5", "fu-count-slot-6"], "memberIdentities": "unknown" }
+    ],
+    "projections": {
+      "structure": ["edge-body-gate-weilu", "edge-body-gate-jiaji", "edge-body-gate-yuzhen", "edge-body-dantian-niwan", "edge-body-dantian-earth", "edge-body-dantian-jade", "edge-liver-hun-correspondence", "edge-lungs-po-correspondence", "edge-navel-function"],
+      "flow": ["edge-zang-liver-heart", "edge-zang-heart-spleen", "edge-zang-spleen-lungs", "edge-zang-lungs-kidneys", "edge-zang-kidneys-liver"],
+      "correspondence": ["edge-liver-hun-correspondence", "edge-lungs-po-correspondence", "edge-azure-east", "edge-azure-wood", "edge-azure-zhen", "edge-azure-hun", "edge-azure-mind", "edge-azure-liver", "edge-azure-sun", "edge-tiger-west", "edge-tiger-metal", "edge-tiger-dui", "edge-tiger-po", "edge-tiger-character", "edge-tiger-lungs", "edge-tiger-moon"],
+      "function": ["edge-navel-function"],
+      "boundary": ["edge-body-gate-weilu", "edge-body-gate-jiaji", "edge-body-gate-yuzhen"],
+      "transformation": ["edge-kidney-waterwheel-candidate"],
+      "cycle": ["edge-zang-liver-heart", "edge-zang-heart-spleen", "edge-zang-spleen-lungs", "edge-zang-lungs-kidneys", "edge-zang-kidneys-liver"]
+    }
+  },
+  "variantComparisons": {
+    "state": "not_searched",
+    "reason": "No source copies or variants were available for comparison."
+  },
+  "transformationCandidates": [
+    {
+      "id": "candidate-kidney-waterwheel-circulation",
+      "claimRefs": ["claim-waterwheel-flow"],
+      "layer": "architectural_inference",
+      "standing": "inferred",
+      "candidate": "Represent the reported directional circulation as a separate flow projection; do not infer a software state transition without source passages and constraints.",
+      "enablingConstraints": {
+        "state": "unknown",
+        "reason": "The source passage and conditions are unavailable."
+      },
+      "literalCapabilityClaim": false
+    }
+  ],
+  "semanticGuardrails": [
+    {
+      "claimRef": "claim-nine-authentic",
+      "prohibitedInterpretation": "nine developmental stages",
+      "standing": "asserted",
+      "note": "The handoff explicitly warns that the reported nine-term constellation is not evidence of a progression."
+    },
+    {
+      "claimRef": "claim-waterwheel-flow",
+      "prohibitedInterpretation": "literal supernatural software capability",
+      "standing": "policy_boundary"
+    }
+  ],
+  "implementationBoundary": {
+    "atlasDoctrineChanged": false,
+    "atlasBoundaryChanged": false,
+    "atlasMorphologyChanged": false,
+    "codeMovementStatesChanged": false,
+    "swarmHandoffImplemented": false,
+    "atlasMappingStanding": "unverified",
+    "note": "The packet preserves provenance for later mapping. This change does not reproduce or replace an existing Atlas/Swarm handoff contract."
+  }
+}

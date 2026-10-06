@@ -10,6 +10,7 @@ import { validateAll } from './validate-structure.mjs';
 import { lint, walk } from '../doctrine-linter/index.mjs';
 import { exportSkill, hashFiles, validateSkill } from '../skill-exporter/index.mjs';
 import { checkMigration } from '../../.agents/skills/migration-author/scripts/check-migration.mjs';
+import { compareVariantAssertions, corpusPacketFindings } from './corpus-extraction.mjs';
 
 const results = [];
 const check = (name, fn) => {
@@ -143,6 +144,83 @@ check('exporter: hashFiles is stable', () => {
   const v = validateSkill('epistemic-reviewer', '.');
   assert(hashFiles(v.dir, v.files) === hashFiles(v.dir, [...v.files].reverse()), 'hash depends on input order');
   return 'order-independent';
+});
+
+// 12. Corpus packet: validates source links, graph projections, and typed gaps.
+const corpusPacket = JSON.parse(readFileSync('research/xiu-zhen-tu/evidence-packet.v1.json', 'utf8'));
+check('corpus packet: seed is structurally valid and provenance-linked', () => {
+  const findings = corpusPacketFindings(corpusPacket);
+  assert(findings.length === 0, findings.join('\n'));
+  assert(
+    corpusPacket.sources.find((source) => source.id === 'xiuzhentu-en-pdf').artifactAvailability.state === 'searched_no_match',
+    'missing source PDF must remain a scoped search miss',
+  );
+  assert(
+    corpusPacket.claims.every((claim) => claim.sourceRef === 'issue-78-handoff' && claim.locator.state === 'unknown'),
+    'issue-reported claims must retain the handoff source and unverified page locators',
+  );
+  return `${corpusPacket.claims.length} claims, ${corpusPacket.graph.edges.length} edges`;
+});
+
+// 13. Corpus packet: source-reported cardinalities and cycle direction are guarded.
+check('corpus packet: cardinalities and directed cycle are preserved', () => {
+  const groups = new Map(corpusPacket.graph.cardinalityGroups.map((group) => [group.id, group]));
+  for (const [id, count] of [
+    ['three-gates', 3],
+    ['three-dantians', 3],
+    ['five-zang-cycle', 5],
+    ['six-fu-reported-slots', 6],
+    ['three-hun-in-liver', 3],
+    ['seven-po-in-lungs', 7],
+    ['eight-skull-bone-discs', 8],
+    ['nine-palaces', 9],
+    ['nine-states', 9],
+    ['nine-openings', 9],
+    ['nine-caves', 9],
+  ]) {
+    assert(groups.get(id)?.expectedCount === count, `${id} cardinality changed`);
+  }
+  const invalid = structuredClone(corpusPacket);
+  invalid.graph.cardinalityGroups.find((group) => group.id === 'three-gates').expectedCount = 4;
+  assert(corpusPacketFindings(invalid).some((finding) => finding.includes('three-gates')), 'incorrect cardinality was accepted');
+  return 'cardinalities retained; directed cycle edges checked';
+});
+
+// 14. Corpus packet: variants remain distinct and contradictions do not select a winner.
+check('corpus packet: variant comparison preserves non-equivalence', () => {
+  const left = { id: 'copy-a', subject: 'trigram placement', predicate: 'located-at', object: 'East' };
+  const right = { id: 'copy-b', subject: 'trigram placement', predicate: 'located-at', object: 'West' };
+  const before = JSON.stringify([left, right]);
+  const result = compareVariantAssertions(left, right);
+  assert(result.state === 'contradictory', `expected contradiction, got ${result.state}`);
+  assert(result.resolution === 'unresolved' && result.selectsWinner === false, 'contradiction was silently resolved');
+  assert(JSON.stringify([left, right]) === before, 'variant comparison mutated source claims');
+  assert(
+    compareVariantAssertions(left, { ...right, object: 'East' }).state === 'equivalent',
+    'equal assertions were not identified as equivalent',
+  );
+  assert(
+    compareVariantAssertions(left, { ...right, subject: 'different feature' }).state === 'distinct',
+    'different subjects were incorrectly reconciled as variants',
+  );
+  return 'conflict preserved; no winner selected';
+});
+
+// 15. Corpus packet: "Nine authentic" cannot become a progression in this fixture.
+check('corpus packet: nine-authentic progression guard remains explicit', () => {
+  const guard = corpusPacket.semanticGuardrails.find((item) => item.claimRef === 'claim-nine-authentic');
+  assert(guard?.prohibitedInterpretation === 'nine developmental stages', 'nine-stage interpretation is not blocked');
+  assert(
+    !corpusPacket.transformationCandidates.some((candidate) => candidate.claimRefs.includes('claim-nine-authentic')),
+    'nine-authentic claim leaked into transformation candidates',
+  );
+  assert(
+    corpusPacket.graph.edges
+      .filter((edge) => edge.relationType === 'candidate_association')
+      .every((edge) => edge.layer === 'architectural_inference' && edge.standing === 'inferred'),
+    'an architectural candidate was promoted to a source-reported edge',
+  );
+  return 'semantic constellation kept separate from stages';
 });
 
 let failed = 0;
