@@ -1,0 +1,42 @@
+{
+  "artifactClass": "skill",
+  "version": "1.0.0",
+  "lifecycleStatus": "tested",
+  "lineage": {
+    "predecessor": { "state": "unknown" },
+    "supersedes": [],
+    "supersededBy": { "state": "unknown" }
+  },
+  "dependencies": [],
+  "tests": {
+    "status": "structural-and-fixtures-passing",
+    "lastVerified": "2026-10-06"
+  },
+  "release": {
+    "contentHash": { "state": "pending_export" },
+    "generatedArtifact": { "state": "pending_export" }
+  },
+  "consumers": {
+    "state": "not_searched",
+    "note": "No target activation survey has been performed."
+  },
+  "name": "corpus-extractor",
+  "displayName": "Corpus Extractor",
+  "source": {
+    "project": "Skills Foundry",
+    "snapshotOrCommit": "working-tree",
+    "paths": [
+      ".agents/skills/provenance-guardian/SKILL.md",
+      ".agents/skills/epistemic-reviewer/SKILL.md",
+      "docs/architecture/foundry-architecture.md",
+      "problem statement for hometradescompany-director/skills-foundry#78"
+    ],
+    "harvestedAt": "2026-10-06",
+    "evidenceStatus": "known"
+  },
+  "compatibility": {
+    "targets": ["generic", "atlas", "htc-hub", "harmony-hub"],
+    "runtimeRequirements": []
+  },
+  "transformationNotes": "The extraction procedure composes existing Foundry provenance and claim-standing principles. Xīuzhēntú seed assertions remain issue-reported and are not treated as source-verified. Atlas/Swarm integration is not implemented."
+}

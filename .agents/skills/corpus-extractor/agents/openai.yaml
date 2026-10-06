@@ -1,0 +1,12 @@
+display_name: Corpus Extractor
+summary: Produces bounded, provenance-preserving, variant-aware evidence packets from documentary corpora without promoting interpretation to source truth.
+category: evidence
+artifact_class: skill
+when_to_use:
+  - Extracting structures and relationships from a source corpus with interpretive uncertainty
+  - Preserving multiple diagrams, flows, correspondences, and source variants as separate projections
+  - Preparing a source-linked evidence packet for a later, separately authorised target-system review
+when_not_to_use:
+  - Establishing or changing Atlas doctrine or runtime truth
+  - Creating a duplicate Atlas/Swarm handoff protocol
+  - Making an authoritative translation or reconciling source contradictions without evidence
