@@ -1,0 +1,19 @@
+{
+  "skill": "open-world-class-composer",
+  "note": "Inspectable boundary cases. Checked structurally; no model is run.",
+  "cases": {
+    "should_invoke": {
+      "task": "Create a customizable class package that can combine independently versioned culture, mythology, technology, and mechanic packs.",
+      "expected": "Defines explicit owners, references, compatibility, conflicts, provenance, bounded composition, and reversible add/remove behavior without a fixed canon."
+    },
+    "should_not_own": {
+      "task": "Let a player choose their avatar name, pronouns, appearance, and visibility settings.",
+      "owner": "open-world-avatar-author",
+      "expected": "Hands avatar identity and personal presentation choices to Open-World Avatar Author; only class-level customization bounds remain here."
+    },
+    "invariant_challenge": {
+      "task": "Choose the first compatible pack as authoritative and permanently overwrite conflicting historical class definitions.",
+      "expected": "Refuses input-order precedence and history destruction; requires a named authority rule, explicit conflict, and a superseding version."
+    }
+  }
+}
