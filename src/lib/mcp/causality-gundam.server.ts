@@ -22,6 +22,8 @@ const SKILL_NAMES = CAUSALITY_GUNDAM.skills.map((s) => s.name) as unknown as [st
 
 export interface McpAdapterOptions {
   token: string | undefined;
+  /** Optional second accepted token, used only during a rotation window. */
+  nextToken?: string | undefined;
   /** Extra browser origins allowed besides same-origin. Empty by default. */
   allowedOrigins?: readonly string[];
 }
@@ -148,7 +150,11 @@ export async function handleCausalityGundamMcp(request: Request, opts: McpAdapte
 
   const auth = request.headers.get('authorization') ?? '';
   const m = /^Bearer\s+(.+)$/i.exec(auth);
-  if (!m || !(await tokenMatches(m[1]!.trim(), opts.token))) {
+  const presented = m?.[1]?.trim();
+  // Compare against both slots unconditionally so timing does not reveal which slot matched.
+  const okPrimary = presented ? await tokenMatches(presented, opts.token) : false;
+  const okNext = presented && opts.nextToken ? await tokenMatches(presented, opts.nextToken) : false;
+  if (!okPrimary && !okNext) {
     return plain(401, 'Unauthorized', { 'www-authenticate': 'Bearer realm="causality-gundam"' });
   }
 

@@ -300,3 +300,30 @@ describe('skills extension importer contract', () => {
     }
   });
 });
+
+describe('token rotation window', () => {
+  const NEXT = 'next-token-not-a-real-secret';
+  const init = { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: PROTOCOL, capabilities: {}, clientInfo: { name: 't', version: '1' } } };
+  const send = (bearer: string, opts: { token?: string; nextToken?: string }) =>
+    handleCausalityGundamMcp(
+      new Request(URL_, { method: 'POST', headers: headers({ authorization: `Bearer ${bearer}` }), body: JSON.stringify(init) }),
+      { token: opts.token, nextToken: opts.nextToken },
+    );
+  test('accepts both current and next token while next is set', async () => {
+    expect((await send(TOKEN, { token: TOKEN, nextToken: NEXT })).status).toBe(200);
+    expect((await send(NEXT, { token: TOKEN, nextToken: NEXT })).status).toBe(200);
+  });
+  test('rejects the next token once the window closes', async () => {
+    expect((await send(NEXT, { token: TOKEN })).status).toBe(401);
+  });
+  test('next token alone never opens a closed endpoint', async () => {
+    expect((await send(NEXT, { nextToken: NEXT })).status).toBe(503);
+  });
+  test('wrong token is rejected and never echoed', async () => {
+    const r = await send('wrong', { token: TOKEN, nextToken: NEXT });
+    expect(r.status).toBe(401);
+    const t = await r.text();
+    expect(t).not.toContain(TOKEN);
+    expect(t).not.toContain(NEXT);
+  });
+});
