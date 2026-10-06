@@ -207,9 +207,10 @@ describe('skills extension importer contract', () => {
 
   test('frontmatter exactly equals the parsed SKILL.md frontmatter (catalog, get, and fetched)', async () => {
     const entry = (await req('skills/list', {})).body.result.skills[0];
+    // SEP-2640: skills/get result is { resultType: "complete", skill: <entry> }.
     const got = (await req('skills/get', { uri: EXPORT_URI })).body.result;
-    const skill = got.skill ?? got;
-    expect(skill).toEqual(entry);
+    expect(got.resultType).toBe('complete');
+    expect(got.skill).toEqual(entry);
     const fetched = (await req('resources/read', { uri: EXPORT_URI })).body.result.contents[0].text;
     expect(parseFm(fetched)).toEqual(entry.frontmatter);
     expect(fetched).toBe(readFileSync(WRAPPER_PATH, 'utf8'));

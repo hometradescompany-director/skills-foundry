@@ -129,7 +129,9 @@ function buildServer() {
     z.object({ method: z.literal('skills/get'), params: z.object({ uri: z.string().max(512) }).passthrough() }),
     async (req) => {
       if (req.params.uri !== EXPORT.uri) throw new McpError(ErrorCode.InvalidParams, 'Unknown skill URI');
-      return exportEntry();
+      // SEP-2640: skills/get returns { resultType: "complete", skill: <entry> },
+      // where the entry shape matches a skills/list entry.
+      return { resultType: 'complete', skill: exportEntry() };
     },
   );
   return server;
