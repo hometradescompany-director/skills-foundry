@@ -17,10 +17,13 @@
     "skill:export": "bun tooling/skill-exporter/index.mjs",
     "typecheck": "tsc --noEmit",
     "check": "bun run doctrine:lint && bun run test && bun run typecheck && bun run build",
-    "ci": "bun run check"
+    "ci": "bun run check",
+    "mcp:payload": "bun tooling/mcp/generate-causality-gundam-payload.mjs",
+    "test:mcp": "bun tooling/mcp/generate-causality-gundam-payload.mjs --check && bun run build && bun test ./tooling/mcp"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
+    "@modelcontextprotocol/sdk": "^1.32.1",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-alert-dialog": "^1.1.15",
     "@radix-ui/react-aspect-ratio": "^1.1.8",
@@ -75,7 +78,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
-    "@lovable.dev/vite-tanstack-config": "2.13.1",
+    "@lovable.dev/vite-tanstack-config": "2.25.2",
     "@types/node": "^22.16.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",

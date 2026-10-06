@@ -8,3 +8,4 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+- Causality Gundam MCP: `/mcp` is a stateless bearer-token adapter in `src/lib/mcp/*.server.ts` serving a generated server-only projection of `plugins/causality-gundam`; the plugin stays canonical, and private skill bodies must never enter viewer globs or browser bundles — why: private payload custody and a single source of truth.
