@@ -92,7 +92,7 @@ Missing information is typed, never blank or invented: `unknown`, `not_searched`
 
 ## Repository status
 
-Repo-ready, not yet connected to GitHub. That step is deliberately left to the owner; see `roadmap.md`.
+The GitHub repository exists and receives connector-authored changes. The Lovable project is not configured for automatic GitHub sync; repository existence does not establish synchronisation. Treat reconciliation between these two histories as an explicit, attributed operation; see `roadmap.md`.
 
 ## Architectural provenance
 
