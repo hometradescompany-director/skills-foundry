@@ -140,8 +140,9 @@ not silently expand that public surface.
 
 Hashes below are SHA-256 of the exact file bytes at baseline commit
 `dd00a1147c971d4a9134354a3e93e3db6e859bee` (the requested current main used for
-this feature branch). The source inventory reflects that snapshot; the final
-branch adds only `math-shelves.ts` and the barrel export.
+this feature branch). The source inventory reflects that snapshot; the Holonata
+library change adds `math-shelves.ts` and its barrel export. Tests and documents
+are inventoried separately from these library owners.
 
 | Owner path | SHA-256 |
 | --- | --- |

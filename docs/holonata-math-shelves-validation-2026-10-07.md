@@ -14,6 +14,14 @@ Pull request: [#86](https://github.com/hometradescompany-director/skills-foundry
 | `npx --yes bun x tsc --noEmit --target ES2022 --module ESNext --moduleResolution bundler --strict --noUncheckedIndexedAccess --noPropertyAccessFromIndexSignature --skipLibCheck --lib ES2022,DOM src/lib/holonata/math-shelves.ts` | Passed for the adapter and imported contracts. |
 | `npx --yes bun run doctrine:lint` | 0 errors, 0 warnings, 13 informational heuristic findings. |
 
+## Pull-request validation tools
+
+- CodeQL JavaScript analysis: 0 alerts.
+- Code review returned no review comments, but its output also reported that the
+  configured review model was unavailable. Treat this as no automated review
+  finding, not as a completed model review; independent owner review remains
+  necessary.
+
 ## Repository/environment failures
 
 | Command | Result |
