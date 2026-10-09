@@ -101,3 +101,7 @@ The repository carries a dated public architectural provenance and rights-reserv
 ## Engineering doctrine
 
 For the shared **POS Systems / “Welcome to the Shit Show”** engineering posture and its application in this repository, see [README.POS.md](README.POS.md).
+
+## Developmental doctrine and Gundam infrastructure
+
+The [Developmental Dignity and Self-Image Patch v0.1](docs/doctrines/developmental-dignity-self-image-patch-v0.1.md) is an additive review proposal, not a canonical root seed or a released skill. The existing [Causality Gundam suite](plugins/causality-gundam/README.md) contains eight bounded skills. They may also be orchestrated as infrastructure checkpoints by consuming hosts; plugin packaging is **optional**, and the host retains activation, evidence validation and permission authority. The plugin directory is therefore not empty; any older directory summary saying so is historical.
