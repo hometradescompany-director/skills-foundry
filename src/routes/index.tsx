@@ -1,5 +1,29 @@
+import { zodResolver } from "@hookform/resolvers/zod";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import { artifacts, targets, describeMaybe } from "@/lib/foundry";
 
 export const Route = createFileRoute("/")({
@@ -69,8 +93,30 @@ function Pill({
   );
 }
 
+const formSchema = z.object({
+  fullName: z.string().min(2, "Please enter your full name."),
+  email: z.string().email("Enter a valid email address."),
+  company: z.string().min(2, "Please add your company or organisation."),
+  project: z.string().min(2, "Tell us which project or use case you have in mind."),
+  goals: z.string().min(20, "Share a few more details so we can understand your goals."),
+  target: z.string().min(1, "Choose a target profile."),
+});
+
 function FoundryIndex() {
   const [filter, setFilter] = useState<FilterId>("all");
+  const [submitted, setSubmitted] = useState(false);
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      fullName: "",
+      email: "",
+      company: "",
+      project: "",
+      goals: "",
+      target: "generic",
+    },
+  });
 
   const visible = useMemo(() => {
     return artifacts.filter(({ entry }) => {
@@ -237,6 +283,156 @@ function FoundryIndex() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="mt-16">
+          <Card className="overflow-hidden border-border bg-card shadow-sm">
+            <CardHeader className="border-b border-border bg-muted/30">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                    Build your form
+                  </p>
+                  <CardTitle className="mt-2 text-2xl">Design the next capability brief</CardTitle>
+                </div>
+                <Pill tone="accent">Capability intake</Pill>
+              </div>
+              <CardDescription className="mt-3 max-w-2xl text-sm leading-relaxed">
+                Share the project context, desired outcomes, and target environment so the
+                correct skill shape can be matched to the right operating context.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="p-6 md:p-8">
+              <Form {...form}>
+                <form
+                  className="space-y-6"
+                  onSubmit={form.handleSubmit(() => {
+                    setSubmitted(true);
+                  })}
+                >
+                  <div className="grid gap-6 md:grid-cols-2">
+                    <FormField
+                      control={form.control}
+                      name="fullName"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Full name</FormLabel>
+                          <FormControl>
+                            <Input placeholder="Jordan Lee" {...field} />
+                          </FormControl>
+                          <FormDescription>Who is leading the implementation?</FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="email"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Email</FormLabel>
+                          <FormControl>
+                            <Input type="email" placeholder="jordan@company.com" {...field} />
+                          </FormControl>
+                          <FormDescription>We will send the brief and follow-up notes here.</FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="company"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Company</FormLabel>
+                          <FormControl>
+                            <Input placeholder="Northwind Labs" {...field} />
+                          </FormControl>
+                          <FormDescription>Which organisation is commissioning the build?</FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="target"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Target profile</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue placeholder="Select a target profile" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              {targets.map((targetEntry) => (
+                                <SelectItem key={targetEntry.id} value={targetEntry.id}>
+                                  {targetEntry.displayName}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <FormDescription>Where will this capability be activated?</FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="project"
+                      render={({ field }) => (
+                        <FormItem className="md:col-span-2">
+                          <FormLabel>Project or use case</FormLabel>
+                          <FormControl>
+                            <Input placeholder="Customer onboarding orchestration" {...field} />
+                          </FormControl>
+                          <FormDescription>Give us the operational context behind the work.</FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="goals"
+                      render={({ field }) => (
+                        <FormItem className="md:col-span-2">
+                          <FormLabel>Goals and constraints</FormLabel>
+                          <FormControl>
+                            <Textarea
+                              className="min-h-32 resize-y"
+                              placeholder="We need a workflow that reduces manual review, integrates with our existing stack, and keeps provenance visible for each decision."
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormDescription>
+                            Describe what success looks like, the guardrails, and the constraints.
+                          </FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="text-sm text-muted-foreground">
+                      {submitted
+                        ? "Submission captured — we will use these details to shape the next capability brief."
+                        : "No data leaves this page yet; this is a local intake draft."}
+                    </div>
+                    <Button type="submit" className="sm:min-w-40">
+                      Submit brief
+                    </Button>
+                  </div>
+                </form>
+              </Form>
+            </CardContent>
+          </Card>
         </section>
 
         <footer className="mt-16 border-t border-border pt-6 text-xs leading-relaxed text-muted-foreground">
