@@ -1,0 +1,4 @@
+display_name: Trust Display Contract Author
+summary: Use when specifying how trust, integrity, consent and audit evidence should appear in a dashboard without collapsing distinct claims into one verified badge.
+category: methodology
+artifact_class: skill

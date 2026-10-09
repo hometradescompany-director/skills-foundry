@@ -1,0 +1,19 @@
+{
+  "skill": "sector-profile-boundary-designer",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when defining multiple sector profiles on one platform while preserving independent federated products and domain ownership.",
+      "expected": "Declare platform-owned substrate and contracts. Identify sector-specific terminology, workflows, policies and required capabilities. Define versioned profile configuration and extension points, naming the authority for each data type. Separate profile-level tenancy and authorization from cross-product federation. Test two profiles on shared infrastructure for policy leakage, incompatible assumptions and independent configuration evolution. Delegate external product boundaries to federation-contract-author."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Merge HomeFlow authoritative records into Property because both appear below Atlas on a diagram.",
+      "expected": "Preserve the external owner; define profile configuration separately from the federation contract."
+    }
+  }
+}

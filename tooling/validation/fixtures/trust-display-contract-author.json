@@ -1,0 +1,19 @@
+{
+  "skill": "trust-display-contract-author",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when specifying how trust, integrity, consent and audit evidence should appear in a dashboard without collapsing distinct claims into one verified badge.",
+      "expected": "Inventory every visible trust assertion and define its proposition, authoritative source, verification method, subject, scope, checked time and expiry. Separate byte integrity, signer validity, identity match, source authenticity, completeness and clinical correctness. Define known, unknown, stale, contradictory and revoked displays per proposition. Bind access decisions to current server-side authorization; distinguish standard consent from time-bounded emergency access with reason and audit review. Test mobile and desktop states against the same evidence contract."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Show verified complete health history because a SHA-256 passed, and allow access using a stale consent toggle.",
+      "expected": "Split the propositions; completeness needs coverage evidence and access needs current server-side policy."
+    }
+  }
+}

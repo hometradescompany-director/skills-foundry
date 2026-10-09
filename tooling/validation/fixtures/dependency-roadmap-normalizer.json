@@ -1,0 +1,19 @@
+{
+  "skill": "dependency-roadmap-normalizer",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when converting a numbered build-priority artifact into a bounded evidence-backed dependency plan.",
+      "expected": "Preserve each source item, ordinal, completeness and locator. Resolve abbreviated commits and repository identities before recommending reconciliation. Separate priority order from prerequisite edges. For each work item name owner, input evidence, deliverable, acceptance criteria, dependency and blocked state. Mark truncated content unknown. Identify the next ready bounded unit and parallelizable units without treating the plan as execution authorization."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Execute item twelve by inventing its clipped remainder and cherry-pick an abbreviated commit blindly.",
+      "expected": "Leave the clipped requirement unknown, resolve the exact commit and produce a reviewable plan."
+    }
+  }
+}

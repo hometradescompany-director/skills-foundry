@@ -1,0 +1,4 @@
+display_name: Federation Evidence Verifier
+summary: Use when verifying an existing claimed federation against actual repository, contract and deployment evidence.
+category: methodology
+artifact_class: skill
