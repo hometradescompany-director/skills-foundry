@@ -1,0 +1,64 @@
+{
+  "sourceFiles": [
+    {
+      "file": "1-17072.jpg",
+      "sha256": "2ab9531eec4e19b00ab9c6d47d6f44a995500fcb32861ce1bd655d311bf1c1df",
+      "bytes": 96797,
+      "creator": "unknown",
+      "url": "unknown",
+      "license": "unknown",
+      "custody": "local only; originals excluded from repository"
+    },
+    {
+      "file": "2-17870.jpg",
+      "sha256": "3fce78acdac4b0abe548e3670021184fbd57709ba4040a54108757b51eb46bb2",
+      "bytes": 261496,
+      "creator": "unknown",
+      "url": "unknown",
+      "license": "unknown",
+      "custody": "local only; originals excluded from repository"
+    },
+    {
+      "file": "3-16901.jpg",
+      "sha256": "9363bd2141b43d7da492ba81df81eb2c21f14dc627815b8da6873727ae17484d",
+      "bytes": 281884,
+      "creator": "unknown",
+      "url": "unknown",
+      "license": "unknown",
+      "custody": "local only; originals excluded from repository"
+    },
+    {
+      "file": "4-16876.jpg",
+      "sha256": "e7b47720ab403321c228b7874bc96a51f1aa6251c1e69365bcfb1b608a27baa5",
+      "bytes": 227434,
+      "creator": "unknown",
+      "url": "unknown",
+      "license": "unknown",
+      "custody": "local only; originals excluded from repository"
+    },
+    {
+      "file": "5-16680.jpg",
+      "sha256": "92cb0ef0d889b1d4f9832e5d05e562f160e834a9766e3a49ea6d6dddd972a7c0",
+      "bytes": 138904,
+      "creator": "unknown",
+      "url": "unknown",
+      "license": "unknown",
+      "custody": "local only; originals excluded from repository"
+    }
+  ],
+  "skills": [
+    "chart-semantic-auditor",
+    "spatial-evidence-join-designer",
+    "professional-eligibility-assessor",
+    "paired-scenario-designer",
+    "asset-recognition-change-auditor"
+  ],
+  "standing": "Illustrative chart, concept map and narrative/promotional images; independently verified claims absent.",
+  "existingOwners": {
+    "memoryMetaphor": "Existing event-spine-designer, provenance-guardian and memory suite; no duplicate water-memory skill.",
+    "mapTrust": "Existing trust-display-contract-author and provenance-guardian.",
+    "apiDiscovery": "Existing plugin-readiness-auditor and federation-contract-author.",
+    "behaviorLoops": "Existing behavior-loop-experimenter.",
+    "causality": "Existing causal-hypothesis-designer."
+  }
+}

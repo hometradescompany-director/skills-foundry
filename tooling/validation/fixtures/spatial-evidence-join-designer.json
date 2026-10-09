@@ -1,0 +1,19 @@
+{
+  "skill": "spatial-evidence-join-designer",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when combining property and map layers into evidence-linked spatial relationships under explicit geographic predicates.",
+      "expected": "Declare entity identities, geometry source versions, coordinate reference systems, units, spatial resolution and temporal validity. Choose explicit predicates such as intersects, contains or within distance, with boundary ownership and uncertainty. Normalize coordinates through recorded transformations. Distinguish spatial matches from service eligibility, administrative authority and contractual relationships. Preserve per-layer provenance, freshness and permissions. Test boundary, missing geometry, conflicting layers and stale-source cases; emit proposed relations with predicate and evidence rather than blanket connectedness."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Connect every nearby professional and treat an old planning overlay as current legal permission.",
+      "expected": "Return spatial matches separately from eligibility and legal applicability, with stale or unresolved evidence visible."
+    }
+  }
+}
