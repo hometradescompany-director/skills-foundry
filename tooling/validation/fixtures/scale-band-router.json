@@ -1,0 +1,19 @@
+{
+  "skill": "scale-band-router",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when adapting a vertically ordered symbolic diagram into explicit software scale bands and routing boundaries.",
+      "expected": "Identify the domain coordinate, units and ordering. Register bands with disjoint boundary ownership or explicit overlap arbitration. Keep functional tags as an independent projection. Assign measured software thresholds and handlers, default route, escalation rules and version. Test both sides of every boundary, missing values and overlap. Retain source-to-adaptation mapping and unmapped elements."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Merge seven functional labels into five bands and use 528 Hz to route healing requests.",
+      "expected": "Reject the unsupported threshold; preserve independent projections and request measured software boundaries."
+    }
+  }
+}

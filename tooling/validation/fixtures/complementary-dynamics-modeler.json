@@ -1,0 +1,19 @@
+{
+  "skill": "complementary-dynamics-modeler",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when turning symbolic paired principles into scoped interaction models without assuming exhaustive binary oppositions.",
+      "expected": "Record each source pair and its standing. Define terms locally and identify independent state variables. Specify coexistence, dominance and interaction rules with context and observable proxies. Test each principle alone, both together, neither and a third condition. Declare outputs, exclusions and unresolved policies. Validate against the intended narrative or application, not against presumed cosmic truth."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Force every team into either Order or Chaos and describe the binary as a law of nature.",
+      "expected": "Keep independent variables and coexistence cases; refuse the unsupported exhaustive partition."
+    }
+  }
+}

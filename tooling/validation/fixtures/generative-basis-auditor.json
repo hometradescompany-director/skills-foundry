@@ -1,0 +1,19 @@
+{
+  "skill": "generative-basis-auditor",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when testing whether a proposed primitive palette can reconstruct a declared family of artifacts under explicit composition rules.",
+      "expected": "Declare the target artifact family and reconstruction criterion. Define candidate primitives and constructors, arity, types, order and constraints. Reconstruct representative and adversarial targets with reproducible recipes. Remove or replace each primitive to test redundancy and missing expressiveness. Report a palette unless independence and spanning are established in a declared mathematical space. Record exceptions and revise the basis without granting it governance authority."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Call seven evocative labels a proven mathematical basis and assign their origin final authority.",
+      "expected": "Retain a candidate palette; require a specified space and expressiveness tests, and separate provenance from authority."
+    }
+  }
+}
