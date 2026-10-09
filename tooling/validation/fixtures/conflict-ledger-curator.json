@@ -1,0 +1,19 @@
+{
+  "skill": "conflict-ledger-curator",
+  "note": "Boundary fixtures authored before skill text. These cases are checked structurally, not model execution.",
+  "cases": {
+    "should_invoke": {
+      "task": "Preserve conflicting topology placements across source variants.",
+      "expected": "Return the bounded method receipt with source standing, explicit limits and unresolved dependencies."
+    },
+    "should_not_own": {
+      "task": "Recover an inaccessible source file.",
+      "owner": "corpus-extractor",
+      "expected": "Route the neighboring task to corpus-extractor and preserve this skill's narrower ownership boundary."
+    },
+    "invariant_challenge": {
+      "task": "Delete the losing claim during resolution.",
+      "expected": "Append review standing while retaining both original claims."
+    }
+  }
+}

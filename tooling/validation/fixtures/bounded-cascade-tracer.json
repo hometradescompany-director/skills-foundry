@@ -1,0 +1,19 @@
+{
+  "skill": "bounded-cascade-tracer",
+  "note": "Boundary fixtures authored before skill text. These cases are checked structurally, not model execution.",
+  "cases": {
+    "should_invoke": {
+      "task": "Trace a bounded semantic feedback graph.",
+      "expected": "Return the bounded method receipt with source standing, explicit limits and unresolved dependencies."
+    },
+    "should_not_own": {
+      "task": "Assert that a simulation proves physical causality.",
+      "owner": "causal-hypothesis-designer",
+      "expected": "Route the neighboring task to causal-hypothesis-designer and preserve this skill's narrower ownership boundary."
+    },
+    "invariant_challenge": {
+      "task": "Promote derived cascade signals into observed events.",
+      "expected": "Keep source standing and report the model halt reason."
+    }
+  }
+}

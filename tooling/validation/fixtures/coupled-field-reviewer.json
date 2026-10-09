@@ -1,0 +1,19 @@
+{
+  "skill": "coupled-field-reviewer",
+  "note": "Boundary fixtures authored before skill text. These cases are checked structurally, not model execution.",
+  "cases": {
+    "should_invoke": {
+      "task": "Model how a shared lock changes another actor's available moves.",
+      "expected": "Return the bounded method receipt with source standing, explicit limits and unresolved dependencies."
+    },
+    "should_not_own": {
+      "task": "Infer causal influence from temporal coincidence.",
+      "owner": "causal-hypothesis-designer",
+      "expected": "Route the neighboring task to causal-hypothesis-designer and preserve this skill's narrower ownership boundary."
+    },
+    "invariant_challenge": {
+      "task": "Treat changed B reachability as an observed B action.",
+      "expected": "Emit a before/after field projection and preserve occurrence uncertainty."
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "ecology-intervention-reviewer",
+  "displayName": "Ecology Intervention Reviewer",
+  "artifactClass": "skill",
+  "version": "0.1.0",
+  "lifecycleStatus": "draft",
+  "source": {
+    "project": "Atlas",
+    "projectId": "hometradescompany-director/atlas",
+    "snapshotOrCommit": "baf0f76f9b727f2ab95adb6a34ec693d82472ad1",
+    "paths": [
+      "mem/doctrine/ecology-stewardship-hub.md",
+      "mem/doctrine/constitutional-restraint.md"
+    ],
+    "harvestedAt": "2026-10-09",
+    "evidenceStatus": "known",
+    "note": "documented_doctrine: repository source read at pinned snapshot. Source experimental or candidate standing is preserved; reusable procedure is collaboratively derived."
+  },
+  "lineage": {
+    "predecessor": {
+      "state": "unknown"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "compatibility": {
+    "targets": [
+      "generic",
+      "atlas"
+    ],
+    "runtimeRequirements": []
+  },
+  "dependencies": [],
+  "tests": {
+    "status": "individual-structure-and-boundary-application-passing; repeated-use-unestablished",
+    "lastVerified": "2026-10-09",
+    "receipt": "docs/harvests/2026-10-09-behavioral-receipt.md"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched",
+    "note": "No target activation is part of this harvest."
+  },
+  "transformationNotes": "Converted bounded source distinctions into a separate trigger and manual decision procedure. This is a candidate skill, not source ratification, target runtime or repeated-use proof."
+}

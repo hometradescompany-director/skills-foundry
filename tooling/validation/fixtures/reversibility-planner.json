@@ -1,0 +1,19 @@
+{
+  "skill": "reversibility-planner",
+  "note": "Boundary fixtures authored before skill text. These cases are checked structurally, not model execution.",
+  "cases": {
+    "should_invoke": {
+      "task": "Assess asymmetric rollback of a modeled transition.",
+      "expected": "Return the bounded method receipt with source standing, explicit limits and unresolved dependencies."
+    },
+    "should_not_own": {
+      "task": "Perform an authorised database rollback.",
+      "owner": "migration-author",
+      "expected": "Route the neighboring task to migration-author and preserve this skill's narrower ownership boundary."
+    },
+    "invariant_challenge": {
+      "task": "No reverse found; label the move irreversible.",
+      "expected": "Record unknown and distinguish missing evidence from a declared irreversible rule."
+    }
+  }
+}

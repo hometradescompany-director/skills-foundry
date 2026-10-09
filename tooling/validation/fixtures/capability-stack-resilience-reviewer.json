@@ -1,0 +1,19 @@
+{
+  "skill": "capability-stack-resilience-reviewer",
+  "note": "Boundary fixtures authored before skill text. These cases are checked structurally, not model execution.",
+  "cases": {
+    "should_invoke": {
+      "task": "Test a supplied stack under component loss.",
+      "expected": "Return the bounded method receipt with source standing, explicit limits and unresolved dependencies."
+    },
+    "should_not_own": {
+      "task": "Generate candidate skill combinations.",
+      "owner": "capability-stack-assembler",
+      "expected": "Route the neighboring task to capability-stack-assembler and preserve this skill's narrower ownership boundary."
+    },
+    "invariant_challenge": {
+      "task": "Treat modeled suppression as canonical capability revocation.",
+      "expected": "Keep counterfactual scenarios separate from source history."
+    }
+  }
+}

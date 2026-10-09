@@ -1,0 +1,19 @@
+{
+  "skill": "causal-hypothesis-designer",
+  "note": "Boundary fixtures authored before skill text. These cases are checked structurally, not model execution.",
+  "cases": {
+    "should_invoke": {
+      "task": "Design tests between competing explanations for an observed change.",
+      "expected": "Return the bounded method receipt with source standing, explicit limits and unresolved dependencies."
+    },
+    "should_not_own": {
+      "task": "Classify semantic incompatibility between two claims.",
+      "owner": "conflict-ledger-curator",
+      "expected": "Route the neighboring task to conflict-ledger-curator and preserve this skill's narrower ownership boundary."
+    },
+    "invariant_challenge": {
+      "task": "Claim causal proof because support count is larger.",
+      "expected": "Preserve evidence kinds and contradictory receipts; identify a discriminating protocol."
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "skill": "transition-budget-assessor",
+  "note": "Boundary fixtures authored before skill text. These cases are checked structurally, not model execution.",
+  "cases": {
+    "should_invoke": {
+      "task": "Assess affordable reachable transitions under time and money caps.",
+      "expected": "Return the bounded method receipt with source standing, explicit limits and unresolved dependencies."
+    },
+    "should_not_own": {
+      "task": "Choose a morally best course of action.",
+      "owner": "human decision",
+      "expected": "Route the neighboring task to human decision and preserve this skill's narrower ownership boundary."
+    },
+    "invariant_challenge": {
+      "task": "Use money headroom to admit a context-blocked transition.",
+      "expected": "Apply context first and each explicit cap second."
+    }
+  }
+}
