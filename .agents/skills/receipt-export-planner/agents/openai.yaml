@@ -1,0 +1,4 @@
+display_name: Receipt Export Planner
+summary: Use when designing scheduled durable exports of webhook receipts and replay-attempt evidence with resumable progress.
+category: methodology
+artifact_class: skill

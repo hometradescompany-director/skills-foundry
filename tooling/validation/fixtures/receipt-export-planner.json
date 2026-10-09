@@ -1,0 +1,19 @@
+{
+  "skill": "receipt-export-planner",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when designing scheduled durable exports of webhook receipts and replay-attempt evidence with resumable progress.",
+      "expected": "Declare source owner, receipt schema, attempt identity, destination, access policy, schedule and time-zone partition rule. Preserve receipt and replay attempt as separate linked records. Define day partitions by declared event or ingestion time and optional correlation keys without inventing missing correlations. Establish stable record identity, watermark, late-arrival policy and idempotent batch identity. Write a manifest with counts, hashes, source bounds and schema version; verify destination durability before advancing the checkpoint. Specify retries, partial-write recovery, reconciliation, retention and a bounded restore drill."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Advance the export watermark after a storage timeout and synthesize correlation ids for missing records.",
+      "expected": "Retain the last verified checkpoint, reconcile partial output and preserve missing correlation as typed absence."
+    }
+  }
+}

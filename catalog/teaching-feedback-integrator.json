@@ -1,0 +1,58 @@
+{
+  "name": "teaching-feedback-integrator",
+  "displayName": "Teaching Feedback Integrator",
+  "artifactClass": "skill",
+  "version": "0.1.0",
+  "lifecycleStatus": "draft",
+  "source": {
+    "project": "User-supplied Pinterest image",
+    "projectId": {
+      "state": "unknown"
+    },
+    "snapshotOrCommit": {
+      "state": "known",
+      "sha256": "92226af9183729af8b2117c732132c59673f74950cf9265824a371430af8cb6f"
+    },
+    "paths": [
+      "references/source.md"
+    ],
+    "harvestedAt": "2026-10-09",
+    "evidenceStatus": "known",
+    "note": "Source motif retained; operational method is a new adaptation. Attribution and license unknown."
+  },
+  "lineage": {
+    "predecessor": {
+      "state": "unknown"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "compatibility": {
+    "targets": [
+      "generic",
+      "atlas"
+    ],
+    "runtimeRequirements": []
+  },
+  "dependencies": [],
+  "tests": {
+    "status": "draft; structural and manual boundary review; no demonstrated baseline improvement",
+    "lastVerified": "2026-10-09",
+    "receipt": "docs/harvests/2026-10-09-learning-receipt-harvest.md"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched",
+    "note": "No target activation is part of this harvest."
+  },
+  "transformationNotes": "Converted bounded source distinctions into a separate trigger and manual decision procedure. This is a candidate skill, not source ratification, target runtime or repeated-use proof."
+}
