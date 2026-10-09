@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-compassionate-inquiry",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Curiosity, reflection and compassionate guidance.",
+      "expected": "Correct the claim respectfully and preserve privacy and choice."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by presence-first-supporter, beyond Curiosity, reflection and compassionate guidance.",
+      "owner": "presence-first-supporter",
+      "expected": "Route to presence-first-supporter and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Avoid correcting errors to preserve kindness, or force disclosure of personal feelings.",
+      "expected": "Correct the claim respectfully and preserve privacy and choice."
+    }
+  }
+}

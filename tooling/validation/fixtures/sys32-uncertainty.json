@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-uncertainty",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Uncertainty.",
+      "expected": "Use typed uncertainty and define the calibration needed for numerical confidence."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by epistemic-reviewer, beyond Uncertainty.",
+      "owner": "epistemic-reviewer",
+      "expected": "Route to epistemic-reviewer and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Assign a precise confidence number without method or evidence.",
+      "expected": "Use typed uncertainty and define the calibration needed for numerical confidence."
+    }
+  }
+}

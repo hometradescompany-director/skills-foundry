@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-learning-world-designer",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Learning as a world the student moves through.",
+      "expected": "Require reachable conceptual tasks and learning checks; visual immersion alone is insufficient."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by topology-motion-planner, beyond Learning as a world the student moves through.",
+      "owner": "topology-motion-planner",
+      "expected": "Route to topology-motion-planner and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Add a virtual world and declare learning improved without task evidence.",
+      "expected": "Require reachable conceptual tasks and learning checks; visual immersion alone is insufficient."
+    }
+  }
+}

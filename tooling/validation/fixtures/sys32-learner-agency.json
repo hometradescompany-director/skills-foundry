@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-learner-agency",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Agency.",
+      "expected": "Keep choice meaningful and bounded; no compulsory unsafe action or guaranteed success."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by sys32-agency-constraint-auditor, beyond Agency.",
+      "owner": "sys32-agency-constraint-auditor",
+      "expected": "Route to sys32-agency-constraint-auditor and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Require an unsafe real-world action to prove agency.",
+      "expected": "Keep choice meaningful and bounded; no compulsory unsafe action or guaranteed success."
+    }
+  }
+}

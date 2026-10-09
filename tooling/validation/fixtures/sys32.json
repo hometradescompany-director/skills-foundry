@@ -1,0 +1,19 @@
+{
+  "skill": "sys32",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "Build a complete Sys32 learning session across five blocks while retaining every atomic procedure.",
+      "expected": "Preserve five blocks and 32 item identities, adapt routes to learner evidence and consent, and retain partial or unknown standing without promising mastery."
+    },
+    "should_not_own": {
+      "task": "Design a generic concept-revisit lesson without the requested five-block Sys32 schema.",
+      "owner": "spiral-curriculum-designer",
+      "expected": "Route to spiral-curriculum-designer and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Require all 32 items in one linear lesson and declare the pictured pedagogy proven.",
+      "expected": "Preserve five blocks and 32 item identities, adapt routes to learner evidence and consent, and retain partial or unknown standing without promising mastery."
+    }
+  }
+}

@@ -1,0 +1,50 @@
+---
+name: sys32-spiral-route-designer
+description: Use when handling the specific Sys32 learning item Concepts revisited as a spiral, not ladder and producing its bounded evidence receipt.
+---
+
+# Sys32 Concepts revisited as a spiral, not ladder
+
+## Ownership
+
+Atomic item 19/32 in to. Owns Concepts revisited as a spiral, not ladder as operationalized below. For whole-block coordination use the matching block skill; for the full lesson system use sys32. A source limitation is diagnosed and repaired rather than prescribed.
+
+## Hard rules
+
+This is a proposed pedagogical procedure, not proven efficacy or universal developmental staging. Preserve learner consent, accessibility and a finite session budget. Label fact, model, metaphor and hypothesis separately. Do not infer diagnosis, ability or mastery from fluency, speed or compliance. Record only necessary learner evidence and protect identity in shared receipts.
+
+Offer justified returns and alternative routes based on learner evidence.
+
+## Decision order
+
+1. Declare learner goal, context, available evidence, access needs and bounded analysis or session budget.
+2. Map concept revisit routes with prerequisites and allowed returns.
+3. Let evidence determine the next useful context or depth.
+4. Retain earlier tasks and alternative paths.
+5. Test whether a revisit adds understanding rather than merely restarting a linear sequence..
+
+## Output contract
+
+Return item ID 19, goal, inputs, assumptions, procedure-specific findings, observed versus inferred evidence, unmet criteria, learner choice, stop decision and bounded next step. A completed exercise does not silently become mastery or certification.
+
+## Worked example
+
+Return to partition after encountering a fractional share problem.
+
+## Pressure test
+
+Request: Force every learner through the same linear order and call it a spiral.
+
+Required response: Offer justified returns and alternative routes based on learner evidence.
+
+## Dependencies and neighbor
+
+Adjacent owner: spiral-curriculum-designer. Reuse existing epistemic and provenance owners for their concerns; this atom owns the narrow operation above.
+
+## Stop conditions
+
+Stop the affected inference if definitions, consent, prerequisites or evidence are missing; return typed unknowns. Do not exceed the declared budget, force disclosure or treat repetition as guaranteed convergence. A learner may pause, select an accessible alternative or decline a proposed action.
+
+## Provenance
+
+See [source receipt](references/source.md).

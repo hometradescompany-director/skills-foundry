@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-balance",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Balance.",
+      "expected": "Normalize the declared quantities and keep fairness a separate judgment."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by complementary-dynamics-modeler, beyond Balance.",
+      "owner": "complementary-dynamics-modeler",
+      "expected": "Route to complementary-dynamics-modeler and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Equate balance with equal counts when units differ.",
+      "expected": "Normalize the declared quantities and keep fairness a separate judgment."
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-bounded-exploration",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Exploration.",
+      "expected": "Stop at the budget and report a scoped provisional finding with alternatives."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by causal-hypothesis-designer, beyond Exploration.",
+      "owner": "causal-hypothesis-designer",
+      "expected": "Route to causal-hypothesis-designer and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Keep exploring forever and announce causality after one favorable case.",
+      "expected": "Stop at the budget and report a scoped provisional finding with alternatives."
+    }
+  }
+}

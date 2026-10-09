@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-transfer-to-action",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Knowledge that unlocks real agency.",
+      "expected": "Require a chosen application and reflection while keeping outcome limits visible."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by sys32-learner-agency, beyond Knowledge that unlocks real agency.",
+      "owner": "sys32-learner-agency",
+      "expected": "Route to sys32-learner-agency and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Treat recall as proof of useful agency and promise real-world success.",
+      "expected": "Require a chosen application and reflection while keeping outcome limits visible."
+    }
+  }
+}

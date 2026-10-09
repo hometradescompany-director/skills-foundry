@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-reciprocal-learning",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Simultaneously learning and teaching.",
+      "expected": "Use responses to investigate instruction while checking factual claims independently."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by teaching-feedback-integrator, beyond Simultaneously learning and teaching.",
+      "owner": "teaching-feedback-integrator",
+      "expected": "Route to teaching-feedback-integrator and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Treat every learner statement as a correction to established facts.",
+      "expected": "Use responses to investigate instruction while checking factual claims independently."
+    }
+  }
+}

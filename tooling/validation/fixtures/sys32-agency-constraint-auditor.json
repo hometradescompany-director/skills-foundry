@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-agency-constraint-auditor",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Low learner agency.",
+      "expected": "Identify decisions that affect learning and create a meaningful accessible choice."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by sys32-learner-agency, beyond Low learner agency.",
+      "owner": "sys32-learner-agency",
+      "expected": "Route to sys32-learner-agency and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Call a choice of button color full learner agency.",
+      "expected": "Identify decisions that affect learning and create a meaningful accessible choice."
+    }
+  }
+}

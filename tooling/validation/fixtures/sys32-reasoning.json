@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-reasoning",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Reasoning.",
+      "expected": "Require premises and a defensible inference with alternatives."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by sys32-epistemic-teaching-labeler, beyond Reasoning.",
+      "owner": "sys32-epistemic-teaching-labeler",
+      "expected": "Route to sys32-epistemic-teaching-labeler and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Accept a confident conclusion without premises.",
+      "expected": "Require premises and a defensible inference with alternatives."
+    }
+  }
+}

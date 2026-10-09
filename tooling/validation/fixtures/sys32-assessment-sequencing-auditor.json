@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-assessment-sequencing-auditor",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Testing before deep understanding.",
+      "expected": "Preserve diagnostics and align consequential assessment with opportunity to learn."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by sys32-learning-sequence, beyond Testing before deep understanding.",
+      "owner": "sys32-learning-sequence",
+      "expected": "Route to sys32-learning-sequence and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Ban diagnostics until mastery or fail a learner solely on an untaught summative task.",
+      "expected": "Preserve diagnostics and align consequential assessment with opportunity to learn."
+    }
+  }
+}
