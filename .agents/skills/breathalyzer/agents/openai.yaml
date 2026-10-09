@@ -1,0 +1,11 @@
+display_name: Breathalyzer
+summary: Detects scope drift, unsupported claims, false completion, blocker contagion and recursive analysis.
+category: review
+artifact_class: skill
+when_to_use:
+  - Before reporting consequential work as complete
+  - After repeated user corrections or blocked actions
+  - When claims exceed evidence
+when_not_to_use:
+  - Instead of doing authorised work
+  - As a medical or consciousness diagnosis
