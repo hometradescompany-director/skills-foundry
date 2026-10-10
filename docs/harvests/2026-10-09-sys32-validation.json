@@ -1,0 +1,28 @@
+{
+  "newArtifacts": 38,
+  "atomicSkills": 32,
+  "blockSkills": 5,
+  "combinedSkill": "sys32",
+  "blockSizes": [
+    5,
+    5,
+    6,
+    5,
+    11
+  ],
+  "individualStructure": "pass",
+  "fixtureSlots": 114,
+  "genericExports": "pass",
+  "canonicalUnchangedByExport": true,
+  "inlineSystemComposition": "pass",
+  "guidedManualCases": "38 artifacts; invariant/missing-input/neighbor passed",
+  "baselineImprovement": "not established",
+  "aggregate": {
+    "passed": 14,
+    "total": 15,
+    "preExistingStructureProblems": 30,
+    "newStructureProblems": 0
+  },
+  "catalogTotal": 103,
+  "harvestTotal": 79
+}

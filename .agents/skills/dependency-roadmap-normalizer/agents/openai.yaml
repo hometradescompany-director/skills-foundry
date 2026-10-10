@@ -1,0 +1,4 @@
+display_name: Dependency Roadmap Normalizer
+summary: Use when converting a numbered build-priority artifact into a bounded evidence-backed dependency plan.
+category: methodology
+artifact_class: skill

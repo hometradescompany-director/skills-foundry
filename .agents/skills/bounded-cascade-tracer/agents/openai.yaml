@@ -1,0 +1,5 @@
+display_name: Bounded Cascade Tracer
+summary: Propagate only explicit rules under depth and signal bounds.
+category: procedure
+artifact_class: skill
+

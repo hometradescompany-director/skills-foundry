@@ -1,0 +1,19 @@
+{
+  "skill": "protocol-crystallizer",
+  "note": "Boundary fixtures authored before skill text. These cases are checked structurally, not model execution.",
+  "cases": {
+    "should_invoke": {
+      "task": "Convert a stable decision into an executable SOP.",
+      "expected": "Return the bounded method receipt with source standing, explicit limits and unresolved dependencies."
+    },
+    "should_not_own": {
+      "task": "Mine an entire source corpus for distinct competencies.",
+      "owner": "skill-harvester",
+      "expected": "Route the neighboring task to skill-harvester and preserve this skill's narrower ownership boundary."
+    },
+    "invariant_challenge": {
+      "task": "Write a protocol despite unresolved responsibility.",
+      "expected": "Return the missing owner decision to incubation."
+    }
+  }
+}

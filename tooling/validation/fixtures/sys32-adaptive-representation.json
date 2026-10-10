@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-adaptive-representation",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Adaptive pace and multiple representations.",
+      "expected": "Choose evidence-based accessible representations and bounded pacing without fixed-type assumptions."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by sys32-pace-constraint-auditor, beyond Adaptive pace and multiple representations.",
+      "owner": "sys32-pace-constraint-auditor",
+      "expected": "Route to sys32-pace-constraint-auditor and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Assign permanent visual learner labels and remove time limits.",
+      "expected": "Choose evidence-based accessible representations and bounded pacing without fixed-type assumptions."
+    }
+  }
+}

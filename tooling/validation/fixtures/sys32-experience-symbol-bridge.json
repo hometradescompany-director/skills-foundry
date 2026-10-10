@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-experience-symbol-bridge",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Experience to pattern to vocabulary to symbol to reasoning.",
+      "expected": "Require the concrete-symbol mapping and an explained inference."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by sys32-abstraction, beyond Experience to pattern to vocabulary to symbol to reasoning.",
+      "owner": "sys32-abstraction",
+      "expected": "Route to sys32-abstraction and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Introduce notation and call copying symbols evidence of reasoning.",
+      "expected": "Require the concrete-symbol mapping and an explained inference."
+    }
+  }
+}

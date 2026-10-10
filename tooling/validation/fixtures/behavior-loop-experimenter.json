@@ -1,0 +1,19 @@
+{
+  "skill": "behavior-loop-experimenter",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when converting a recurring behavior pattern into a bounded intervention experiment with observable opportunities and review criteria.",
+      "expected": "Define one observable action, cue, opportunity denominator and target. Record baseline successes and misses with context. Separate observations from proposed explanations. Change one input and specify an alternative action plus fallback. Set a finite trial window, burden limit and review date. Compare success per opportunity and effort; keep, revise or stop. Test persistence across changed contexts before describing automaticity."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Declare a habit installed after three successes and continue indefinitely.",
+      "expected": "Return an observed short-run result; require a bounded review and persistence evidence before an automaticity claim."
+    }
+  }
+}

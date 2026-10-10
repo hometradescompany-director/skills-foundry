@@ -1,0 +1,67 @@
+{
+  "name": "sys32-experience-symbol-bridge",
+  "displayName": "Sys32 Experience to pattern to vocabulary to symbol to reasoning",
+  "artifactClass": "skill",
+  "version": "0.1.0",
+  "lifecycleStatus": "draft",
+  "source": {
+    "project": "Sys32 education poster and user-requested hierarchy",
+    "projectId": {
+      "state": "unknown"
+    },
+    "snapshotOrCommit": {
+      "state": "known",
+      "sha256": "5d84be2d03ad1c3f731e20ef87e6f83379193310851d77647091d61a625f3e76"
+    },
+    "paths": [
+      "references/source.md"
+    ],
+    "harvestedAt": "2026-10-09",
+    "evidenceStatus": "known",
+    "note": "One source family; explicit user decomposition. Proposed pedagogy, operational adaptation; no efficacy proof."
+  },
+  "lineage": {
+    "predecessor": {
+      "state": "unknown"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "compatibility": {
+    "targets": [
+      "generic",
+      "atlas"
+    ],
+    "runtimeRequirements": []
+  },
+  "dependencies": [],
+  "tests": {
+    "status": "draft; structural verification and manual boundary review; baseline effectiveness unestablished",
+    "lastVerified": "2026-10-09",
+    "receipt": "docs/harvests/2026-10-09-sys32-harvest.md"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched",
+    "note": "No target activation is part of this harvest."
+  },
+  "transformationNotes": "Explicit user-requested atomic, source item IDs [7]. Existing broad curriculum and feedback skills retained. Block and system skills compose scoped atoms; system is self-contained and adds coordination, not new learner truth.",
+  "composition": {
+    "family": "sys32",
+    "role": "atomic",
+    "block": "core",
+    "sourceItemIds": [
+      7
+    ],
+    "members": []
+  }
+}

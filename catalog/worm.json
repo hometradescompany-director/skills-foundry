@@ -1,0 +1,58 @@
+{
+  "name": "worm",
+  "displayName": "The Worm",
+  "artifactClass": "skill",
+  "version": "0.1.0",
+  "lifecycleStatus": "draft",
+  "source": {
+    "project": "User methodology",
+    "projectId": {
+      "state": "unknown"
+    },
+    "snapshotOrCommit": {
+      "state": "unknown",
+      "note": "Direct user statement in this conversation, 2026-10-09."
+    },
+    "paths": [
+      "references/source.md"
+    ],
+    "harvestedAt": "2026-10-09",
+    "evidenceStatus": "known",
+    "note": "project_convention: user-defined technique; operational details collaboratively derived."
+  },
+  "lineage": {
+    "predecessor": {
+      "state": "unknown"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "compatibility": {
+    "targets": [
+      "generic",
+      "atlas"
+    ],
+    "runtimeRequirements": []
+  },
+  "dependencies": [],
+  "tests": {
+    "status": "individual-structure-and-boundary-application-passing; repeated-use-unestablished",
+    "lastVerified": "2026-10-09",
+    "receipt": "docs/harvests/2026-10-09-behavioral-receipt.md"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched",
+    "note": "No target activation is part of this harvest."
+  },
+  "transformationNotes": "Converted bounded source distinctions into a separate trigger and manual decision procedure. This is a candidate skill, not source ratification, target runtime or repeated-use proof."
+}

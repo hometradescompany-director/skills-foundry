@@ -1,0 +1,4 @@
+display_name: Plugin Readiness Auditor
+summary: Use when assessing whether a depicted plugin assembly has evidence for a specified integration or deployment target.
+category: methodology
+artifact_class: skill

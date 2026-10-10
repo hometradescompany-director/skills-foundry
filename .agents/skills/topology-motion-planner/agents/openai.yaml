@@ -1,0 +1,5 @@
+display_name: Topology Motion Planner
+summary: The source graph, transition interpretation and target mapping are separate artifacts.
+category: procedure
+artifact_class: skill
+

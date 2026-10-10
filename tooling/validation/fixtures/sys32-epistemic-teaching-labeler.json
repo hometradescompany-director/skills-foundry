@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-epistemic-teaching-labeler",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Fact, model, metaphor and hypothesis distinguished.",
+      "expected": "Retain illustrative standing and require mechanism evidence separately."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by epistemic-reviewer, beyond Fact, model, metaphor and hypothesis distinguished.",
+      "owner": "epistemic-reviewer",
+      "expected": "Route to epistemic-reviewer and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Present an evocative metaphor as proven mechanism.",
+      "expected": "Retain illustrative standing and require mechanism evidence separately."
+    }
+  }
+}

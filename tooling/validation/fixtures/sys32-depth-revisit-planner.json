@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-depth-revisit-planner",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Return to concepts at higher depth.",
+      "expected": "Require an explicit new demand and evidence of deeper understanding."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by sys32-return-to-joining, beyond Return to concepts at higher depth.",
+      "owner": "sys32-return-to-joining",
+      "expected": "Route to sys32-return-to-joining and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Call eleven repetitions of the same quiz eleven deeper revisits.",
+      "expected": "Require an explicit new demand and evidence of deeper understanding."
+    }
+  }
+}

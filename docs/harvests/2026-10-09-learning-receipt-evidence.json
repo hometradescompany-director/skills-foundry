@@ -1,0 +1,65 @@
+{
+  "sourceFiles": [
+    {
+      "file": "1-13165.jpg",
+      "sha256": "d2982d0571b8063ef35a0f79acd6a0e358a1f41f20e5e03f36ec34b68354df9a",
+      "bytes": 140311,
+      "creator": "unknown",
+      "url": "unknown",
+      "license": "unknown",
+      "custody": "local only; originals excluded from repository"
+    },
+    {
+      "file": "2-12640.jpg",
+      "sha256": "2b2e271457148eb9969b9edccafcbbb46fa4cd0bbd697cb6a861df5427bd1e6c",
+      "bytes": 179282,
+      "creator": "unknown",
+      "url": "unknown",
+      "license": "unknown",
+      "custody": "local only; originals excluded from repository"
+    },
+    {
+      "file": "3-12013.jpg",
+      "sha256": "adc620b804101e20bb138ad6eb68235a858b6e40f7569abe93755f284b7adb5a",
+      "bytes": 184949,
+      "creator": "unknown",
+      "url": "unknown",
+      "license": "unknown",
+      "custody": "local only; originals excluded from repository"
+    },
+    {
+      "file": "4-12639.jpg",
+      "sha256": "b6802290692e0c61896309ba3a17b4a2b40e0b09634b1ad4228f1692d1670641",
+      "bytes": 148474,
+      "creator": "unknown",
+      "url": "unknown",
+      "license": "unknown",
+      "custody": "local only; originals excluded from repository"
+    },
+    {
+      "file": "5-11994.jpg",
+      "sha256": "92226af9183729af8b2117c732132c59673f74950cf9265824a371430af8cb6f",
+      "bytes": 217456,
+      "creator": "unknown",
+      "url": "unknown",
+      "license": "unknown",
+      "custody": "local only; originals excluded from repository"
+    }
+  ],
+  "skills": [
+    "receipt-export-planner",
+    "recurrence-attribution-curator",
+    "shared-purpose-collaboration-designer",
+    "presence-first-supporter",
+    "spiral-curriculum-designer",
+    "teaching-feedback-integrator"
+  ],
+  "standing": "User-supplied source method, personal values, decorative topology and proposed pedagogy. Recurrence/credit fields and efficacy evidence unresolved.",
+  "existingOwners": {
+    "tree": "topology-motion-planner, fidelity-contract-author, system-architect; no node roles or dynamics inferred",
+    "provenance": "provenance-guardian",
+    "exportCorrelation": "correlation-interpreter",
+    "evidenceReview": "epistemic-reviewer",
+    "protocol": "protocol-crystallizer"
+  }
+}

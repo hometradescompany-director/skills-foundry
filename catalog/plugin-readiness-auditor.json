@@ -1,0 +1,58 @@
+{
+  "name": "plugin-readiness-auditor",
+  "displayName": "Plugin Readiness Auditor",
+  "artifactClass": "skill",
+  "version": "0.1.0",
+  "lifecycleStatus": "draft",
+  "source": {
+    "project": "User-supplied Pinterest image",
+    "projectId": {
+      "state": "unknown"
+    },
+    "snapshotOrCommit": {
+      "state": "known",
+      "sha256": "aebc0f8f8221d708764b890e0ee4d2c7441dfd0bd878b337df2df1eb615d3a64"
+    },
+    "paths": [
+      "references/source.md"
+    ],
+    "harvestedAt": "2026-10-09",
+    "evidenceStatus": "known",
+    "note": "Source motif retained; operational method is a new adaptation. Attribution and license unknown."
+  },
+  "lineage": {
+    "predecessor": {
+      "state": "unknown"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "compatibility": {
+    "targets": [
+      "generic",
+      "atlas"
+    ],
+    "runtimeRequirements": []
+  },
+  "dependencies": [],
+  "tests": {
+    "status": "draft; structural and manual boundary review; no demonstrated baseline improvement",
+    "lastVerified": "2026-10-09",
+    "receipt": "docs/harvests/2026-10-09-architecture-harvest.md"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched",
+    "note": "No target activation is part of this harvest."
+  },
+  "transformationNotes": "Converted bounded source distinctions into a separate trigger and manual decision procedure. This is a candidate skill, not source ratification, target runtime or repeated-use proof."
+}

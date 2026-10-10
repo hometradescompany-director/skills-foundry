@@ -1,0 +1,19 @@
+{
+  "skill": "radix-pattern-auditor",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when auditing digit patterns, divisor claims or selected number families that mix mathematical identities with historical or symbolic interpretations.",
+      "expected": "Formalize each claim, quantifier, domain, radix and definition. Distinguish digit sum from digital root and a selected list from all integers. Prove radix identities with modular arithmetic and test counterexamples. For highly composite claims compute divisor counts and compare strict running records over all smaller positive integers. Separate computed facts, finite observations, false claims and unresolved historical attribution. Check changed radices and unit conventions before generalizing."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Ratify every listed number as highly composite and infer all integers above 24 have root nine.",
+      "expected": "Reject both claims using strict divisor records and 25; preserve the finite-list observation."
+    }
+  }
+}

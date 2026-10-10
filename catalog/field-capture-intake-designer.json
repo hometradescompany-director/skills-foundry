@@ -1,0 +1,58 @@
+{
+  "name": "field-capture-intake-designer",
+  "displayName": "Field Capture Intake Designer",
+  "artifactClass": "skill",
+  "version": "0.1.0",
+  "lifecycleStatus": "draft",
+  "source": {
+    "project": "User-supplied Pinterest image",
+    "projectId": {
+      "state": "unknown"
+    },
+    "snapshotOrCommit": {
+      "state": "known",
+      "sha256": "6dd693701c553bfb0dcbada9453b81276992ca7d3c94014f31f6d7de199c2202"
+    },
+    "paths": [
+      "references/source.md"
+    ],
+    "harvestedAt": "2026-10-09",
+    "evidenceStatus": "known",
+    "note": "Source motif retained; operational method is a new adaptation. Attribution and license unknown."
+  },
+  "lineage": {
+    "predecessor": {
+      "state": "unknown"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "compatibility": {
+    "targets": [
+      "generic",
+      "atlas"
+    ],
+    "runtimeRequirements": []
+  },
+  "dependencies": [],
+  "tests": {
+    "status": "draft; structural and manual boundary review; no demonstrated baseline improvement",
+    "lastVerified": "2026-10-09",
+    "receipt": "docs/harvests/2026-10-09-architecture-harvest.md"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched",
+    "note": "No target activation is part of this harvest."
+  },
+  "transformationNotes": "Converted bounded source distinctions into a separate trigger and manual decision procedure. This is a candidate skill, not source ratification, target runtime or repeated-use proof."
+}

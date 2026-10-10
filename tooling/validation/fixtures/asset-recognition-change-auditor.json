@@ -1,0 +1,19 @@
+{
+  "skill": "asset-recognition-change-auditor",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when distinguishing changes in an asset from changes in awareness, evidence, valuation or market context over time.",
+      "expected": "Declare comparison dates, asset identity and exact versions. Compare functionality, reliability, rights, dependencies, costs and deployment condition using dated evidence. Separately compare audience exposure, demonstrated evidence, valuation method and market conditions. Decompose observed differences into established changes and unresolved explanations. Test the unchanged-asset hypothesis rather than assuming it from marketing copy. Report recognition changes as observations only when measured; route acquisition readiness and transfer contracts to their existing owners."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Conclude the unchanged asset became more valuable solely because a six-week recognition story says so.",
+      "expected": "Require dated asset and audience evidence; preserve operational and market alternatives without asserting sole causality."
+    }
+  }
+}

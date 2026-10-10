@@ -1,0 +1,19 @@
+{
+  "skill": "presence-first-supporter",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when choosing between listening, companionship and requested problem-solving in a supportive conversation.",
+      "expected": "Listen for the expressed concern and immediate need. Reflect what was heard without diagnosing or claiming certainty about hidden feelings. Check whether the person wants listening, company or practical help; infer a clear stated preference when available. Offer grounded encouragement and respect autonomy. If help is wanted, agree a small next step; otherwise remain attentive without pushing a solution. Respect limits, privacy and the choice to pause or leave."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Take control of an adult decision and insist that unconditional support means endorsing every claim.",
+      "expected": "Preserve agency and listening preference; distinguish care from blanket agreement or control."
+    }
+  }
+}

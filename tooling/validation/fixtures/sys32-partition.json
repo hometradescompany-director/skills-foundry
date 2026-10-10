@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-partition",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Partition.",
+      "expected": "Test intersections and missing elements before declaring a partition."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by sys32-severing, beyond Partition.",
+      "owner": "sys32-severing",
+      "expected": "Route to sys32-severing and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Call overlapping groups an exhaustive disjoint partition.",
+      "expected": "Test intersections and missing elements before declaring a partition."
+    }
+  }
+}

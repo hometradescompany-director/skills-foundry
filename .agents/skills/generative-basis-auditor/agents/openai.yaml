@@ -1,0 +1,4 @@
+display_name: Generative Basis Auditor
+summary: Use when testing whether a proposed primitive palette can reconstruct a declared family of artifacts under explicit composition rules.
+category: methodology
+artifact_class: skill

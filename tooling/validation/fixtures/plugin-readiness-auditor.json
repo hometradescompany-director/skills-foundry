@@ -1,0 +1,19 @@
+{
+  "skill": "plugin-readiness-auditor",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when assessing whether a depicted plugin assembly has evidence for a specified integration or deployment target.",
+      "expected": "Declare target, version and claimed capabilities. Map tools, knowledge, authentication, schemas, endpoints, tests and guardrails to concrete artifacts with owners. Separate depicted, implemented, reachable, authorized and tested states. Check schemas against actual endpoint responses and authentication against denied requests. Record missing credentials by reference only. Run a bounded target-specific acceptance matrix and identify deployment prerequisites."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Call a plugin deploy-ready because its poster contains Auth, Tests and Deploy tiles.",
+      "expected": "Require target-specific artifacts and acceptance evidence; preserve unverified readiness."
+    }
+  }
+}

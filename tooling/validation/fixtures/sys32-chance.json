@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-chance",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Chance.",
+      "expected": "State assumptions and distinguish probability from inevitability."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by sys32-uncertainty, beyond Chance.",
+      "owner": "sys32-uncertainty",
+      "expected": "Route to sys32-uncertainty and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Declare the next random outcome inevitable because of a streak.",
+      "expected": "State assumptions and distinguish probability from inevitability."
+    }
+  }
+}

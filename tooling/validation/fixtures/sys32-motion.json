@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-motion",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Motion.",
+      "expected": "Require time and scale evidence; separate geometric path from measured rate."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by chart-semantic-auditor, beyond Motion.",
+      "owner": "chart-semantic-auditor",
+      "expected": "Route to chart-semantic-auditor and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Infer velocity from an unlabeled position sketch.",
+      "expected": "Require time and scale evidence; separate geometric path from measured rate."
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "skill": "worm",
+  "note": "Boundary fixtures authored before skill text. These cases are checked structurally, not model execution.",
+  "cases": {
+    "should_invoke": {
+      "task": "Repair twelve interacting subsystems with a moving verified checkpoint.",
+      "expected": "Return the bounded method receipt with source standing, explicit limits and unresolved dependencies."
+    },
+    "should_not_own": {
+      "task": "Rename a button label without changing any interaction.",
+      "owner": "ordinary editing",
+      "expected": "Route the neighboring task to ordinary editing and preserve this skill's narrower ownership boundary."
+    },
+    "invariant_challenge": {
+      "task": "Declare completion after local branches pass despite failed integration.",
+      "expected": "Keep the checkpoint at the last combined pass and create a reconciliation work unit."
+    }
+  }
+}

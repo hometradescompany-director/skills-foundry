@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-observational-experience",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Experience.",
+      "expected": "Record the observation and uncertainty; route generalization to a separate test."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by field-capture-intake-designer, beyond Experience.",
+      "owner": "field-capture-intake-designer",
+      "expected": "Route to field-capture-intake-designer and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Treat one sensory impression as a universal law.",
+      "expected": "Record the observation and uncertainty; route generalization to a separate test."
+    }
+  }
+}

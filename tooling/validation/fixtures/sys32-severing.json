@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-severing",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Severing.",
+      "expected": "Check the specific operation and losses; inverse behavior is not automatic."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by reversibility-planner, beyond Severing.",
+      "owner": "reversibility-planner",
+      "expected": "Route to reversibility-planner and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Call severing a perfect inverse of every joining operation.",
+      "expected": "Check the specific operation and losses; inverse behavior is not automatic."
+    }
+  }
+}

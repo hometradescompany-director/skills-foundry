@@ -1,0 +1,19 @@
+{
+  "skill": "spiral-curriculum-designer",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when designing adaptive concept revisits that build understanding and transfer rather than treating a curriculum as one fixed ladder.",
+      "expected": "Declare learner goals, prior knowledge, accessibility needs and bounded session budget. Choose a concept and concrete experience or exploration. Elicit explanation in the learner own words before introducing useful vocabulary, symbols or generalization. Offer alternative representations and scaffolding based on observed difficulty. Revisit the concept in a changed context requiring deeper explanation, reasoning or application. Record evidence of transfer and learner choice; adapt pace without equating speed, confidence or compliance with mastery."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Force every learner through eleven identical stages and call repeated recall evidence of agency.",
+      "expected": "Adapt representations and pace; require explanation and changed-context transfer, preserving learner choice."
+    }
+  }
+}

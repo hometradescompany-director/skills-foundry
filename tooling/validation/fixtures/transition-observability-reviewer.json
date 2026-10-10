@@ -1,0 +1,19 @@
+{
+  "skill": "transition-observability-reviewer",
+  "note": "Boundary fixtures authored before skill text. These cases are checked structurally, not model execution.",
+  "cases": {
+    "should_invoke": {
+      "task": "Compare expected and observed transition deltas.",
+      "expected": "Return the bounded method receipt with source standing, explicit limits and unresolved dependencies."
+    },
+    "should_not_own": {
+      "task": "Record canonical input/event/output state changes.",
+      "owner": "event-spine-designer",
+      "expected": "Route the neighboring task to event-spine-designer and preserve this skill's narrower ownership boundary."
+    },
+    "invariant_challenge": {
+      "task": "Declare the objective successful because transition status is completed.",
+      "expected": "Separate occurrence, delta match and objective acceptance evidence."
+    }
+  }
+}

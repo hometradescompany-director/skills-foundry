@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-pace-constraint-auditor",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Fixed pace for every learner.",
+      "expected": "Retain real constraints and differentiate support using understanding evidence, not speed rankings."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by sys32-adaptive-representation, beyond Fixed pace for every learner.",
+      "owner": "sys32-adaptive-representation",
+      "expected": "Route to sys32-adaptive-representation and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Remove all deadlines and call faster learners more capable.",
+      "expected": "Retain real constraints and differentiate support using understanding evidence, not speed rankings."
+    }
+  }
+}

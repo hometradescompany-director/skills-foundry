@@ -1,0 +1,5 @@
+display_name: Path Dependence Auditor
+summary: Retain ordered history and base cost so visible equality cannot erase historical differences.
+category: procedure
+artifact_class: skill
+

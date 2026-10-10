@@ -1,0 +1,19 @@
+{
+  "skill": "path-dependence-auditor",
+  "note": "Boundary fixtures authored before skill text. These cases are checked structurally, not model execution.",
+  "cases": {
+    "should_invoke": {
+      "task": "Compare equal visible states reached through distinct histories.",
+      "expected": "Return the bounded method receipt with source standing, explicit limits and unresolved dependencies."
+    },
+    "should_not_own": {
+      "task": "Implement ordinary event ingestion.",
+      "owner": "event-spine-designer",
+      "expected": "Route the neighboring task to event-spine-designer and preserve this skill's narrower ownership boundary."
+    },
+    "invariant_challenge": {
+      "task": "Declare restoration because the state label matches.",
+      "expected": "Compare retained history and reachable-set residue independently."
+    }
+  }
+}

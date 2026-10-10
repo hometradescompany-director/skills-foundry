@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-own-words-understanding",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Understanding.",
+      "expected": "Check explanation, example and boundary using a new case."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by sys32-transfer-to-action, beyond Understanding.",
+      "owner": "sys32-transfer-to-action",
+      "expected": "Route to sys32-transfer-to-action and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Mark a verbatim definition as complete understanding.",
+      "expected": "Check explanation, example and boundary using a new case."
+    }
+  }
+}

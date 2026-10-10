@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-return-to-joining",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Return to Joining.",
+      "expected": "Require a changed demand and new transfer evidence while preserving the prior receipt."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by sys32-depth-revisit-planner, beyond Return to Joining.",
+      "owner": "sys32-depth-revisit-planner",
+      "expected": "Route to sys32-depth-revisit-planner and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Replay the first joining task unchanged and claim a higher radius of understanding.",
+      "expected": "Require a changed demand and new transfer evidence while preserving the prior receipt."
+    }
+  }
+}

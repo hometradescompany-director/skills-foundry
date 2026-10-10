@@ -1,0 +1,19 @@
+{
+  "skill": "fidelity-contract-author",
+  "note": "Boundary fixtures authored before skill text. These cases are checked structurally, not model execution.",
+  "cases": {
+    "should_invoke": {
+      "task": "Define semantic preservation for a compressed topology.",
+      "expected": "Return the bounded method receipt with source standing, explicit limits and unresolved dependencies."
+    },
+    "should_not_own": {
+      "task": "Serialize HIR deterministically into HSN.",
+      "owner": "existing HSN tooling",
+      "expected": "Route the neighboring task to existing HSN tooling and preserve this skill's narrower ownership boundary."
+    },
+    "invariant_challenge": {
+      "task": "Mark a required invariant as permitted loss.",
+      "expected": "Reject the contradictory contract before evaluating output."
+    }
+  }
+}

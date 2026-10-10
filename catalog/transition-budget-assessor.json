@@ -1,0 +1,53 @@
+{
+  "name": "transition-budget-assessor",
+  "displayName": "Transition Budget Assessor",
+  "artifactClass": "skill",
+  "version": "0.1.0",
+  "lifecycleStatus": "draft",
+  "source": {
+    "project": "Skills Foundry",
+    "projectId": "hometradescompany-director/skills-foundry",
+    "snapshotOrCommit": "06988a9928d4947ca4e61bfe8b53445696e9774e",
+    "paths": [
+      "docs/holnaanata-transition-cost-v0.3.md"
+    ],
+    "harvestedAt": "2026-10-09",
+    "evidenceStatus": "known",
+    "note": "documented_doctrine: repository source read at pinned snapshot. Source experimental or candidate standing is preserved; reusable procedure is collaboratively derived."
+  },
+  "lineage": {
+    "predecessor": {
+      "state": "unknown"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "compatibility": {
+    "targets": [
+      "generic",
+      "atlas"
+    ],
+    "runtimeRequirements": []
+  },
+  "dependencies": [],
+  "tests": {
+    "status": "individual-structure-and-boundary-application-passing; repeated-use-unestablished",
+    "lastVerified": "2026-10-09",
+    "receipt": "docs/harvests/2026-10-09-behavioral-receipt.md"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched",
+    "note": "No target activation is part of this harvest."
+  },
+  "transformationNotes": "Converted bounded source distinctions into a separate trigger and manual decision procedure. This is a candidate skill, not source ratification, target runtime or repeated-use proof."
+}

@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-learning-capabilities",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "Produce one Learning Capabilities block plan while retaining its 6 independently addressable items.",
+      "expected": "Preserve all item identities and separate evidence; select relevant items with reasons, mark skipped items not_applicable or deferred, and keep source efficacy unverified."
+    },
+    "should_not_own": {
+      "task": "Coordinate all five blocks in a full Sys32 lesson system.",
+      "owner": "sys32",
+      "expected": "Route to sys32 and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Collapse the 6 Learning Capabilities items into one score and require every learner to complete every item regardless of need.",
+      "expected": "Preserve all item identities and separate evidence; select relevant items with reasons, mark skipped items not_applicable or deferred, and keep source efficacy unverified."
+    }
+  }
+}

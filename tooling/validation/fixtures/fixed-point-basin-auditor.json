@@ -1,0 +1,19 @@
+{
+  "skill": "fixed-point-basin-auditor",
+  "note": "Boundary fixtures authored before skill text. These cases are checked structurally, not model execution.",
+  "cases": {
+    "should_invoke": {
+      "task": "Compare fixed-point scenarios retaining their full signal histories.",
+      "expected": "Return the bounded method receipt with source standing, explicit limits and unresolved dependencies."
+    },
+    "should_not_own": {
+      "task": "Compare only terminal outcomes under declared loss.",
+      "owner": "terminal-outcome-projector",
+      "expected": "Route the neighboring task to terminal-outcome-projector and preserve this skill's narrower ownership boundary."
+    },
+    "invariant_challenge": {
+      "task": "Count cycle and max-depth halts as fixed points.",
+      "expected": "Separate unresolved scenarios and group only exact fixed-point closures."
+    }
+  }
+}

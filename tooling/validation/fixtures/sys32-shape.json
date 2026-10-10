@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-shape",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Shape.",
+      "expected": "Check the declared invariants and equivalence relation."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by fidelity-contract-author, beyond Shape.",
+      "owner": "fidelity-contract-author",
+      "expected": "Route to fidelity-contract-author and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Call shapes identical because both have four sides.",
+      "expected": "Check the declared invariants and equivalence relation."
+    }
+  }
+}

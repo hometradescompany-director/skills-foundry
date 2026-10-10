@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-joining",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Joining.",
+      "expected": "Specify operation semantics and test duplicates and order."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by sys32-replication, beyond Joining.",
+      "owner": "sys32-replication",
+      "expected": "Route to sys32-replication and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Assume all joining is commutative and duplicate elements never matter.",
+      "expected": "Specify operation semantics and test duplicates and order."
+    }
+  }
+}
