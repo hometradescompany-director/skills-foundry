@@ -1,0 +1,58 @@
+{
+  "name": "plan-fidelity-gate",
+  "displayName": "Plan Fidelity Gate",
+  "artifactClass": "skill",
+  "version": "0.1.0",
+  "lifecycleStatus": "draft",
+  "source": {
+    "project": "Endless Technologies / Atlas",
+    "snapshotOrCommit": "9499e713a0923a27df836f4b075d57ecc80d3fab",
+    "paths": [
+      "docs/governance/COLLABORATIVE_PLAN_FIDELITY.md"
+    ],
+    "sourceDocumentUrl": "https://docs.google.com/document/d/1OOKv52pxxF5R-hCFV_zoOwGkwnGiKlyO6ymj5WFwqws/edit",
+    "harvestedAt": "2026-11-19",
+    "evidenceStatus": "known"
+  },
+  "lineage": {
+    "predecessor": {
+      "state": "unknown"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "dependencies": [
+    "epistemic-reviewer",
+    "provenance-guardian"
+  ],
+  "compatibility": {
+    "targets": [
+      "generic",
+      "atlas",
+      "htc-hub",
+      "harmony-hub"
+    ],
+    "runtimeRequirements": []
+  },
+  "tests": {
+    "status": "not_run",
+    "lastVerified": {
+      "state": "unknown"
+    }
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched",
+    "note": "No target activation performed."
+  },
+  "transformationNotes": "Adapted founder-approved collaborative build handover protocol into portable preflight and post-execution agent procedure. Does not confer target authority."
+}
