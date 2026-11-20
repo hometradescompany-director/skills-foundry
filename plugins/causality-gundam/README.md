@@ -20,3 +20,9 @@ The skills include target embodiment rules for Atlas on Windows, Lovable, OpenAI
 ## Validate
 
 Run the plugin validator against `plugins/causality-gundam`. Each skill can also be validated independently with the Skill Creator validator.
+
+## Infrastructure consumption (without plugin installation)
+
+The eight authored skills are also reusable as **host-owned infrastructure procedures**, for example at high-risk federation handoffs. The plugin manifest is one packaging option, not an authority layer or mandatory runtime. A host must supply actual evaluators, authentic evidence receipts, permissions, rollback and tests. A successful eight-name checklist is not proof the eight skills ran.
+
+The proposed [Developmental Dignity and Self-Image Patch](../../docs/doctrines/developmental-dignity-self-image-patch-v0.1.md) is an additive review policy, not a modification to these canonical skills. See the [eight-skill boundary audit](../../docs/audits/causality-gundam-developmental-patch-review-v0.1.md) for scope and gaps.
