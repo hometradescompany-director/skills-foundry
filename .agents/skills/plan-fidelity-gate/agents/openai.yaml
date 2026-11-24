@@ -1,0 +1,13 @@
+display_name: Plan Fidelity Gate
+summary: Compares an outgoing build handoff against the jointly approved plan; blocks target, scope and authority drift.
+category: governance
+artifact_class: skill
+when_to_use:
+  - Delegating a collaboratively agreed build to Lovable, Codex or another agent
+  - Editing an existing project after a detailed prototype or research plan
+  - Sending a credit-consuming implementation instruction
+  - Checking whether a completed build matches the approved target
+when_not_to_use:
+  - Small bounded tasks without a collaboratively locked plan
+  - Deciding architectural ownership (use System Architect)
+  - Verifying factual claims alone (use Epistemic Reviewer)
