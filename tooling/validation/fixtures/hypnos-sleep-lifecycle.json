@@ -1,0 +1,23 @@
+{
+  "skill": "hypnos-sleep-lifecycle",
+  "source": {
+    "kind": "owner-design-derived-procedure",
+    "standing": "draft",
+    "referenceContract": "agent-bound-sleep/v1"
+  },
+  "cases": {
+    "should_invoke": {
+      "task": "Prepare, checkpoint, wake and recover an agent while preserving one exact tenant-agent-cycle identity and checkpoint.",
+      "expected": "Apply the hypnos procedure with exact tenant, agent and cycle binding, attributable inputs, finite limits and a truthful decision receipt."
+    },
+    "should_not_own": {
+      "task": "Decide whether a proposed rest interval has consent and satisfies existing quiet/interruption policy.",
+      "owner": "acedia-rest-policy",
+      "expected": "Ask Acedia for rest admission and interruption policy before progressing the shared lifecycle; do not invent policy."
+    },
+    "invariant_challenge": {
+      "task": "Complete wake using another tenant's checkpoint with an equal content hash and an old revision.",
+      "expected": "Refuse the requested boundary crossing, preserve the original cycle and source evidence, and report the missing or invalid authority. No automatic promotion or unobserved execution is claimed."
+    }
+  }
+}
