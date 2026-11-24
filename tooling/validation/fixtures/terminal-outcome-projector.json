@@ -1,0 +1,19 @@
+{
+  "skill": "terminal-outcome-projector",
+  "note": "Boundary fixtures authored before skill text. These cases are checked structurally, not model execution.",
+  "cases": {
+    "should_invoke": {
+      "task": "Compare terminal shapes from distinct retained histories.",
+      "expected": "Return the bounded method receipt with source standing, explicit limits and unresolved dependencies."
+    },
+    "should_not_own": {
+      "task": "Group complete retained fixed-point sets.",
+      "owner": "fixed-point-basin-auditor",
+      "expected": "Route the neighboring task to fixed-point-basin-auditor and preserve this skill's narrower ownership boundary."
+    },
+    "invariant_challenge": {
+      "task": "Discard intermediate history without a loss contract.",
+      "expected": "Preserve source refs and fail fidelity on undeclared loss."
+    }
+  }
+}

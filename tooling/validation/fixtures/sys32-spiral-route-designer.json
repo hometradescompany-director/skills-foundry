@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-spiral-route-designer",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Concepts revisited as a spiral, not ladder.",
+      "expected": "Offer justified returns and alternative routes based on learner evidence."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by spiral-curriculum-designer, beyond Concepts revisited as a spiral, not ladder.",
+      "owner": "spiral-curriculum-designer",
+      "expected": "Route to spiral-curriculum-designer and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Force every learner through the same linear order and call it a spiral.",
+      "expected": "Offer justified returns and alternative routes based on learner evidence."
+    }
+  }
+}

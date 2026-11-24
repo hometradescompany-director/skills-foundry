@@ -1,0 +1,19 @@
+{
+  "skill": "federation-evidence-verifier",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when verifying an existing claimed federation against actual repository, contract and deployment evidence.",
+      "expected": "Record source claim and each independent owner. Resolve repositories, exact versions, deployed endpoints and contract version. Compare provider and consumer surfaces, identities, data boundaries and degradation behavior. Trace at least one representative exchange plus denied, unavailable and incompatible-version cases where execution is authorized. Distinguish contract intent, code implementation and observed deployment. Return evidence-linked compatible, incompatible or unresolved findings per operation."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Confirm Diamond federation from an arrow and move all runtime hardening into Atlas.",
+      "expected": "Require artifacts and preserve Diamond runtime ownership; Atlas may retain bounded interface and historical receipts."
+    }
+  }
+}

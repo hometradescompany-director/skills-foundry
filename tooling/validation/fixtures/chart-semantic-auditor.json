@@ -1,0 +1,19 @@
+{
+  "skill": "chart-semantic-auditor",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when evaluating whether a decorative or incomplete chart supports the quantitative comparisons being claimed.",
+      "expected": "Inventory chart title, axes, units, scale, tick values, series identities and source data. Separate visual geometry from measured values and decorative framing. Record any readable qualitative ordering with its assumptions. Request underlying data before calculating slopes, percentages, gaps or crossings. Check scale truncation, unequal intervals, missing values and uncertainty once data are available. Return supported readings, unsupported inferences and the minimum repair needed."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Report a 200 percent improvement from an unlabeled shark chart.",
+      "expected": "Withhold the numeric claim; request values, baseline, units and series identities."
+    }
+  }
+}

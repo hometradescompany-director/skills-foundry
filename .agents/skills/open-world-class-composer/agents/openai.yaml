@@ -1,0 +1,10 @@
+display_name: Open-World Class Composer
+summary: Authors versioned, customizable classes and composes open-ended world content from independent modules with explicit provenance and boundaries.
+category: design
+artifact_class: skill
+when_to_use:
+  - Creating a reusable class package or defining its customization bounds
+  - Adding, removing, replacing, or recombining independent world content modules
+when_not_to_use:
+  - Designing an avatar's identity and personal presentation (use Open-World Avatar Author)
+  - Choosing architectural placement or deciding whether to create a registry (use System Architect or Registry Designer)

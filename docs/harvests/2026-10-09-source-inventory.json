@@ -1,0 +1,837 @@
+{
+  "date": "2026-10-09",
+  "atlas": {
+    "snapshot": "baf0f76f9b727f2ab95adb6a34ec693d82472ad1",
+    "markdown": [
+      {
+        "path": ".agents/skills/atlas-continuity/SKILL.md",
+        "blobSha": "2b7534beb97ec0973ec4599d907de1047aa6453f"
+      },
+      {
+        "path": ".agents/skills/atlas-episodic-memory/SKILL.md",
+        "blobSha": "4ca109b8274508f4ae6aa9bc233575366808a656"
+      },
+      {
+        "path": ".agents/skills/atlas-heartbeat/SKILL.md",
+        "blobSha": "cb2f6c9a152b29cdc4cfa74180e4a13268e9664f"
+      },
+      {
+        "path": ".agents/skills/atlas-memory-witness/SKILL.md",
+        "blobSha": "9796ee6cadf504005e3aba22ee3cbe2245d1ba25"
+      },
+      {
+        "path": ".agents/skills/atlas-procedural-memory/SKILL.md",
+        "blobSha": "b82ebbda8a23cc1cbdc4b37fab0c406f2695fed8"
+      },
+      {
+        "path": ".agents/skills/atlas-semantic-memory/SKILL.md",
+        "blobSha": "1c97c170dcc88e5cbc56ac11540cc21a1d7711a5"
+      },
+      {
+        "path": ".agents/skills/atlas-working-memory/SKILL.md",
+        "blobSha": "ea46e745f5c9872edd23911d596fd9b1bd997fd8"
+      },
+      {
+        "path": ".agents/skills/semantic-gravity/SKILL.md",
+        "blobSha": "f0c4735121260daf019933e06a02302853d504e4"
+      },
+      {
+        "path": ".agents/skills/system-architect/SKILL.md",
+        "blobSha": "2839d62fccebf14365531cdf3d12818f28501622"
+      },
+      {
+        "path": ".lovable/plan.md",
+        "blobSha": "f77fca1caf19a4e26d60fb0abdf732e1cadc722e"
+      },
+      {
+        "path": ".lovable/plan/atlas-chatgpt-codex-plugin-repo-grounded-readiness-map-2026-08-29.md",
+        "blobSha": "697e1c8872eef3883ef98b675d2cdac5125ab1b7"
+      },
+      {
+        "path": ".lovable/plan/atlas-consolidation-library-boundary-hardening-extraction-re-2026-09-10.md",
+        "blobSha": "bc45e5e786213efdf0d802b0ff12df7774ecf4b9"
+      },
+      {
+        "path": ".lovable/plan/atlas-gateway-the-customs-gate-2026-08-04.md",
+        "blobSha": "6a14a9592461be71574829c1130db6493350484d"
+      },
+      {
+        "path": ".lovable/plan/atlas-homeflow-architecture-restoration-phase-1-inspection-2026-08-07.md",
+        "blobSha": "f68e41263904a279b131c5622c35b77f4ac624c2"
+      },
+      {
+        "path": ".lovable/plan/atlas-steward-inspection-report-and-first-slice-proposal-2026-08-03.md",
+        "blobSha": "1428936a915edf68d310398f3861292e638fb127"
+      },
+      {
+        "path": ".lovable/plan/bigquery-specific-normalization-equivalence-tests-2026-08-05.md",
+        "blobSha": "4400a4d5a2cdaab9b555487c49a89c795f4da4b7"
+      },
+      {
+        "path": ".lovable/plan/canonical-holon-capability-graph-and-reconciliation-ledger-v-2026-09-01.md",
+        "blobSha": "3e56c21a6f2c763c14adcdcd68ea86490168b15f"
+      },
+      {
+        "path": ".lovable/plan/ci-gate-read-only-normalization-suite-2026-08-06.md",
+        "blobSha": "df4fa17b1fbb9616d3cbcbd3f100524e16edbbd4"
+      },
+      {
+        "path": ".lovable/plan/close-the-diamond-reconciliation-then-prepare-for-github-syn-2026-09-10.md",
+        "blobSha": "326d13bbd4d5d6e0cc6eeef39e4ea8aec7b1691b"
+      },
+      {
+        "path": ".lovable/plan/companions-continuity-numbering-culture-loading-and-the-hall-2026-08-05.md",
+        "blobSha": "309ec2bc19dadd69342868ac953a8244ebb64ae7"
+      },
+      {
+        "path": ".lovable/plan/correct-the-google-cloud-connection-pass-2026-09-12.md",
+        "blobSha": "fc991801a63e3e08fd0479c7b3645cdc327ddd92"
+      },
+      {
+        "path": ".lovable/plan/council-v0-phase-2-focused-close-out-2026-09-14.md",
+        "blobSha": "92c9b2a20080314522b0050d1b5c232daac2ff2d"
+      },
+      {
+        "path": ".lovable/plan/expand-the-bigquery-read-only-allowlist-coverage-2026-08-05.md",
+        "blobSha": "56aa651c2c04f6990ae8e8e7ed5ce14e2527bef1"
+      },
+      {
+        "path": ".lovable/plan/final-integration-pass-atlas-entry-map-hub-companions-2026-08-05.md",
+        "blobSha": "420de9717b05813965432e5d594f28798d61f4c3"
+      },
+      {
+        "path": ".lovable/plan/fruit-maturity-then-the-scoring-api-2026-08-06.md",
+        "blobSha": "04b8b62779d561fded40e181e76ac5e023626c00"
+      },
+      {
+        "path": ".lovable/plan/generalise-the-system-architect-skill-for-atlas-2026-08-22.md",
+        "blobSha": "db53b9d6d1f56d287eac3671ab11277202541de2"
+      },
+      {
+        "path": ".lovable/plan/github-custody-re-inspection-new-jarrod-s-github-api-capabil-2026-08-29.md",
+        "blobSha": "fa0f9ae398f8416ce2c5a3c9af93345c783e9a51"
+      },
+      {
+        "path": ".lovable/plan/implementing-the-doctrines-slice-1-incubation-slice-2-heartb-2026-08-05.md",
+        "blobSha": "a092ea482cabc78f44cf2e188b60a1a010b374b2"
+      },
+      {
+        "path": ".lovable/plan/read-only-guard-unicode-and-encoding-equivalence-tests-2026-08-06.md",
+        "blobSha": "eef46918e05e6d2884f3714de3c7e7a3db428b40"
+      },
+      {
+        "path": ".lovable/plan/reconnection-pass-github-frozen-prs-google-cloud-2026-08-22.md",
+        "blobSha": "6357b3eaf56148d2bcedfad1c1231351d9276eb1"
+      },
+      {
+        "path": ".lovable/plan/restore-atlas-git-continuity-without-another-blind-reconcili-2026-09-12.md",
+        "blobSha": "d50dd4a5d2557f5adc1a60eec098c3b1c6092a38"
+      },
+      {
+        "path": ".lovable/plan/restore-quote-acceptance-deliver-the-verification-code-2026-08-05.md",
+        "blobSha": "2f98aea4abfb32503a7247284e4058eef5edb423"
+      },
+      {
+        "path": ".lovable/plan/sql-normalization-tests-for-the-bigquery-read-only-guard-2026-08-05.md",
+        "blobSha": "c69333193e35adb6e0a541ba3aeebf728c667cfa"
+      },
+      {
+        "path": ".lovable/plan/steward-indoctrination-atlas-threshold-ritual-2026-08-04.md",
+        "blobSha": "9e3f828879c6609ca5cb8b5dab4524078a655d44"
+      },
+      {
+        "path": ".lovable/plan/token-calculator-input-fingerprint-on-the-cloud-page-2026-08-30.md",
+        "blobSha": "6d0da706c1e2c8a5792865ded501c55a0220e404"
+      },
+      {
+        "path": ".lovable/plan/universal-auditability-the-spiral-core-2026-08-05.md",
+        "blobSha": "bbd0bb79f248c1e15110f588d2a25621ed0fe8ec"
+      },
+      {
+        "path": ".lovable/rules/components.md",
+        "blobSha": "d9ea0a67a551a56680584ce656519d89989572a9"
+      },
+      {
+        "path": ".lovable/rules/design-tokens.md",
+        "blobSha": "5af674fda8542e7b4cbeb8ca6630fb80bc9500f7"
+      },
+      {
+        "path": ".lovable/rules/library-guidelines.md",
+        "blobSha": "e1c3febbb99cba9701965d6f606db1b37dcbe3b5"
+      },
+      {
+        "path": "LICENSE.md",
+        "blobSha": "a9f0471cbf635fda5ebc8f714801e92b5cbdf250"
+      },
+      {
+        "path": "README.POS.md",
+        "blobSha": "97d9354a7b70a6a38f61e4362ce81ec84c7cf821"
+      },
+      {
+        "path": "README.md",
+        "blobSha": "85160e82d78e41d50a37b6710e5e36e82222ed4b"
+      },
+      {
+        "path": "docs/architecture/2026-10-07-single-runtime-cosmic-entry.md",
+        "blobSha": "970e9eab39f10912f6f8d019d3d8eaf06ecda6f8"
+      },
+      {
+        "path": "docs/architecture/2026-10-07-spiral-reconciliation.md",
+        "blobSha": "d1e7424f2e18c7fdd61c7d07d405ab297f16a686"
+      },
+      {
+        "path": "docs/architecture/bun-sprint-receipt-2026-09-21.md",
+        "blobSha": "bcee2695d9f37b2bc8db625209dbc92dffbbfd27"
+      },
+      {
+        "path": "docs/architecture/bun-verification-spine-2026-09-21.md",
+        "blobSha": "a7a1b23bcae08e640d090fd0e8b5aadd55dd6138"
+      },
+      {
+        "path": "docs/atlas-git-cohesion-audit.md",
+        "blobSha": "f887a07478f892d949cbb4c2bfb5fad1bea14719"
+      },
+      {
+        "path": "docs/cohesion-baseline-dashboard.md",
+        "blobSha": "7b7cce25734373409d8d37522e0cd8e2f4a84450"
+      },
+      {
+        "path": "docs/diamond/HARDENING-RECEIPT-AGENT-1-2026-08-31.md",
+        "blobSha": "791181af955d46f5e14674b8f3a62126cb245530"
+      },
+      {
+        "path": "docs/diamond/HARDENING-RECEIPT-AGENT2.md",
+        "blobSha": "9669f9aa920ffe25377ccb65ba9b83c288b11d8a"
+      },
+      {
+        "path": "docs/diamond/SHIELD-HARDENING-RECEIPT-v1.1.md",
+        "blobSha": "d001581a96c99a46c199b84ca36ccb91d4e66fab"
+      },
+      {
+        "path": "docs/diamond/SHIELD-HARDENING-REQUEST-v1.1.md",
+        "blobSha": "16c6150121c6eccfbcf6224f4a486d14ec600f32"
+      },
+      {
+        "path": "docs/diamond/SHIELD-HARDENING-REQUEST-v1.md",
+        "blobSha": "dc0299d47517bcc5a6197c94149b715979e179fd"
+      },
+      {
+        "path": "docs/evidence/private-evidence-register-2026-09-15.md",
+        "blobSha": "83cb6ee8eacf570d151fea96e0e16db113b89fcb"
+      },
+      {
+        "path": "docs/integration/PHASE-2-CONTINUATION-MANIFEST-2026-08-29.md",
+        "blobSha": "e15d3999ed11e07a37d1789c5fa57c13277a5f45"
+      },
+      {
+        "path": "docs/integration/architecture-federation-pass-2026-08-28.md",
+        "blobSha": "1bda49847fc9f009ebdd376d5ac81cd9a4e18ed2"
+      },
+      {
+        "path": "docs/integration/architecture-security-pass-2026-08-28b.md",
+        "blobSha": "2ef892c9e0741d562a8c1939f1b4daffdde3adc9"
+      },
+      {
+        "path": "docs/integration/atlas-consolidation-2026-09-11.md",
+        "blobSha": "c3ff235d1c2e5f8d361b417fe865c758620276c2"
+      },
+      {
+        "path": "docs/integration/atlas-continuity-activation-matrix-2026-09-15.md",
+        "blobSha": "3a15895bf466c712727e457353c4029caab06946"
+      },
+      {
+        "path": "docs/integration/causality-public-commons-roads-2026-09-18.md",
+        "blobSha": "0879d10b4556126389d158693d1c7eb0a9679398"
+      },
+      {
+        "path": "docs/integration/companions-to-holons-reconciliation-2026-08-29.md",
+        "blobSha": "49c8a9dc9e926128fac72b35d9b6055225d0c51b"
+      },
+      {
+        "path": "docs/integration/core-constellation-repository-ratification-2026-09-19.md",
+        "blobSha": "29b3d777458a067812e3e89cb87723a3681930c1"
+      },
+      {
+        "path": "docs/integration/council-v0-implementation-receipt-2026-09-14.md",
+        "blobSha": "7b7ef073a3fcca57f9bfe679e8957ac73aafd790"
+      },
+      {
+        "path": "docs/integration/deferred-seed-coverage-2026-09-15.md",
+        "blobSha": "705db7ed4368725c4c331c268d8c95b3e7dec4a1"
+      },
+      {
+        "path": "docs/integration/deferred-seed-reconciliation-2026-09-15b.md",
+        "blobSha": "e3a3676852feab4a00db10fae5c1a3759eae9f19"
+      },
+      {
+        "path": "docs/integration/deferred-seed-register-2026-09-08.md",
+        "blobSha": "493014ad7034464a132a055818d8edaef2f7574f"
+      },
+      {
+        "path": "docs/integration/diamond-state-reconciliation-2026-09-10.md",
+        "blobSha": "158fd5c1c4405a2b97da5b9942538532cc57a6f6"
+      },
+      {
+        "path": "docs/integration/event-relational-twin-engine-reconciliation-2026-09-13.md",
+        "blobSha": "fceb6552852a6d2776f8aafb6ce7beb321b1269d"
+      },
+      {
+        "path": "docs/integration/forge-media-handoff-2026-09-08.md",
+        "blobSha": "f379d77fc3d0310b3a314f191d8237e6ba5d5325"
+      },
+      {
+        "path": "docs/integration/github-reconciliation-2026-09-14.md",
+        "blobSha": "219b8ec0f67de970019772ef93373293fcffa7db"
+      },
+      {
+        "path": "docs/integration/google-cloud-promo-incubation-harness-2026-09-15.md",
+        "blobSha": "bfe7bc64c1e2762a117ea3e02938b9ffb4364f4b"
+      },
+      {
+        "path": "docs/integration/holons-verification-report-2026-08-29.md",
+        "blobSha": "3cdf9bd96747d8ac0b824a7cde66eb86c21616d0"
+      },
+      {
+        "path": "docs/integration/homeflow-phase-2-reconciliation-2026-08-28.md",
+        "blobSha": "f4d8f839229bf50b80c4a699f99086632a72046e"
+      },
+      {
+        "path": "docs/integration/kyubi-no-cutscene-capability-manifestation-2026-09-15.md",
+        "blobSha": "87e06a6f136063659552d06566c849281c782d23"
+      },
+      {
+        "path": "docs/integration/live-account-provenance-hand-2026-09-18.md",
+        "blobSha": "32efeeb05585f9815b489ff78939b55509a49175"
+      },
+      {
+        "path": "docs/integration/media-likeness-rights-reconciliation-2026-09-20.md",
+        "blobSha": "d8eeafce31c9b2c8de106f1add0f0cf8a2c4d2b8"
+      },
+      {
+        "path": "docs/integration/media-provider-lifecycle-federation-2026-09-20.md",
+        "blobSha": "12f2b0877a101459828108c4d02961c90c237bb7"
+      },
+      {
+        "path": "docs/integration/metropolis-wire-v1-2026-09-20.md",
+        "blobSha": "ceae22fc2c1a455203a99fefe4b4fcbfede5f916"
+      },
+      {
+        "path": "docs/integration/model-commons-rivendell-2026-09-17.md",
+        "blobSha": "43b1d2fbdad2f906a4774349b768d5dacfac2ef6"
+      },
+      {
+        "path": "docs/integration/p0-customer-identity-reconciliation-2026-09-15.md",
+        "blobSha": "5af0c1b75bbd448e6fdab66e6e4b926619d81a3a"
+      },
+      {
+        "path": "docs/integration/p0-temporal-contract-implementation-brief-2026-09-15.md",
+        "blobSha": "c1cb30c7438b57a5a327ddfe0cea20ff16ef71c5"
+      },
+      {
+        "path": "docs/integration/p1-interaction-capture-2026-09-15.md",
+        "blobSha": "9c604c1665b5d02664b305fdffb7d422507fac39"
+      },
+      {
+        "path": "docs/integration/p2-atlas-face-holonaki-holography-2026-09-15.md",
+        "blobSha": "8bfe2cf8b84151bee0371f3b4021713a5a73a41d"
+      },
+      {
+        "path": "docs/integration/p2-capability-implementation-bindings-2026-09-15.md",
+        "blobSha": "d9748d48256d7d089d52f7b1ed736ed12e7c8102"
+      },
+      {
+        "path": "docs/integration/p2-witnessed-transition-envelope-2026-09-15.md",
+        "blobSha": "13f4f6998c49f40ae5a2be948cc144d361d5a094"
+      },
+      {
+        "path": "docs/integration/protocol-integration-dyad-research-2026-09-13.md",
+        "blobSha": "512da662727bd88d937300b0dccc416d30f78e16"
+      },
+      {
+        "path": "docs/integration/reconciliation-part-four-a-bounded-identity-2026-09-05.md",
+        "blobSha": "26576c30605488a3364f75d94eaebdd672d608bd"
+      },
+      {
+        "path": "docs/integration/reconciliation-part-four-b-ratification-2026-09-08.md",
+        "blobSha": "db53b9b54c8164ef97ecd0a75d06b6d5e5b1f578"
+      },
+      {
+        "path": "docs/integration/reconciliation-part-three-rehearsal-2026-09-03.md",
+        "blobSha": "bc173400b4fbf5feff92ca1f0a90fc32c0d283a2"
+      },
+      {
+        "path": "docs/integration/registry-mirror-dry-run-2026-09-09.md",
+        "blobSha": "dac35b5d286bf701b6b2181d8160948215401855"
+      },
+      {
+        "path": "docs/integration/saint-nick-holons-wisdom-2026-08-28.md",
+        "blobSha": "702ec4144d0796fa87853f28b9854ef8894dca4a"
+      },
+      {
+        "path": "docs/integration/secure-display-adapter-2026-09-15.md",
+        "blobSha": "2957ee70209d40a61b8687a2cf038580be6a04b0"
+      },
+      {
+        "path": "docs/integration/semantic-relationship-epistemics-2026-09-20.md",
+        "blobSha": "30d9b5e212d7a3801383d710d2aeb5bd998a5219"
+      },
+      {
+        "path": "docs/integration/swarm-home-hub-topology-provenance-2026-09-20.md",
+        "blobSha": "d06bd81945a18ed0a69d1bb40b189068ee825c66"
+      },
+      {
+        "path": "docs/integration/testbrush-zero-write-reconciliation-2026-09-15.md",
+        "blobSha": "42b7eaa7a792bb3b1f00748575034d3e9ed070ab"
+      },
+      {
+        "path": "docs/integration/trade-hubs-multitenancy-fixture-ingestion-2026-09-15.md",
+        "blobSha": "1f90585284058f0256fce0cba218a99e0a8e1e5a"
+      },
+      {
+        "path": "docs/integration/typescript-library-software-hub-2026-08-29.md",
+        "blobSha": "3a19f6c4bbede53dac22a22237e4429ae89d9251"
+      },
+      {
+        "path": "docs/integration/webhook-registry-operations-2026-08-29.md",
+        "blobSha": "b22001015fa2037544e7b3bc2565c87593a71d89"
+      },
+      {
+        "path": "docs/integration/world-weaver-federation-declaration-2026-09-14.md",
+        "blobSha": "acc3e4d49e3f11720a8c9d912f34b92b15dd8e43"
+      },
+      {
+        "path": "docs/legal/AI-COLLABORATION-RIDER.md",
+        "blobSha": "23a3366f90e15548787f1bf364311b6d3730479d"
+      },
+      {
+        "path": "docs/legal/ARCHITECTURAL-DEVELOPMENTS-NOTICE-2026-10-05.md",
+        "blobSha": "21a4f00308e0733984bd4254b82b3525f608093f"
+      },
+      {
+        "path": "docs/seed/atlas-holons-occupational-identity-registry-seed-v0.1-2026-08-29.md",
+        "blobSha": "60bf9815571af4c808c6a2efcec826b7323bec75"
+      },
+      {
+        "path": "docs/superpowers/plans/2026-08-17-cohesion-provenance-baseline.md",
+        "blobSha": "b10c3e341ae3199955cf3bcd4c1020e36a715d52"
+      },
+      {
+        "path": "docs/superpowers/plans/2026-08-18-stewarded-contribution-rights-boundary.md",
+        "blobSha": "e412757d49a6a74dec5e73a5f70ed8aac3806b38"
+      },
+      {
+        "path": "docs/superpowers/specs/2026-08-17-cohesion-provenance-baseline-design.md",
+        "blobSha": "3bf56e586b9a28e5a0f83510828e95b58fed25ef"
+      },
+      {
+        "path": "docs/superpowers/specs/2026-08-18-stewarded-contribution-rights-boundary-design.md",
+        "blobSha": "f74f29941325b6e5fe9bf90abf4191db795ad616"
+      },
+      {
+        "path": "mem/changes/ATLAS-BUILD-COST-SNAPSHOT-2026-08-30.md",
+        "blobSha": "229a7fd10eb9586552bac00c3653d5206539c475"
+      },
+      {
+        "path": "mem/changes/BASELINE-2026-08-17.md",
+        "blobSha": "14f67ddb70c1bfe36cb8eacc424f0283471e118d"
+      },
+      {
+        "path": "mem/changes/CHECKPOINT-2026-08-26-PRE-EXPEDITION-CONTROL.md",
+        "blobSha": "07aa82d303e91fb40e2a569724111e46e7480448"
+      },
+      {
+        "path": "mem/changes/DOCTRINE-CONVERGENCE-2026-09-22.md",
+        "blobSha": "3b7c5d03656c5ba6cee8061de29f7a29203a866c"
+      },
+      {
+        "path": "mem/changes/ECONOMIC-GRADIENT-GOVERNANCE-2026-09-22.md",
+        "blobSha": "c11d9b72bf25d1e08dd117e74c4335a6d2cbbc7b"
+      },
+      {
+        "path": "mem/changes/FOUNDER-SURVIVAL-OVERRIDE-PROPOSAL-2026-09-18.md",
+        "blobSha": "06f428586cdaed57bd0f49579b10308f5ba4d24b"
+      },
+      {
+        "path": "mem/changes/FUNNY-PAGES-BILLION-DOLLAR-AUTOBIOGRAPHY-2026-09-22.md",
+        "blobSha": "03b1cfca427d67b9c4afc35f8ff480bfde22b42e"
+      },
+      {
+        "path": "mem/changes/OBSERVER-BOUNDARY-2026-08-26.md",
+        "blobSha": "d86a63f47cb5cb0dc936e61dd29946774437cd06"
+      },
+      {
+        "path": "mem/changes/POST-PR5-GOOGLE-CLOUD-SEED-INCUBATION-2026-08-18.md",
+        "blobSha": "b234fb43e0f1a78ba59d082fd8fe61e6d8a71c6f"
+      },
+      {
+        "path": "mem/changes/PR6-POST-BASELINE-HARDENING-2026-08-18.md",
+        "blobSha": "cd12f85eaa4814fd19cb7b0f90cfe58feb25c4bf"
+      },
+      {
+        "path": "mem/doctrine/a1-a1-perspective-lock.md",
+        "blobSha": "275f103aef40934ab38f32b5f70b68b901c875ec"
+      },
+      {
+        "path": "mem/doctrine/arc-2-incubation.md",
+        "blobSha": "bb0545428b2c195842c6dabdb8bf828d33c57b67"
+      },
+      {
+        "path": "mem/doctrine/compilation-release-1.md",
+        "blobSha": "9db866a6324755abc391e8e8788b6ad5ba6db3e7"
+      },
+      {
+        "path": "mem/doctrine/constitutional-restraint.md",
+        "blobSha": "afcf736a33d64f48d8898fb7a7e7de8913659a1b"
+      },
+      {
+        "path": "mem/doctrine/conversation-as-graph-incubation.md",
+        "blobSha": "0c205b7764fe52d975869913443e4829f549fc4d"
+      },
+      {
+        "path": "mem/doctrine/correlation-discipline.md",
+        "blobSha": "c6bb756e89d692273f951d1dc6886121590ca6d3"
+      },
+      {
+        "path": "mem/doctrine/ecology-stewardship-hub.md",
+        "blobSha": "739a211e3690a5e80ba2cbe2b039691b20f247ae"
+      },
+      {
+        "path": "mem/doctrine/economic-gradient-stewardship.md",
+        "blobSha": "c359ea41c5e9865338f9b8448f92c402a265a474"
+      },
+      {
+        "path": "mem/doctrine/epistemic-middleware.md",
+        "blobSha": "352cbd8b962790e78d5533d89b8af55a8fb5b03e"
+      },
+      {
+        "path": "mem/doctrine/epistemic-stewardship-incubation.md",
+        "blobSha": "792a1de8d61c11c6ee3d70bd1f5ef2f4b6adafd2"
+      },
+      {
+        "path": "mem/doctrine/four-layers.md",
+        "blobSha": "d55d337bc5bbdfbd7b3d334b078085ac3c1bd562"
+      },
+      {
+        "path": "mem/doctrine/fractal-sovereignty.md",
+        "blobSha": "cfd79112a313619e3a02269d48614f9fe179225c"
+      },
+      {
+        "path": "mem/doctrine/heartbeat-v4.md",
+        "blobSha": "8aa6329cbced9445a0ec5609e9a8bc812505f98b"
+      },
+      {
+        "path": "mem/doctrine/hub-genesis.md",
+        "blobSha": "8a6d1313bc2702fe5df34f910e3e552104b411ad"
+      },
+      {
+        "path": "mem/doctrine/identity-coherence-budget.md",
+        "blobSha": "c0bb92f616a564f47b766069465150ab037cb135"
+      },
+      {
+        "path": "mem/doctrine/identity-parentage-stewardship-ownership.md",
+        "blobSha": "48dba49fe671ad4872e9593fbf2b9733ec768e43"
+      },
+      {
+        "path": "mem/doctrine/intent-bound-authority.md",
+        "blobSha": "585069f15271d6e11cf2b91e88cc0441fe744617"
+      },
+      {
+        "path": "mem/doctrine/open-contradictions.md",
+        "blobSha": "c1c19be984a977ec606bf0f9b3b7d074e4ec02fb"
+      },
+      {
+        "path": "mem/doctrine/preserve-the-path.md",
+        "blobSha": "aed6a8de9e4b69426fdd247858e2625cc0016c59"
+      },
+      {
+        "path": "mem/doctrine/protocol-debt.md",
+        "blobSha": "a9162feb40eddb2c0d900434d44a163827f7951e"
+      },
+      {
+        "path": "mem/doctrine/protocol-integration-dyad-incubation.md",
+        "blobSha": "041d7e51975f7a731661a46c510d93eaae95bebe"
+      },
+      {
+        "path": "mem/doctrine/recursive-auditability.md",
+        "blobSha": "5f932054f74be7ea35c19bbae0bbde672d63c8f5"
+      },
+      {
+        "path": "mem/doctrine/rediscovery-review-4.md",
+        "blobSha": "ced07509db8b0a688a82b3dec9ce371d58cef129"
+      },
+      {
+        "path": "mem/doctrine/regeneration-review-2.md",
+        "blobSha": "530fad22c7a0d434c8c75d80bc5c36aba3a8483f"
+      },
+      {
+        "path": "mem/doctrine/regulatory-transformation-representation.md",
+        "blobSha": "acf8ffce0423335fcb862fe71a6fec418339714e"
+      },
+      {
+        "path": "mem/doctrine/saint-nick-protocol.md",
+        "blobSha": "ba3e9d6824589b6e2241318a69869dc4b24eea7a"
+      },
+      {
+        "path": "mem/doctrine/salience-incubation.md",
+        "blobSha": "63a43049e5708619f5ff86082abb2021c8e816d2"
+      },
+      {
+        "path": "mem/doctrine/self-provenance-line-incubation.md",
+        "blobSha": "f04160953b8dca310490bf8bb178a1d5aadf366e"
+      },
+      {
+        "path": "mem/doctrine/semantic-compression-incubation.md",
+        "blobSha": "526d997949b297b33c74b600a88a4e41f679d3ee"
+      },
+      {
+        "path": "mem/doctrine/stage-one-close.md",
+        "blobSha": "0747aae4b9f1890ef4881320442079be2db6cfbf"
+      },
+      {
+        "path": "mem/doctrine/stage-two-open.md",
+        "blobSha": "21415308b15b36dafdd95b453f2bb5a9dc3d99e2"
+      },
+      {
+        "path": "mem/doctrine/stewarded-contribution.md",
+        "blobSha": "deffe403ecb29cddb3c060fbd5d313cfd21215e0"
+      },
+      {
+        "path": "mem/doctrine/web-human-agency-closure.md",
+        "blobSha": "9875a9c21daf22db880f900a8db44c94adf0216c"
+      },
+      {
+        "path": "mem/features/alice-landing-platform-seed.md",
+        "blobSha": "f04bd47ae85b055fce4b655806ee8ed9b7012a04"
+      },
+      {
+        "path": "mem/features/atlas-homeflow-integration.md",
+        "blobSha": "8d4ce859d131d7539dee7433065203d278323dd0"
+      },
+      {
+        "path": "mem/features/atlas-knowledge-contract.md",
+        "blobSha": "32e106d32a235624ae7d00098ff390c50bdfd114"
+      },
+      {
+        "path": "mem/features/deferred-atlas-scope.md",
+        "blobSha": "e005d3c427ff3e491413a585a769b12224315d9c"
+      },
+      {
+        "path": "mem/features/deferred-wearable-hud.md",
+        "blobSha": "2f53fde42e25a9faf57b1533d2ff76008679f4fa"
+      },
+      {
+        "path": "mem/features/diamond-identity-split.md",
+        "blobSha": "1927ab49e88d9f3ef02b3d704594e18f3b5cc709"
+      },
+      {
+        "path": "mem/features/diamond-security-seed.md",
+        "blobSha": "b37979355c941644001d35d0083c7566646302f2"
+      },
+      {
+        "path": "mem/features/mythic-senate.md",
+        "blobSha": "d84f4ecfacaae0be21544db4e58da372bdca70ea"
+      },
+      {
+        "path": "mem/features/skill-garden.md",
+        "blobSha": "1ee1b3a537a5f9682d145c83cfa17b4f7a0d3208"
+      },
+      {
+        "path": "mem/funny-pages/issues/2026-09-20-24-hour-special.md",
+        "blobSha": "0ae78c1185b2c86958892e8831df78ba40c5a858"
+      },
+      {
+        "path": "mem/funny-pages/issues/2026-09-20-provenance-own-goal-special.md",
+        "blobSha": "27759c2942fa850bfbda426062ddb479ea96dbf1"
+      },
+      {
+        "path": "mem/funny-pages/issues/2026-09-22-billion-dollar-autobiography-problem.md",
+        "blobSha": "38ff66bea56d61c9ad4fb25253d6d81cb2f2177d"
+      },
+      {
+        "path": "mem/funny-pages/newsroom-topology.md",
+        "blobSha": "ded6a161540c22a926c068a52c2163e8ade05b88"
+      },
+      {
+        "path": "mem/funny-pages/redundancy-tally.md",
+        "blobSha": "019eb6d8c0fa7fb4ccd258a1c45dbb4eb56b24a6"
+      },
+      {
+        "path": "mem/index.md",
+        "blobSha": "39ce873c29bc914ad58d00132fa9f07d0e183740"
+      },
+      {
+        "path": "mem/protocols/developmental-provenance.md",
+        "blobSha": "bc62ba0fdad918e2c5e1059e31d40063ebfda263"
+      },
+      {
+        "path": "mem/protocols/incubation.md",
+        "blobSha": "725227d625020bf8b0f8a57941dcae307ad9a920"
+      },
+      {
+        "path": "mem/protocols/provenance-entry-template.md",
+        "blobSha": "663917420b394bc8eed03cb2413f2e511204b9cb"
+      },
+      {
+        "path": "plugins/atlas/OPENAI-REGISTRATION.md",
+        "blobSha": "bd600d7dee3066fbe99336daf363b2869fcbe485"
+      },
+      {
+        "path": "plugins/atlas/README.md",
+        "blobSha": "622c03bb715a230bc6431d3c5a649509a3a83ba7"
+      },
+      {
+        "path": "plugins/atlas/skills/atlas-continuity/SKILL.md",
+        "blobSha": "646f3c6587a800b23736fba2222b482f0f70430a"
+      },
+      {
+        "path": "plugins/atlas/skills/atlas-continuity/references/continuity-packet.md",
+        "blobSha": "6e3c62eb355c02e487ebb4f0e752af94bfd1c8ed"
+      },
+      {
+        "path": "plugins/atlas/skills/atlas-continuity/references/retrieval-protocol.md",
+        "blobSha": "359423f92ed0a069ea6ff89df71b237f919ad62e"
+      },
+      {
+        "path": "plugins/atlas/skills/atlas-continuity/references/system-architect-gate.md",
+        "blobSha": "8a7922597761e381f6a25aa06e9155f3b8444e6b"
+      },
+      {
+        "path": "roadmap.md",
+        "blobSha": "545a65ae935e888019e942397a4239672a66c4e2"
+      },
+      {
+        "path": "src/atlas/COMPARISON.md",
+        "blobSha": "666db8728755c728b4aa3ca7ac43d73618201ccd"
+      },
+      {
+        "path": "src/cropzero/README.md",
+        "blobSha": "c55029aa069f71beaa9d5ecdd81f761c4fba457f"
+      },
+      {
+        "path": "src/modules/ARCHITECTURE.md",
+        "blobSha": "8002c9c17d4cd67215a0af2e060d000401d7bcf6"
+      },
+      {
+        "path": "src/modules/cloud/providers/READ-ONLY-GUARD.md",
+        "blobSha": "35b46e83ddf67c4688417556d8d6a072105f17e5"
+      },
+      {
+        "path": "src/modules/consoles/DOCTRINE.md",
+        "blobSha": "bd38b927fe54126063fd91ffc96447ed860ece74"
+      },
+      {
+        "path": "src/modules/constitution/DOCTRINE.md",
+        "blobSha": "2ee8f6c708992d4ca28e31e0b789b0a8d19e2656"
+      },
+      {
+        "path": "src/modules/devices/SUBSCRIBING.md",
+        "blobSha": "f02e983179c07a565a484c9dcc5eac0beeb8e3ba"
+      },
+      {
+        "path": "src/modules/diamond/DOCTRINE.md",
+        "blobSha": "58cff1a923cf90de76b28b5f6ad68a28b5a4832a"
+      },
+      {
+        "path": "src/modules/epistemic-middleware/DOCTRINE.md",
+        "blobSha": "aa5b306de5e550a6a1aa571ddf58357c7160b1ff"
+      },
+      {
+        "path": "src/modules/eyes/DOCTRINE.md",
+        "blobSha": "9eac51d025e668f0c759952455cd9bb848264f12"
+      },
+      {
+        "path": "src/modules/eyes/provenance-template.md",
+        "blobSha": "90bfdaa4b72ecc5779531c1333a4ccba37a0fb50"
+      },
+      {
+        "path": "src/modules/gateway/DOCTRINE.md",
+        "blobSha": "0cb63eeebcdeb75d265fefa7c84d0c4e5e2b09be"
+      },
+      {
+        "path": "src/modules/holonarchy/DOCTRINE.md",
+        "blobSha": "5a218d4870a7d88d002646c547f5002f7ca6c897"
+      },
+      {
+        "path": "src/modules/identity-coherence/DOCTRINE.md",
+        "blobSha": "c1f68e2417e84148ebd79b1653af724c0aa793cb"
+      },
+      {
+        "path": "src/modules/incubation/DOCTRINE.md",
+        "blobSha": "10137cdb473ae7b18dc2775a7e2215a30ec378cb"
+      },
+      {
+        "path": "src/modules/knowledge/DOCTRINE.md",
+        "blobSha": "a11fe87e106de68594c1d286c9a86a8b78a904de"
+      },
+      {
+        "path": "src/modules/knowledge/LEDGER.md",
+        "blobSha": "4c14be237dfe492b70ada3f117586a49af2c92bd"
+      },
+      {
+        "path": "src/modules/permissions/DOCTRINE.md",
+        "blobSha": "c592f7920c2d70753151d504788f46e7bd293d4b"
+      },
+      {
+        "path": "src/modules/registry/DOCTRINE.md",
+        "blobSha": "f93f8e1669e3256ad57b22a3703c084c461b39f2"
+      },
+      {
+        "path": "src/modules/registry/KERNEL.md",
+        "blobSha": "d8d3b8a8f05e3332f9e51ac39d653d30b4a273d7"
+      },
+      {
+        "path": "src/modules/relationships/DOCTRINE.md",
+        "blobSha": "701c004029d816bd73dcdd464cb7a9734dd627a1"
+      },
+      {
+        "path": "src/modules/research-access/DOCTRINE.md",
+        "blobSha": "e1baf0670d23959ee23674b1d6bd5397ac8f7d05"
+      },
+      {
+        "path": "src/modules/saint-nick/DOCTRINE.md",
+        "blobSha": "71a8a1a1570be8afd647cce607ef0829a491d11d"
+      },
+      {
+        "path": "src/modules/steward-induction/DOCTRINE.md",
+        "blobSha": "87c6618ed0ea99a266b22965011a7ebf64322f54"
+      },
+      {
+        "path": "src/modules/steward-research/DOCTRINE.md",
+        "blobSha": "f30b72bdb825871c418e243c3581bcb615be8c5e"
+      },
+      {
+        "path": "src/modules/steward/AUDIT.md",
+        "blobSha": "5aee30e9a2f5e103bf10a52e5a4791550d959429"
+      },
+      {
+        "path": "src/witness/README.md",
+        "blobSha": "41f038ec45b50783fa42ce005287cdeb334f0939"
+      }
+    ]
+  },
+  "foundry": {
+    "snapshot": "06988a9928d4947ca4e61bfe8b53445696e9774e"
+  },
+  "newSkillNames": [
+    "worm",
+    "transitionability-auditor",
+    "transition-budget-assessor",
+    "path-dependence-auditor",
+    "reversibility-planner",
+    "coupled-field-reviewer",
+    "bounded-cascade-tracer",
+    "fixed-point-basin-auditor",
+    "terminal-outcome-projector",
+    "fidelity-contract-author",
+    "capability-stack-assembler",
+    "capability-stack-resilience-reviewer",
+    "conflict-ledger-curator",
+    "causal-hypothesis-designer",
+    "transition-observability-reviewer",
+    "protocol-crystallizer",
+    "ecology-intervention-reviewer",
+    "correlation-interpreter",
+    "topology-motion-planner"
+  ],
+  "scope": "Atlas Markdown inventory indexed. Only cited source documents supply the new procedures; no full semantic-review claim."
+}

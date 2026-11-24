@@ -44,7 +44,7 @@ The Foundry never becomes the source of truth for a system it harvested from, an
 
 | Directory | Holds | Authored or generated |
 | --- | --- | --- |
-| `.agents/skills/` | The 12 canonical skills — `SKILL.md`, `agents/openai.yaml`, optional references/scripts | Authored |
+| `.agents/skills/` | The 13 canonical skills — `SKILL.md`, `agents/openai.yaml`, optional references/scripts | Authored |
 | `catalog/` | One JSON sidecar per artifact: provenance, lineage, compatibility, tests, release | Authored |
 | `tooling/` | `doctrine-linter`, `skill-exporter`, `validation` | Authored |
 | `plugins/` | Deliberately empty — see `plugins/README.md` | Authored |
@@ -58,7 +58,17 @@ Catalog metadata lives in sidecars, never in skill frontmatter — frontmatter c
 
 ## The skills
 
-`system-architect` · `registry-designer` · `federation-contract-author` · `event-spine-designer` · `migration-author` · `provenance-guardian` · `witness-integrator` · `epistemic-reviewer` · `module-scaffolder` · `security-reviewer` · `knowledge-capture` · `skill-harvester`
+`system-architect` · `registry-designer` · `federation-contract-author` · `event-spine-designer` · `migration-author` · `provenance-guardian` · `witness-integrator` · `epistemic-reviewer` · `module-scaffolder` · `security-reviewer` · `knowledge-capture` · `skill-harvester` · `corpus-extractor`
+
+## Xīuzhēntú extraction seed
+
+The extraction procedure is `.agents/skills/corpus-extractor/`. Its
+`CorpusEvidencePacket/v1` seed lives at
+`research/xiu-zhen-tu/evidence-packet.v1.json`. This seed transcribes issue #78's
+reported targets only: the PDF was not found in this checkout, and no page-level
+claim is source-verified. See the
+[implementation receipt](research/xiu-zhen-tu/IMPLEMENTATION-RECEIPT.md) before
+using or redistributing source-derived material.
 
 Three earlier candidates were merged rather than shipped separately: spine-layer-router into `system-architect`, entity-normalizer into `registry-designer`, route-surface-builder into `module-scaffolder`.
 
@@ -82,4 +92,16 @@ Missing information is typed, never blank or invented: `unknown`, `not_searched`
 
 ## Repository status
 
-Repo-ready, not yet connected to GitHub. That step is deliberately left to the owner; see `roadmap.md`.
+The GitHub repository exists and receives connector-authored changes. The Lovable project is not configured for automatic GitHub sync; repository existence does not establish synchronisation. Treat reconciliation between these two histories as an explicit, attributed operation; see `roadmap.md`.
+
+## Architectural provenance
+
+The repository carries a dated public architectural provenance and rights-reservation notice covering the Holonata / Codex and Hub directions: [Architectural Developments Notice](docs/provenance/ARCHITECTURAL-DEVELOPMENTS-NOTICE-2026-10-05.md).
+
+## Engineering doctrine
+
+For the shared **POS Systems / “Welcome to the Shit Show”** engineering posture and its application in this repository, see [README.POS.md](README.POS.md).
+
+## Developmental doctrine and Gundam infrastructure
+
+The [Developmental Dignity and Self-Image Patch v0.1](docs/doctrines/developmental-dignity-self-image-patch-v0.1.md) is an additive review proposal, not a canonical root seed or a released skill. The existing [Causality Gundam suite](plugins/causality-gundam/README.md) contains eight bounded skills. They may also be orchestrated as infrastructure checkpoints by consuming hosts; plugin packaging is **optional**, and the host retains activation, evidence validation and permission authority. The plugin directory is therefore not empty; any older directory summary saying so is historical.

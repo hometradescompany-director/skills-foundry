@@ -1,0 +1,5 @@
+display_name: Correlation Interpreter
+summary: Separate observational correlation from trace grouping before interpreting evidence.
+category: procedure
+artifact_class: skill
+

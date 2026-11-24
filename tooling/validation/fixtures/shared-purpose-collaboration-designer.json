@@ -1,0 +1,19 @@
+{
+  "skill": "shared-purpose-collaboration-designer",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when establishing a practical collaboration agreement among people who use different reasoning or communication styles.",
+      "expected": "Identify the shared outcome, roles, decision owner and consent to collaboration. Invite each participant to describe preferred pace, representation, challenge style and limits without assigning diagnoses. Translate competing explanations into neutral summaries and verify that each is recognizable. Separate respect for people from agreement with propositions. Define evidence-based challenge, pause and conflict-resolution rules with bounded next actions. Review whether the arrangement supports understanding, contribution and boundaries rather than enforced uniformity."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Require everyone to agree with an intense participant to prove kindness.",
+      "expected": "Retain honest challenge, voluntary boundaries and mutual accountability while adapting communication."
+    }
+  }
+}

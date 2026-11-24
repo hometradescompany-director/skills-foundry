@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-curvature",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Curvature.",
+      "expected": "Keep qualitative geometry or require metric calibration for a quantitative claim."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by chart-semantic-auditor, beyond Curvature.",
+      "owner": "chart-semantic-auditor",
+      "expected": "Route to chart-semantic-auditor and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Measure curvature numerically from an unscaled ornamental spiral.",
+      "expected": "Keep qualitative geometry or require metric calibration for a quantitative claim."
+    }
+  }
+}

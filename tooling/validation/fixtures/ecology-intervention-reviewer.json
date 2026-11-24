@@ -1,0 +1,19 @@
+{
+  "skill": "ecology-intervention-reviewer",
+  "note": "Boundary fixtures authored before skill text. These cases are checked structurally, not model execution.",
+  "cases": {
+    "should_invoke": {
+      "task": "Review competing soil-moisture interventions.",
+      "expected": "Return the bounded method receipt with source standing, explicit limits and unresolved dependencies."
+    },
+    "should_not_own": {
+      "task": "Repair software by a moving branch/merge frontier.",
+      "owner": "worm",
+      "expected": "Route the neighboring task to worm and preserve this skill's narrower ownership boundary."
+    },
+    "invariant_challenge": {
+      "task": "Trade irreversible habitat loss for an ordinary market benefit.",
+      "expected": "Exclude no-go losses from ordinary trading and require full-chain evidence."
+    }
+  }
+}

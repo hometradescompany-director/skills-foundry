@@ -2,7 +2,17 @@
 // Runs every Foundry check and actually executes the tooling against fixtures.
 //   node tooling/validation/run-all.mjs
 
-import { readFileSync, existsSync, rmSync, mkdtempSync, cpSync, readdirSync, statSync } from 'node:fs';
+import {
+  readFileSync,
+  existsSync,
+  rmSync,
+  mkdtempSync,
+  cpSync,
+  readdirSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { join, relative } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
@@ -10,6 +20,7 @@ import { validateAll } from './validate-structure.mjs';
 import { lint, walk } from '../doctrine-linter/index.mjs';
 import { exportSkill, hashFiles, validateSkill } from '../skill-exporter/index.mjs';
 import { checkMigration } from '../../.agents/skills/migration-author/scripts/check-migration.mjs';
+import { compareVariantAssertions, corpusPacketFindings } from './corpus-extraction.mjs';
 
 const results = [];
 const check = (name, fn) => {
@@ -39,6 +50,94 @@ check('structure: all skills valid', () => {
   const r = validateAll('.');
   assert(r.ok, `\n    ${r.problems.join('\n    ')}`);
   return `${r.count} skills`;
+});
+
+check('Convergence Forge: synthetic stack ancestry and duplicate candidate', () => {
+  const fixture = JSON.parse(readFileSync('tooling/validation/fixtures/convergence-forge.json', 'utf8'));
+  const tmp = mkdtempSync(join(tmpdir(), 'convergence-forge-'));
+  const git = (...args) =>
+    execFileSync('git', args, { cwd: tmp, encoding: 'utf8' }).trim();
+  const commit = (message) => {
+    git('add', '-A');
+    git('commit', '--quiet', '-m', message);
+    return git('rev-parse', 'HEAD');
+  };
+  const patchId = (sha) => {
+    const patch = git('show', '--format=', '--binary', sha);
+    return execFileSync(
+      'git',
+      ['patch-id', '--stable'],
+      { cwd: tmp, encoding: 'utf8', input: patch },
+    )
+      .trim()
+      .split(/\s+/)[0];
+  };
+
+  try {
+    git('init', '--quiet', '-b', 'main');
+    git('config', 'user.name', 'Convergence Forge fixture');
+    git('config', 'user.email', 'fixture@example.invalid');
+    writeFileSync(join(tmp, 'base.txt'), 'base\n');
+    commit('base');
+
+    git('switch', '--quiet', '-c', 'pr-1');
+    writeFileSync(join(tmp, 'one.txt'), 'first contribution\n');
+    const pr1 = commit('pr 1');
+    git('switch', '--quiet', '-c', 'pr-2');
+    writeFileSync(join(tmp, 'two.txt'), 'second contribution\n');
+    const pr2 = commit('pr 2');
+
+    git('switch', '--quiet', 'main');
+    git('merge', '--quiet', '--ff-only', 'pr-1');
+    git('switch', '--quiet', '-c', 'alternate');
+    writeFileSync(join(tmp, 'two.txt'), 'second contribution\n');
+    const alternate = commit('alternate equivalent');
+
+    const refsBefore = git('for-each-ref', '--format=%(refname)=%(objectname)', 'refs/heads');
+    const mergeBase = git('merge-base', 'main', 'pr-2');
+    const uniqueAfterPredecessor = git('rev-list', '--reverse', 'main..pr-2')
+      .split('\n')
+      .filter(Boolean);
+    const pr2Patch = patchId(pr2);
+    const alternatePatch = patchId(alternate);
+    const refsAfter = git('for-each-ref', '--format=%(refname)=%(objectname)', 'refs/heads');
+
+    assert(
+      fixture.syntheticRepositoryAssertions.mergeBase === 'pr1',
+      'fixture does not describe the expected merge-base relationship',
+    );
+    assert(mergeBase === pr1, `expected pr-1 as merge base, got ${mergeBase}`);
+    assert(
+      uniqueAfterPredecessor.length ===
+        fixture.syntheticRepositoryAssertions.commitsUniqueToPr2AfterPr1IsOnMain,
+      'unexpected unique commit count after the integrated predecessor',
+    );
+    assert(pr2 !== alternate, 'alternate should have a distinct commit hash');
+    assert(
+      fixture.syntheticRepositoryAssertions.alternateCommitHashDiffers === true,
+      'fixture does not require distinct commit hashes',
+    );
+    assert(pr2Patch === alternatePatch, 'synthetic alternate patch is not equivalent to pr-2');
+    assert(
+      fixture.syntheticRepositoryAssertions.alternatePatchIdMatchesPr2 === true,
+      'fixture does not require the equivalent-patch case',
+    );
+    assert(refsBefore === refsAfter, 'read-only graph inspection changed synthetic repository refs');
+    assert(
+      fixture.syntheticRepositoryAssertions.readOnlyInspectionLeavesRefsUnchanged === true,
+      'fixture does not require ref preservation',
+    );
+    assert(fixture.cases.should_not_own.owner, 'single-branch conflict fixture must name its owning workflow');
+    assert(
+      fixture.cases.invariant_challenge.checks.combined_exact_state === 'missing' &&
+        /unverified/i.test(fixture.cases.invariant_challenge.expected) &&
+        /do not mutate/i.test(fixture.cases.invariant_challenge.expected),
+      'stale green checks must not imply combined readiness or authorize mutation',
+    );
+    return 'integrated predecessor, one unique dependent commit, equivalent patch candidate, refs unchanged';
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
 });
 
 // 2. Doctrine linter on the failing fixture.
@@ -143,6 +242,83 @@ check('exporter: hashFiles is stable', () => {
   const v = validateSkill('epistemic-reviewer', '.');
   assert(hashFiles(v.dir, v.files) === hashFiles(v.dir, [...v.files].reverse()), 'hash depends on input order');
   return 'order-independent';
+});
+
+// 12. Corpus packet: validates source links, graph projections, and typed gaps.
+const corpusPacket = JSON.parse(readFileSync('research/xiu-zhen-tu/evidence-packet.v1.json', 'utf8'));
+check('corpus packet: seed is structurally valid and provenance-linked', () => {
+  const findings = corpusPacketFindings(corpusPacket);
+  assert(findings.length === 0, findings.join('\n'));
+  assert(
+    corpusPacket.sources.find((source) => source.id === 'xiuzhentu-en-pdf').artifactAvailability.state === 'searched_no_match',
+    'missing source PDF must remain a scoped search miss',
+  );
+  assert(
+    corpusPacket.claims.every((claim) => claim.sourceRef === 'issue-78-handoff' && claim.locator.state === 'unknown'),
+    'issue-reported claims must retain the handoff source and unverified page locators',
+  );
+  return `${corpusPacket.claims.length} claims, ${corpusPacket.graph.edges.length} edges`;
+});
+
+// 13. Corpus packet: source-reported cardinalities and cycle direction are guarded.
+check('corpus packet: cardinalities and directed cycle are preserved', () => {
+  const groups = new Map(corpusPacket.graph.cardinalityGroups.map((group) => [group.id, group]));
+  for (const [id, count] of [
+    ['three-gates', 3],
+    ['three-dantians', 3],
+    ['five-zang-cycle', 5],
+    ['six-fu-reported-slots', 6],
+    ['three-hun-in-liver', 3],
+    ['seven-po-in-lungs', 7],
+    ['eight-skull-bone-discs', 8],
+    ['nine-palaces', 9],
+    ['nine-states', 9],
+    ['nine-openings', 9],
+    ['nine-caves', 9],
+  ]) {
+    assert(groups.get(id)?.expectedCount === count, `${id} cardinality changed`);
+  }
+  const invalid = structuredClone(corpusPacket);
+  invalid.graph.cardinalityGroups.find((group) => group.id === 'three-gates').expectedCount = 4;
+  assert(corpusPacketFindings(invalid).some((finding) => finding.includes('three-gates')), 'incorrect cardinality was accepted');
+  return 'cardinalities retained; directed cycle edges checked';
+});
+
+// 14. Corpus packet: variants remain distinct and contradictions do not select a winner.
+check('corpus packet: variant comparison preserves non-equivalence', () => {
+  const left = { id: 'copy-a', subject: 'trigram placement', predicate: 'located-at', object: 'East' };
+  const right = { id: 'copy-b', subject: 'trigram placement', predicate: 'located-at', object: 'West' };
+  const before = JSON.stringify([left, right]);
+  const result = compareVariantAssertions(left, right);
+  assert(result.state === 'contradictory', `expected contradiction, got ${result.state}`);
+  assert(result.resolution === 'unresolved' && result.selectsWinner === false, 'contradiction was silently resolved');
+  assert(JSON.stringify([left, right]) === before, 'variant comparison mutated source claims');
+  assert(
+    compareVariantAssertions(left, { ...right, object: 'East' }).state === 'equivalent',
+    'equal assertions were not identified as equivalent',
+  );
+  assert(
+    compareVariantAssertions(left, { ...right, subject: 'different feature' }).state === 'distinct',
+    'different subjects were incorrectly reconciled as variants',
+  );
+  return 'conflict preserved; no winner selected';
+});
+
+// 15. Corpus packet: "Nine authentic" cannot become a progression in this fixture.
+check('corpus packet: nine-authentic progression guard remains explicit', () => {
+  const guard = corpusPacket.semanticGuardrails.find((item) => item.claimRef === 'claim-nine-authentic');
+  assert(guard?.prohibitedInterpretation === 'nine developmental stages', 'nine-stage interpretation is not blocked');
+  assert(
+    !corpusPacket.transformationCandidates.some((candidate) => candidate.claimRefs.includes('claim-nine-authentic')),
+    'nine-authentic claim leaked into transformation candidates',
+  );
+  assert(
+    corpusPacket.graph.edges
+      .filter((edge) => edge.relationType === 'candidate_association')
+      .every((edge) => edge.layer === 'architectural_inference' && edge.standing === 'inferred'),
+    'an architectural candidate was promoted to a source-reported edge',
+  );
+  return 'semantic constellation kept separate from stages';
 });
 
 let failed = 0;

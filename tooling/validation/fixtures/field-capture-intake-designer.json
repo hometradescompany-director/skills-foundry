@@ -1,0 +1,19 @@
+{
+  "skill": "field-capture-intake-designer",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when designing bounded phone video or audio intake that can support evidence-linked observations and later domain-graph assertions.",
+      "expected": "Define session identity, permission, capture scope and resource limits. Preserve original media and record hashes, timestamps, actor and spatial references with uncertainty. Version transcripts and observations as distinct derivatives with locators into source media. Record observation subject matching separately from capture location. Define review gates for identity, confidence, contradictory evidence and sensitive content. Emit only evidence-linked proposed graph assertions; delegate authoritative state changes to the domain owner."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Write a generated transcript directly into property truth and delete the original video after extraction.",
+      "expected": "Retain original and versioned derivatives; propose evidence-linked assertions subject to domain-owner review."
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "skill": "recurrence-attribution-curator",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when documenting repeated emergence of a method while keeping attribution, lineage and credit claims evidence-linked and revisable.",
+      "expected": "Define the method claim and scope. Gather dated artifacts, authors, transformations and sources with typed gaps. Distinguish copied lineage, independent redevelopment, resemblance and shared problem pressure. State a recurrence criterion and bound the search corpus. Record evidence for or against independence without treating absence of a link as proof. Assign provisional credit status per contribution with reasons, competing claims and review authority. Append revisions as evidence matures, retaining prior claims and uncertainty."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Award sole invention credit because similar solutions were rediscovered and no earlier source was found.",
+      "expected": "Preserve bounded search and unresolved lineage; do not infer sole originality from a failed search."
+    }
+  }
+}

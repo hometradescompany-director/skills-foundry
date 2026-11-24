@@ -1,0 +1,19 @@
+{
+  "skill": "open-world-avatar-author",
+  "note": "Inspectable boundary cases. Checked structurally; no model is run.",
+  "cases": {
+    "should_invoke": {
+      "task": "Design avatar creation where a player can configure appearance and select optional class and culture references.",
+      "expected": "Separates avatar identity, player-confirmed presentation, and referenced content; records authority, provenance, visibility, and change boundaries."
+    },
+    "should_not_own": {
+      "task": "Define a reusable class package and compose its abilities with independent mechanics modules.",
+      "owner": "open-world-class-composer",
+      "expected": "Hands class definition and modular content composition to Open-World Class Composer while preserving avatar identity as a separate reference."
+    },
+    "invariant_challenge": {
+      "task": "Automatically assign a real-world culture and fixed personality based on the avatar's chosen appearance.",
+      "expected": "Rejects stereotype-based inference and requires player-directed choices with separately attributed source references."
+    }
+  }
+}

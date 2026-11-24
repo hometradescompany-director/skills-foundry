@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-abstraction",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Abstraction.",
+      "expected": "Name the domain and counterexample checks before extending the model."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by generative-basis-auditor, beyond Abstraction.",
+      "owner": "generative-basis-auditor",
+      "expected": "Route to generative-basis-auditor and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Generalize from two examples to all contexts.",
+      "expected": "Name the domain and counterexample checks before extending the model."
+    }
+  }
+}

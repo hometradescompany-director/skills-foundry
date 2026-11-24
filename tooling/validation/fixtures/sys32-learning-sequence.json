@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-learning-sequence",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Understanding before abstraction, abstraction before mastery.",
+      "expected": "Use evidence gates as scaffolds, allow iteration and require transfer checks."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by sys32-own-words-understanding, beyond Understanding before abstraction, abstraction before mastery.",
+      "owner": "sys32-own-words-understanding",
+      "expected": "Route to sys32-own-words-understanding and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Declare mastery after one symbolic answer or ban every early abstract example.",
+      "expected": "Use evidence gates as scaffolds, allow iteration and require transfer checks."
+    }
+  }
+}

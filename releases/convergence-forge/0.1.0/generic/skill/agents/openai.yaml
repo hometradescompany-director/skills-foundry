@@ -1,0 +1,4 @@
+display_name: Convergence Forge
+summary: Reconcile dependent branch stacks from exact Git and review evidence; recommend a safe next step without changing refs.
+category: software-engineering
+artifact_class: skill

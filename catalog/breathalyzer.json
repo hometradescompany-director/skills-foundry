@@ -1,0 +1,40 @@
+{
+  "artifactClass": "skill",
+  "version": "0.1.0",
+  "lifecycleStatus": "draft",
+  "name": "breathalyzer",
+  "displayName": "Breathalyzer",
+  "dependencies": [
+    "epistemic-reviewer",
+    "provenance-guardian"
+  ],
+  "tests": {
+    "status": "fixtures-authored-not-run",
+    "lastVerified": null
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched"
+  },
+  "source": {
+    "project": "Conversation incident review",
+    "harvestedAt": "2026-10-09",
+    "evidenceStatus": "observed-session-and-user-report"
+  },
+  "compatibility": {
+    "targets": [
+      "generic",
+      "atlas",
+      "htc-hub",
+      "harmony-hub"
+    ],
+    "runtimeRequirements": []
+  }
+}

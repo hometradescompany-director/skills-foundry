@@ -1,0 +1,130 @@
+{
+  "sourceFiles": [
+    {
+      "file": "1-17969.jpg",
+      "sha256": "54e0347881557b8aab9b9cb18a4aea65dcaed8994a7bc5f3d1f632389c560d27",
+      "bytes": 120776,
+      "creator": "unknown",
+      "url": "unknown",
+      "license": "unknown",
+      "custody": "local only; originals excluded from repository"
+    },
+    {
+      "file": "2-17953.jpg",
+      "sha256": "87748e6663a2009653f8a0e1aa6b4275c4e1461ff20c7145f95ae31c53212031",
+      "bytes": 155233,
+      "creator": "unknown",
+      "url": "unknown",
+      "license": "unknown",
+      "custody": "local only; originals excluded from repository"
+    },
+    {
+      "file": "3-17954.jpg",
+      "sha256": "e17654cf3b891126bb3c0cce97cffe3cc6082e3af6ab3bd4d32fa24fae58427d",
+      "bytes": 180392,
+      "creator": "unknown",
+      "url": "unknown",
+      "license": "unknown",
+      "custody": "local only; originals excluded from repository"
+    },
+    {
+      "file": "4-17955.jpg",
+      "sha256": "95a15a28b32ffc8af10872990cd4a03228e9bd7a2e44de671935f9565ab034bc",
+      "bytes": 195796,
+      "creator": "unknown",
+      "url": "unknown",
+      "license": "unknown",
+      "custody": "local only; originals excluded from repository"
+    },
+    {
+      "file": "5-17956.jpg",
+      "sha256": "3199fd4cf3ca4ab13e5423cfe8c471e13a9b0a591a0b0d11d832f910665607e2",
+      "bytes": 241710,
+      "creator": "unknown",
+      "url": "unknown",
+      "license": "unknown",
+      "custody": "local only; originals excluded from repository"
+    }
+  ],
+  "redistribution": "original images not included; creator, URL and license unresolved",
+  "skills": [
+    "behavior-loop-experimenter",
+    "scale-band-router",
+    "complementary-dynamics-modeler",
+    "generative-basis-auditor",
+    "radix-pattern-auditor"
+  ],
+  "mathAudit": [
+    {
+      "n": 3,
+      "divisors": 2,
+      "highlyComposite": false,
+      "decimalDigitalRoot": 3
+    },
+    {
+      "n": 6,
+      "divisors": 4,
+      "highlyComposite": true,
+      "decimalDigitalRoot": 6
+    },
+    {
+      "n": 9,
+      "divisors": 3,
+      "highlyComposite": false,
+      "decimalDigitalRoot": 9
+    },
+    {
+      "n": 12,
+      "divisors": 6,
+      "highlyComposite": true,
+      "decimalDigitalRoot": 3
+    },
+    {
+      "n": 24,
+      "divisors": 8,
+      "highlyComposite": true,
+      "decimalDigitalRoot": 6
+    },
+    {
+      "n": 36,
+      "divisors": 9,
+      "highlyComposite": true,
+      "decimalDigitalRoot": 9
+    },
+    {
+      "n": 72,
+      "divisors": 12,
+      "highlyComposite": false,
+      "decimalDigitalRoot": 9
+    },
+    {
+      "n": 108,
+      "divisors": 12,
+      "highlyComposite": false,
+      "decimalDigitalRoot": 9
+    },
+    {
+      "n": 216,
+      "divisors": 16,
+      "highlyComposite": false,
+      "decimalDigitalRoot": 9
+    },
+    {
+      "n": 360,
+      "divisors": 24,
+      "highlyComposite": true,
+      "decimalDigitalRoot": 9
+    },
+    {
+      "n": 432,
+      "divisors": 20,
+      "highlyComposite": false,
+      "decimalDigitalRoot": 9
+    }
+  ],
+  "counterexamples": {
+    "digitSum": "99 sums to 18, digital root 9",
+    "universalAfter24": "25 has digital root 7"
+  },
+  "baseline": "Baseline agent handled most core boundaries. No generalized improvement demonstrated. Added explicit independent projections and grammar validation; all skills remain draft."
+}

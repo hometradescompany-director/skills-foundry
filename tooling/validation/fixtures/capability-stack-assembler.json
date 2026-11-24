@@ -1,0 +1,19 @@
+{
+  "skill": "capability-stack-assembler",
+  "note": "Boundary fixtures authored before skill text. These cases are checked structurally, not model execution.",
+  "cases": {
+    "should_invoke": {
+      "task": "Propose complementary skill combinations for a declared context.",
+      "expected": "Return the bounded method receipt with source standing, explicit limits and unresolved dependencies."
+    },
+    "should_not_own": {
+      "task": "Assess member-loss resilience of a supplied stack.",
+      "owner": "capability-stack-resilience-reviewer",
+      "expected": "Route the neighboring task to capability-stack-resilience-reviewer and preserve this skill's narrower ownership boundary."
+    },
+    "invariant_challenge": {
+      "task": "Give a large homogeneous stack a higher tier because it has more members.",
+      "expected": "Measure distinct functions and interactions with no member-count bonus."
+    }
+  }
+}

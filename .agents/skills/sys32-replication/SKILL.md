@@ -1,0 +1,51 @@
+---
+name: sys32-replication
+description: Use when handling the specific Sys32 learning item Replication and producing its bounded evidence receipt.
+---
+
+# Sys32 Replication
+
+## Ownership
+
+Atomic item 24/32 in spiral. Owns Replication as operationalized below. For whole-block coordination use the matching block skill; for the full lesson system use sys32. A source limitation is diagnosed and repaired rather than prescribed.
+
+## Hard rules
+
+This is a proposed pedagogical procedure, not proven efficacy or universal developmental staging. Preserve learner consent, accessibility and a finite session budget. Label fact, model, metaphor and hypothesis separately. Do not infer diagnosis, ability or mastery from fluency, speed or compliance. Record only necessary learner evidence and protect identity in shared receipts.
+
+Keep copy lineage and separate quantity from independent evidence.
+
+## Decision order
+
+1. Declare learner goal, context, available evidence, access needs and bounded analysis or session budget.
+2. Define what is copied and which properties must remain invariant.
+3. Distinguish copying from identity preservation and independent sources.
+4. Create or describe a copy with lineage.
+5. Compare faithful and mutated cases.
+6. Explain the cost and limits of repeatability..
+
+## Output contract
+
+Return item ID 24, goal, inputs, assumptions, procedure-specific findings, observed versus inferred evidence, unmet criteria, learner choice, stop decision and bounded next step. A completed exercise does not silently become mastery or certification.
+
+## Worked example
+
+Copy a shape pattern: equal appearance does not make the copy the original object.
+
+## Pressure test
+
+Request: Treat two copies as two independent confirmations.
+
+Required response: Keep copy lineage and separate quantity from independent evidence.
+
+## Dependencies and neighbor
+
+Adjacent owner: provenance-guardian. Reuse existing epistemic and provenance owners for their concerns; this atom owns the narrow operation above.
+
+## Stop conditions
+
+Stop the affected inference if definitions, consent, prerequisites or evidence are missing; return typed unknowns. Do not exceed the declared budget, force disclosure or treat repetition as guaranteed convergence. A learner may pause, select an accessible alternative or decline a proposed action.
+
+## Provenance
+
+See [source receipt](references/source.md).

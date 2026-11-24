@@ -1,0 +1,54 @@
+{
+  "artifactClass": "skill",
+  "version": "0.1.0",
+  "lifecycleStatus": "draft",
+  "lineage": {
+    "predecessor": {
+      "state": "unknown"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "dependencies": [],
+  "tests": {
+    "status": "structural-and-fixtures-passing",
+    "lastVerified": "2026-10-06"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched",
+    "note": "No activation survey has been performed across target projects."
+  },
+  "name": "open-world-avatar-author",
+  "displayName": "Open-World Avatar Author",
+  "source": {
+    "project": "Skills Foundry",
+    "projectId": "hometradescompany-director/skills-foundry",
+    "snapshotOrCommit": "171dab02ffa2ea26886174976762dc52a413ece5",
+    "paths": [
+      "issue #76",
+      ".agents/skills/system-architect/SKILL.md",
+      ".agents/skills/registry-designer/SKILL.md",
+      ".agents/skills/provenance-guardian/SKILL.md",
+      ".agents/skills/event-spine-designer/SKILL.md"
+    ],
+    "harvestedAt": "2026-10-06",
+    "evidenceStatus": "project_convention"
+  },
+  "compatibility": {
+    "targets": [
+      "generic"
+    ],
+    "runtimeRequirements": []
+  },
+  "transformationNotes": "New bounded procedure derived from issue #76 and Foundry architecture skills. It defines no target runtime schema, canon, or governing world truth."
+}

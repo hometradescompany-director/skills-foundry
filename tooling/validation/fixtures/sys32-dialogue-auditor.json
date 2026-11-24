@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-dialogue-auditor",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for One-way information delivery.",
+      "expected": "Return missing learner evidence and a two-way check, without banning all direct instruction."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by sys32-own-words-understanding, beyond One-way information delivery.",
+      "owner": "sys32-own-words-understanding",
+      "expected": "Route to sys32-own-words-understanding and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Count a silent audience as proof that a lesson was understood.",
+      "expected": "Return missing learner evidence and a two-way check, without banning all direct instruction."
+    }
+  }
+}

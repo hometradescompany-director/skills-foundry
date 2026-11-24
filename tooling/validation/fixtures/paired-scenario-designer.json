@@ -1,0 +1,19 @@
+{
+  "skill": "paired-scenario-designer",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when turning contrasting narrative futures into explicit conditional scenarios with shared actors, changed conditions and bounded outcome claims.",
+      "expected": "Record source narratives as illustrative, not observed outcomes. Define shared initial conditions, actors and outcome dimensions. Specify which conditions differ and which are held fixed; label unsupported controls as assumptions. Trace plausible intermediate mechanisms and competing explanations. Include mixed outcomes and a third scenario to challenge an idealized binary. Identify observable indicators, falsifiers and review conditions. Return conditional scenarios and candidate tests; hand causal inference to causal-hypothesis-designer."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Declare that one depicted future proves the named people are healed and the other proves pathology.",
+      "expected": "Keep illustrative standing, avoid diagnosis and add conditional mechanisms, mixed outcomes and discriminating evidence."
+    }
+  }
+}

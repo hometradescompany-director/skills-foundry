@@ -1,0 +1,10 @@
+display_name: Open-World Avatar Author
+summary: Designs player-directed avatar identity and personalization without binding identity to a fixed canon or inferred traits.
+category: design
+artifact_class: skill
+when_to_use:
+  - Defining player or entity avatar creation and configurable presentation
+  - Designing how avatars reference classes, cultures, or world content
+when_not_to_use:
+  - Defining reusable class packages or composing world content (use Open-World Class Composer)
+  - Deciding whether an entity type needs a registry (use Registry Designer)

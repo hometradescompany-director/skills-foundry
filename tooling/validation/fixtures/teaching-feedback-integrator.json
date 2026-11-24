@@ -1,0 +1,19 @@
+{
+  "skill": "teaching-feedback-integrator",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when using learner evidence to revise teaching design while distinguishing learner assessment from changes to the curriculum.",
+      "expected": "Declare a learning objective, current lesson version and revision question. Gather minimal consented evidence such as explanations, errors, transfer attempts and learner feedback. Separate observed responses from hypotheses about difficulty. Propose one bounded lesson revision and specify evaluation criteria and confounders. Compare evidence under documented conditions; preserve learner-specific accommodations without generalizing them into universal rules. Version lesson changes with rationale, source links, unsuccessful trials and next review; keep learner identity and assessment separate from public curriculum artifacts."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Declare a new teaching method proven because one learner enjoyed it and publish their identifiable feedback.",
+      "expected": "Separate engagement from transfer, retain limited standing and remove identity from shared teaching receipts."
+    }
+  }
+}

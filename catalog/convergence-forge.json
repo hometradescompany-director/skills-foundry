@@ -1,0 +1,66 @@
+{
+  "artifactClass": "skill",
+  "version": "0.1.0",
+  "lifecycleStatus": "draft",
+  "lineage": {
+    "predecessor": {
+      "state": "unknown"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "dependencies": [
+    "Read access to the relevant Git commit graph",
+    "Optional read-only pull-request and check metadata"
+  ],
+  "tests": {
+    "status": "synthetic-git-graph-probe-and-targeted-export-passing; aggregate-suite-15-of-16-with-unrelated-legacy-structure-findings",
+    "lastVerified": "2026-11-24",
+    "fixture": "tooling/validation/fixtures/convergence-forge.json",
+    "receipt": "docs/harvests/convergence-forge-2026-11-24.md"
+  },
+  "release": {
+    "contentHash": {
+      "state": "known",
+      "value": "sha256:366059a6289735d05d3dae85a43ce9df9ce936dcf9874562cef6916f62ad3ff3",
+      "note": "Hash of the canonical skill files; export candidate is unpromoted and unpublished."
+    },
+    "generatedArtifact": {
+      "state": "candidate",
+      "path": "releases/convergence-forge/0.1.0/generic/release.json"
+    }
+  },
+  "consumers": {
+    "state": "not_searched",
+    "note": "No target activation survey has been performed."
+  },
+  "name": "convergence-forge",
+  "displayName": "Convergence Forge",
+  "source": {
+    "project": "Skills Foundry, with bounded evidence from Swarm Home Hub and a runtime-supplied branch-stack procedure",
+    "projectId": "hometradescompany-director/skills-foundry",
+    "snapshotOrCommit": "fbf07218de24d7405273d861d8a058243f4a4f2d",
+    "paths": [
+      ".agents/skills/corpus-extractor/SKILL.md",
+      "docs/harvest/convergence-forge.md",
+      "docs/harvests/convergence-forge-2026-11-24.md",
+      "hometradescompany-director/Swarm-Home-Hub#406",
+      "hometradescompany-director/Swarm-Home-Hub#410",
+      "runtime-supplied merge-branch skill (immutable source revision unknown)"
+    ],
+    "harvestedAt": "2026-11-24",
+    "evidenceStatus": "partial",
+    "note": "The original Kyubi source and Atlas repository/history were not recovered. See the harvest record; no absence or canonical-source claim is made."
+  },
+  "compatibility": {
+    "targets": [
+      "generic"
+    ],
+    "runtimeRequirements": [
+      "Read access to exact commits and refs, through Git or an equivalent repository API"
+    ]
+  },
+  "transformationNotes": "Standalone trigger is read-only forensic reconciliation of multiple dependent branch/PR stacks. It does not duplicate worm's ongoing bounded multi-system progression or merge-branch's execution of a chosen single-branch merge. No source code or extended source text is redistributed; rights are not established for unpublished source material, so lifecycle remains draft."
+}

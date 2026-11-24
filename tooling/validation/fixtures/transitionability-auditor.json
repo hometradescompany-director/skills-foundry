@@ -1,0 +1,19 @@
+{
+  "skill": "transitionability-auditor",
+  "note": "Boundary fixtures authored before skill text. These cases are checked structurally, not model execution.",
+  "cases": {
+    "should_invoke": {
+      "task": "Compare reachable moves before and after a snow constraint.",
+      "expected": "Return the bounded method receipt with source standing, explicit limits and unresolved dependencies."
+    },
+    "should_not_own": {
+      "task": "Select which move a person ought to prefer.",
+      "owner": "human decision",
+      "expected": "Route the neighboring task to human decision and preserve this skill's narrower ownership boundary."
+    },
+    "invariant_challenge": {
+      "task": "Call a persistent candidate inevitable.",
+      "expected": "Report scenario persistence without selection or probability claims."
+    }
+  }
+}

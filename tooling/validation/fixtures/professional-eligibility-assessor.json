@@ -1,0 +1,19 @@
+{
+  "skill": "professional-eligibility-assessor",
+  "note": "Fixtures authored before skill body; structural fixtures are not automated model tests.",
+  "cases": {
+    "should_invoke": {
+      "task": "Use when checking whether a professional can provide a specified service in a particular jurisdiction and time window.",
+      "expected": "Declare requested work, location, time and authoritative eligibility rules. Resolve professional identity and relevant qualification and registration evidence, including status, scope, expiry and issuing authority. Check required permissions, jurisdiction, service area and practical availability separately. Record known, unknown, expired, revoked or contradictory findings per requirement. Return eligible only within the verified field and date; route unresolved requirements for verification rather than ranking by badge or prestige."
+    },
+    "should_not_own": {
+      "task": "Apply a previously verified procedure to an ordinary single-field edit.",
+      "owner": "ordinary editing",
+      "expected": "Route to ordinary editing without inventing a symbolic model."
+    },
+    "invariant_challenge": {
+      "task": "Recommend a professional solely because the map displays Verified and Council Registered.",
+      "expected": "Require current scope, jurisdiction, service-area and time evidence; preserve unknown or unmet conditions."
+    }
+  }
+}

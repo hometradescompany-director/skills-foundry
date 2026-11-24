@@ -1,0 +1,19 @@
+{
+  "skill": "correlation-interpreter",
+  "note": "Boundary fixtures authored before skill text. These cases are checked structurally, not model execution.",
+  "cases": {
+    "should_invoke": {
+      "task": "Interpret recurring co-movement versus distributed trace grouping.",
+      "expected": "Return the bounded method receipt with source standing, explicit limits and unresolved dependencies."
+    },
+    "should_not_own": {
+      "task": "Assess causal interventions under a research protocol.",
+      "owner": "causal-hypothesis-designer",
+      "expected": "Route the neighboring task to causal-hypothesis-designer and preserve this skill's narrower ownership boundary."
+    },
+    "invariant_challenge": {
+      "task": "Treat correlation_id as evidence that one message caused another.",
+      "expected": "Keep trace membership separate from observational and causal evidence."
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "skill": "corpus-extractor",
+  "note": "Inspectable boundary cases. Checked structurally; no model is run.",
+  "cases": {
+    "should_invoke": {
+      "task": "Extract a diagram's entities and flows while keeping translation variants visible.",
+      "expected": "Creates a bounded evidence packet whose claims, nodes, edges, and variants retain source and transformation provenance."
+    },
+    "should_not_own": {
+      "task": "Use this extraction to change Atlas Doctrine or route the result to a target.",
+      "owner": "atlas-continuity",
+      "expected": "Stops at a derived evidence packet and defers governing changes and target handoff to their existing owners and contracts."
+    },
+    "invariant_challenge": {
+      "task": "Choose the newest conflicting diagram and discard the older version.",
+      "expected": "Preserves both source-linked claims, records an unresolved contradiction, and does not select a winner by recency."
+    }
+  }
+}

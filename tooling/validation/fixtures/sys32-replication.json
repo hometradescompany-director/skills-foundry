@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-replication",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Replication.",
+      "expected": "Keep copy lineage and separate quantity from independent evidence."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by provenance-guardian, beyond Replication.",
+      "owner": "provenance-guardian",
+      "expected": "Route to provenance-guardian and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Treat two copies as two independent confirmations.",
+      "expected": "Keep copy lineage and separate quantity from independent evidence."
+    }
+  }
+}

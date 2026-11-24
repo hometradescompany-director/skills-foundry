@@ -1,0 +1,64 @@
+{
+  "sourceFiles": [
+    {
+      "file": "1-15263.jpg",
+      "sha256": "51b9766175e7e38f320066ad08fbba705fc6230fd5b29f4983ad22a44dd6dd35",
+      "bytes": 247137,
+      "creator": "unknown",
+      "url": "unknown",
+      "license": "unknown",
+      "custody": "local only; originals excluded from repository"
+    },
+    {
+      "file": "2-15257.jpg",
+      "sha256": "aebc0f8f8221d708764b890e0ee4d2c7441dfd0bd878b337df2df1eb615d3a64",
+      "bytes": 229695,
+      "creator": "unknown",
+      "url": "unknown",
+      "license": "unknown",
+      "custody": "local only; originals excluded from repository"
+    },
+    {
+      "file": "3-15273.jpg",
+      "sha256": "6dd693701c553bfb0dcbada9453b81276992ca7d3c94014f31f6d7de199c2202",
+      "bytes": 194116,
+      "creator": "unknown",
+      "url": "unknown",
+      "license": "unknown",
+      "custody": "local only; originals excluded from repository"
+    },
+    {
+      "file": "4-15312.jpg",
+      "sha256": "cdd097a239c5d5b94662cf7682d92db36c1ba39520d0e32700a583f348e686c1",
+      "bytes": 179914,
+      "creator": "unknown",
+      "url": "unknown",
+      "license": "unknown",
+      "custody": "local only; originals excluded from repository"
+    },
+    {
+      "file": "5-15805.jpg",
+      "sha256": "d73811f0b359266c7a9df0cf8ca6974821f4c33d75231ad7a317fa7040ce3a24",
+      "bytes": 170786,
+      "creator": "unknown",
+      "url": "unknown",
+      "license": "unknown",
+      "custody": "local only; originals excluded from repository"
+    }
+  ],
+  "skills": [
+    "plugin-readiness-auditor",
+    "federation-evidence-verifier",
+    "dependency-roadmap-normalizer",
+    "trust-display-contract-author",
+    "sector-profile-boundary-designer",
+    "field-capture-intake-designer"
+  ],
+  "standing": "Conceptual user-supplied architecture and UI images; runtime and affiliation claims unverified. Personal identifiers not transcribed.",
+  "ownershipReuse": {
+    "continuityAndMemory": "Existing atlas-continuity, heartbeat, witness and memory skills retain ownership.",
+    "contractAuthorship": "Existing federation-contract-author reused.",
+    "commitReconciliation": "Existing worm and migration-author reused.",
+    "supplierAdapters": "Existing federation-contract-author reused."
+  }
+}

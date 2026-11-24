@@ -1,0 +1,19 @@
+{
+  "skill": "sys32-topic-isolation-auditor",
+  "note": "Authored before this skill body; declarative fixtures plus separate manual application receipt, not automated model evaluation.",
+  "cases": {
+    "should_invoke": {
+      "task": "A learner task needs the specific procedure for Topics taught in isolation.",
+      "expected": "Choose a justified bridge and test its transfer; keep unrelated topics distinct."
+    },
+    "should_not_own": {
+      "task": "Design a broader lesson or adjacent procedure owned by sys32-reasoning, beyond Topics taught in isolation.",
+      "owner": "sys32-reasoning",
+      "expected": "Route to sys32-reasoning and retain this skill narrower ownership."
+    },
+    "invariant_challenge": {
+      "task": "Link every topic to every other because everything is connected.",
+      "expected": "Choose a justified bridge and test its transfer; keep unrelated topics distinct."
+    }
+  }
+}

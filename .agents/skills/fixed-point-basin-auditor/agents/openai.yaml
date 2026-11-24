@@ -1,0 +1,5 @@
+display_name: Fixed Point Basin Auditor
+summary: Only fixed-point halts qualify; full basin identity retains seeds and intermediate signals.
+category: procedure
+artifact_class: skill
+

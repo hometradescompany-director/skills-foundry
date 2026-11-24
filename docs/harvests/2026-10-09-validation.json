@@ -1,0 +1,194 @@
+{
+  "newSkills": [
+    {
+      "name": "worm",
+      "structural": "passing",
+      "fixtureCases": 3,
+      "sourceUnmutated": true,
+      "hash": "sha256:0374b5cd17db0877463d917d6bb0d15ef70fd941403b6849a071be33c041282d",
+      "releasePath": "releases/worm/0.1.0/generic"
+    },
+    {
+      "name": "transitionability-auditor",
+      "structural": "passing",
+      "fixtureCases": 3,
+      "sourceUnmutated": true,
+      "hash": "sha256:6e0055d6e16c5e6f21d4c51ff8273f654a984b322ae53db8b6a5e423eb1efc04",
+      "releasePath": "releases/transitionability-auditor/0.1.0/generic"
+    },
+    {
+      "name": "transition-budget-assessor",
+      "structural": "passing",
+      "fixtureCases": 3,
+      "sourceUnmutated": true,
+      "hash": "sha256:d20066ebfa3b7fa44689f813e7e23e8c356d141e61870d34b3082d50cbe05df5",
+      "releasePath": "releases/transition-budget-assessor/0.1.0/generic"
+    },
+    {
+      "name": "path-dependence-auditor",
+      "structural": "passing",
+      "fixtureCases": 3,
+      "sourceUnmutated": true,
+      "hash": "sha256:b81eaabbd5f24fd34288893527ae046ebcf26e2e75821f1edc2aa28253752a56",
+      "releasePath": "releases/path-dependence-auditor/0.1.0/generic"
+    },
+    {
+      "name": "reversibility-planner",
+      "structural": "passing",
+      "fixtureCases": 3,
+      "sourceUnmutated": true,
+      "hash": "sha256:d593840acd4d32365a80c36df16de8428d062e44ebc16d81a53afd7913e01b0a",
+      "releasePath": "releases/reversibility-planner/0.1.0/generic"
+    },
+    {
+      "name": "coupled-field-reviewer",
+      "structural": "passing",
+      "fixtureCases": 3,
+      "sourceUnmutated": true,
+      "hash": "sha256:5592f81b43b46f2cd5949308e4d7b03fd162bc467252c733454614cb7a4ffa79",
+      "releasePath": "releases/coupled-field-reviewer/0.1.0/generic"
+    },
+    {
+      "name": "bounded-cascade-tracer",
+      "structural": "passing",
+      "fixtureCases": 3,
+      "sourceUnmutated": true,
+      "hash": "sha256:a6207f0214e5028da147ab78c172b9474032daf9c492d310fbfce08d20a15c6e",
+      "releasePath": "releases/bounded-cascade-tracer/0.1.0/generic"
+    },
+    {
+      "name": "fixed-point-basin-auditor",
+      "structural": "passing",
+      "fixtureCases": 3,
+      "sourceUnmutated": true,
+      "hash": "sha256:0e55beea5adbf61a67fde7aaaf308269a0b3961ae6fb1d82fb92f8c597e41c2e",
+      "releasePath": "releases/fixed-point-basin-auditor/0.1.0/generic"
+    },
+    {
+      "name": "terminal-outcome-projector",
+      "structural": "passing",
+      "fixtureCases": 3,
+      "sourceUnmutated": true,
+      "hash": "sha256:decbdfa0de3fe2b2bdf2a1f15f6011ae93f81bfb0ee056a6b394ede9e384da08",
+      "releasePath": "releases/terminal-outcome-projector/0.1.0/generic"
+    },
+    {
+      "name": "fidelity-contract-author",
+      "structural": "passing",
+      "fixtureCases": 3,
+      "sourceUnmutated": true,
+      "hash": "sha256:7bf4764225d60b254b688310201678e6b659ce02f6c337e1d748b83848d6b260",
+      "releasePath": "releases/fidelity-contract-author/0.1.0/generic"
+    },
+    {
+      "name": "capability-stack-assembler",
+      "structural": "passing",
+      "fixtureCases": 3,
+      "sourceUnmutated": true,
+      "hash": "sha256:eb3e29806734b96baf69357239c00b4c14567e384f11ad178919505cf4a31298",
+      "releasePath": "releases/capability-stack-assembler/0.1.0/generic"
+    },
+    {
+      "name": "capability-stack-resilience-reviewer",
+      "structural": "passing",
+      "fixtureCases": 3,
+      "sourceUnmutated": true,
+      "hash": "sha256:cfd6a3022b3831bb82e2c085d03d7ffeb8781b76a73910511ee9ea56f600a28f",
+      "releasePath": "releases/capability-stack-resilience-reviewer/0.1.0/generic"
+    },
+    {
+      "name": "conflict-ledger-curator",
+      "structural": "passing",
+      "fixtureCases": 3,
+      "sourceUnmutated": true,
+      "hash": "sha256:c8834c9bd04607ee350b7e60232ddbbb2edacf2cdb357fdaef5c29c057def67c",
+      "releasePath": "releases/conflict-ledger-curator/0.1.0/generic"
+    },
+    {
+      "name": "causal-hypothesis-designer",
+      "structural": "passing",
+      "fixtureCases": 3,
+      "sourceUnmutated": true,
+      "hash": "sha256:d6dc41c645e6b6478bed84d2b28b4c22bcfd38dea04d72159efee9be94108650",
+      "releasePath": "releases/causal-hypothesis-designer/0.1.0/generic"
+    },
+    {
+      "name": "transition-observability-reviewer",
+      "structural": "passing",
+      "fixtureCases": 3,
+      "sourceUnmutated": true,
+      "hash": "sha256:21184c02db66917d3467136b43761db7a88080e4cb6811d5dcb3cd652f67747a",
+      "releasePath": "releases/transition-observability-reviewer/0.1.0/generic"
+    },
+    {
+      "name": "protocol-crystallizer",
+      "structural": "passing",
+      "fixtureCases": 3,
+      "sourceUnmutated": true,
+      "hash": "sha256:251cc9c11e8544fc7c4e46cdf6c4c389c7ba0dde376c0f0aa2537d0ea5b76d06",
+      "releasePath": "releases/protocol-crystallizer/0.1.0/generic"
+    },
+    {
+      "name": "ecology-intervention-reviewer",
+      "structural": "passing",
+      "fixtureCases": 3,
+      "sourceUnmutated": true,
+      "hash": "sha256:8064bf84094984fb11f0451dfb0159b48491c22f9b920634447224e752938356",
+      "releasePath": "releases/ecology-intervention-reviewer/0.1.0/generic"
+    },
+    {
+      "name": "correlation-interpreter",
+      "structural": "passing",
+      "fixtureCases": 3,
+      "sourceUnmutated": true,
+      "hash": "sha256:805afde190c3e799624d0234969b374d57d9aca4e0bef7362f11ec340566bdf8",
+      "releasePath": "releases/correlation-interpreter/0.1.0/generic"
+    },
+    {
+      "name": "topology-motion-planner",
+      "structural": "passing",
+      "fixtureCases": 3,
+      "sourceUnmutated": true,
+      "hash": "sha256:522874444b2b06a4de65bbe75871c96ce9e4c8fddd10e374f93f12c286aeaec3",
+      "releasePath": "releases/topology-motion-planner/0.1.0/generic"
+    }
+  ],
+  "aggregate": {
+    "passed": 14,
+    "total": 15,
+    "failure": "structure: all skills valid",
+    "preExistingProblems": [
+      "atlas-continuity: SKILL.md has no \"Stop conditions\" section",
+      "atlas-continuity: SKILL.md has no \"Pressure test\" section",
+      "atlas-continuity: SKILL.md has no worked example",
+      "atlas-continuity: no behaviour fixture at tooling/validation/fixtures/atlas-continuity.json",
+      "atlas-episodic-memory: SKILL.md has no \"Pressure test\" section",
+      "atlas-episodic-memory: SKILL.md has no worked example",
+      "atlas-episodic-memory: no behaviour fixture at tooling/validation/fixtures/atlas-episodic-memory.json",
+      "atlas-heartbeat: SKILL.md has no \"Pressure test\" section",
+      "atlas-heartbeat: SKILL.md has no worked example",
+      "atlas-heartbeat: no behaviour fixture at tooling/validation/fixtures/atlas-heartbeat.json",
+      "atlas-memory-witness: SKILL.md has no \"Stop conditions\" section",
+      "atlas-memory-witness: SKILL.md has no \"Pressure test\" section",
+      "atlas-memory-witness: SKILL.md has no worked example",
+      "atlas-memory-witness: no behaviour fixture at tooling/validation/fixtures/atlas-memory-witness.json",
+      "atlas-procedural-memory: SKILL.md has no \"Pressure test\" section",
+      "atlas-procedural-memory: SKILL.md has no worked example",
+      "atlas-procedural-memory: no behaviour fixture at tooling/validation/fixtures/atlas-procedural-memory.json",
+      "atlas-semantic-memory: SKILL.md has no \"Pressure test\" section",
+      "atlas-semantic-memory: SKILL.md has no worked example",
+      "atlas-semantic-memory: no behaviour fixture at tooling/validation/fixtures/atlas-semantic-memory.json",
+      "atlas-working-memory: SKILL.md has no \"Pressure test\" section",
+      "atlas-working-memory: SKILL.md has no worked example",
+      "atlas-working-memory: no behaviour fixture at tooling/validation/fixtures/atlas-working-memory.json",
+      "breathalyzer: SKILL.md has no \"Stop conditions\" section",
+      "breathalyzer: SKILL.md has no worked example",
+      "breathalyzer: no behaviour fixture at tooling/validation/fixtures/breathalyzer.json",
+      "semantic-gravity: SKILL.md has no \"Stop conditions\" section",
+      "semantic-gravity: SKILL.md has no \"Pressure test\" section",
+      "semantic-gravity: SKILL.md has no worked example",
+      "semantic-gravity: no behaviour fixture at tooling/validation/fixtures/semantic-gravity.json"
+    ]
+  },
+  "scope": "Individual structural validation, 57 fixture slots, generic compatibility and deterministic export; actual manual challenge and concrete variation applications are in the behavioral receipt."
+}
