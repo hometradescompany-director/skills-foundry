@@ -1,0 +1,52 @@
+{
+  "name": "convergence-forge",
+  "version": "0.1.0",
+  "target": "generic",
+  "artifactClass": "skill",
+  "contentHash": "sha256:366059a6289735d05d3dae85a43ce9df9ce936dcf9874562cef6916f62ad3ff3",
+  "generatedAt": "2026-11-24T03:59:30.607Z",
+  "files": [
+    "SKILL.md",
+    "agents/openai.yaml",
+    "references/decision-tree.md",
+    "references/validation-scenarios.md"
+  ],
+  "sourceProvenance": {
+    "project": "Skills Foundry, with bounded evidence from Swarm Home Hub and a runtime-supplied branch-stack procedure",
+    "projectId": "hometradescompany-director/skills-foundry",
+    "snapshotOrCommit": "fbf07218de24d7405273d861d8a058243f4a4f2d",
+    "paths": [
+      ".agents/skills/corpus-extractor/SKILL.md",
+      "docs/harvest/convergence-forge.md",
+      "docs/harvests/convergence-forge-2026-11-24.md",
+      "hometradescompany-director/Swarm-Home-Hub#406",
+      "hometradescompany-director/Swarm-Home-Hub#410",
+      "runtime-supplied merge-branch skill (immutable source revision unknown)"
+    ],
+    "harvestedAt": "2026-11-24",
+    "evidenceStatus": "partial",
+    "note": "The original Kyubi source and Atlas repository/history were not recovered. See the harvest record; no absence or canonical-source claim is made."
+  },
+  "lineage": {
+    "predecessor": {
+      "state": "unknown"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "dependencies": [
+    "Read access to the relevant Git commit graph",
+    "Optional read-only pull-request and check metadata"
+  ],
+  "targetProfile": {
+    "id": "generic",
+    "activationRules": [
+      "Skills must not assume a spine, registry model or event stream exists.",
+      "Skills must state their assumptions before applying project-specific rules.",
+      "Where a skill needs a fact this profile marks unknown, ask rather than assume."
+    ]
+  },
+  "notice": "Generated release. Derived procedure, not governing truth for the source system. Do not edit; author in .agents/skills and export again."
+}

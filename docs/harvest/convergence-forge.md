@@ -1,7 +1,7 @@
 # Convergence Forge — harvest commission
-Status: research proposal, not a released skill.
-Recover the actual Dory Method, Broken Arrow and Kyūbi No Cutscene implementations from Swarm Home Hub and Atlas, plus the recent Copilot branch-stack merge skill. Search spelling variants (Kiyubi, Kyubi). Treat names as search seeds, not verified definitions. Cite exact source paths, commits and PRs; mark inaccessible session history explicitly. Do not invent missing evidence.
 
-Distil dependency-aware branch stack reconciliation: ancestry graph, canonical path, duplicate/superseded work, smallest verified transition, invalid trajectory recovery, safe reconstruction, exact-SHA checks, conflict resolution, stack-wide readiness and regression receipts. Preserve alternatives and source branches. No destructive operations or automatic merges. Use synthetic repositories for behavioral tests.
+Status: implemented as a draft skill with a generated, unpromoted export candidate. The original Kyubi source and an Atlas repository/history were not recovered; their status is recorded as unknown or searched-no-match, not inferred. See `docs/harvests/convergence-forge-2026-11-24.md` for bounded source evidence, rights limits, and validation receipts.
 
-Deliver canonical SKILL.md, catalog sidecar, provenance record, decision tree, validation scenarios and export candidate using existing Foundry conventions. Check redistribution rights and distinguish observed procedures from hypotheses. Run relevant tests and report exact results; do not promote or publish automatically. Keep implementation confined to this PR and do not modify source repositories.
+The skill at `.agents/skills/convergence-forge/` reconciles dependent branch stacks from exact repository and SHA evidence. It is read-only: it preserves alternative branches, distinguishes integrated, unique, duplicate-candidate, and unresolved work, and recommends a bounded next step without merging, rebasing, deleting, pushing, releasing, or activating.
+
+Deliverables follow Foundry conventions: canonical skill and agent metadata, `catalog/convergence-forge.json`, the harvest/provenance record, a decision tree, synthetic validation scenarios, and an export candidate. Source repositories were not modified. The candidate remains draft and is not promoted, published, or activated.
