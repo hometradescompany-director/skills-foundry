@@ -98,6 +98,24 @@ The GitHub repository exists and receives connector-authored changes. The Lovabl
 
 The repository carries a dated public architectural provenance and rights-reservation notice covering the Holonata / Codex and Hub directions: [Architectural Developments Notice](docs/provenance/ARCHITECTURAL-DEVELOPMENTS-NOTICE-2026-10-05.md).
 
+## Agent-bound sleep
+
+[Acedia](.agents/skills/acedia-rest-policy/SKILL.md),
+[Hypnos](.agents/skills/hypnos-sleep-lifecycle/SKILL.md) and
+[Morpheus](.agents/skills/morpheus-dream-consolidator/SKILL.md) are three named
+competencies within one [agent-bound sleep contract](docs/architecture/agent-bound-sleep.md).
+They cover consented rest policy, checkpointed sleep/wake and isolated dream
+candidate consolidation. The deterministic reference model is scoped to one
+tenant, agent and cycle; existing hosts own authentication, persistence,
+checkpoint I/O, scheduling and accepted-memory promotion. The three authored
+skills remain draft until reviewed and activated by a target.
+
+Run the focused reference and packaging checks without installing dependencies:
+
+```sh
+node --test tooling/agent-sleep/*.test.mjs
+```
+
 ## Engineering doctrine
 
 For the shared **POS Systems / “Welcome to the Shit Show”** engineering posture and its application in this repository, see [README.POS.md](README.POS.md).

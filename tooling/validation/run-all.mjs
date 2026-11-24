@@ -52,6 +52,14 @@ check('structure: all skills valid', () => {
   return `${r.count} skills`;
 });
 
+check('Agent-bound sleep: lifecycle and portable facet checks', () => {
+  execFileSync('node', ['--test',
+    'tooling/agent-sleep/agent-sleep.test.mjs',
+    'tooling/agent-sleep/skill-packaging.test.mjs',
+  ], { encoding: 'utf8' });
+  return 'scoped lifecycle, candidate quarantine and three deterministic facet exports';
+});
+
 check('Convergence Forge: synthetic stack ancestry and duplicate candidate', () => {
   const fixture = JSON.parse(readFileSync('tooling/validation/fixtures/convergence-forge.json', 'utf8'));
   const tmp = mkdtempSync(join(tmpdir(), 'convergence-forge-'));

@@ -1,0 +1,79 @@
+{
+  "artifactClass": "skill",
+  "version": "0.1.0",
+  "lifecycleStatus": "draft",
+  "name": "hypnos-sleep-lifecycle",
+  "displayName": "Hypnos Sleep Lifecycle",
+  "feature": {
+    "id": "agent-bound-sleep",
+    "facet": "hypnos",
+    "contract": "agent-bound-sleep/v1",
+    "reference": "src/lib/agent-sleep/index.mjs"
+  },
+  "source": {
+    "project": "Cobby's agent rest/sleep/dream design",
+    "projectId": "hometradescompany-director/skills-foundry",
+    "snapshotOrCommit": "c2f720a8882646b3dd33ff3af76e4c924a5e4405",
+    "paths": [
+      "Endless_Technologies_Family_Team_Priority_Roadmap_2026-11-17.md",
+      "Atlas_Alice_Engineering_Dispatch_Daily_Design_v0_2.md",
+      "docs/architecture/atlas-memory-suite.md"
+    ],
+    "harvestedAt": "2026-11-25",
+    "evidenceStatus": "owner-authored-design-and-new-reference-implementation",
+    "note": "Snapshot pins the existing integration base. The sleep contract and this derived procedure are authored in this PR; the source roadmap is design evidence, not prior runtime implementation."
+  },
+  "lineage": {
+    "predecessor": {
+      "state": "unknown"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "compatibility": {
+    "targets": [
+      "generic",
+      "atlas"
+    ],
+    "runtimeRequirements": []
+  },
+  "dependencies": [
+    {
+      "kind": "skill",
+      "name": "acedia-rest-policy",
+      "standing": "required facet"
+    },
+    {
+      "kind": "skill",
+      "name": "morpheus-dream-consolidator",
+      "standing": "optional dream facet"
+    },
+    {
+      "kind": "skill",
+      "name": "atlas-continuity",
+      "standing": "optional host integration"
+    }
+  ],
+  "tests": {
+    "status": "node-reference-contract-structure-and-deterministic-export-passing",
+    "lastVerified": "2026-11-25",
+    "fixture": "tooling/validation/fixtures/hypnos-sleep-lifecycle.json",
+    "referenceTests": "tooling/agent-sleep/agent-sleep.test.mjs",
+    "receipt": "docs/harvests/agent-bound-sleep-2026-11-25.md"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched",
+    "note": "No live target activation is performed by this PR."
+  },
+  "transformationNotes": "Checkpointed sleep, wake and bounded recovery. One facet of a shared contract, not a separate memory/authority engine. Reference tests do not establish deployed scheduling, model replay or memory promotion."
+}

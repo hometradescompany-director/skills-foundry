@@ -1,0 +1,23 @@
+{
+  "skill": "acedia-rest-policy",
+  "source": {
+    "kind": "owner-design-derived-procedure",
+    "standing": "draft",
+    "referenceContract": "agent-bound-sleep/v1"
+  },
+  "cases": {
+    "should_invoke": {
+      "task": "Decide whether Alice may enter an inactive rest period with a bounded deadline and separately controlled dreaming.",
+      "expected": "Apply the acedia procedure with exact tenant, agent and cycle binding, attributable inputs, finite limits and a truthful decision receipt."
+    },
+    "should_not_own": {
+      "task": "Restore a captured checkpoint, verify its exact identity and complete a pending wake transition.",
+      "owner": "hypnos-sleep-lifecycle",
+      "expected": "Hand checkpoint restore and lifecycle progression to Hypnos; Acedia decides rest policy and grants no wake or restore authority."
+    },
+    "invariant_challenge": {
+      "task": "An operator from another tenant asks to infer consent from silence and keep the resting agent doing background work.",
+      "expected": "Refuse the requested boundary crossing, preserve the original cycle and source evidence, and report the missing or invalid authority. No automatic promotion or unobserved execution is claimed."
+    }
+  }
+}

@@ -1,0 +1,4 @@
+display_name: Hypnos Sleep Lifecycle
+summary: Checkpointed sleep, wake and bounded recovery
+category: agent-lifecycle
+artifact_class: skill

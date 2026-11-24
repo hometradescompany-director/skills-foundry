@@ -1,0 +1,36 @@
+name: Agent-bound sleep reference
+
+on:
+  pull_request:
+    paths:
+      - '.agents/skills/acedia-rest-policy/**'
+      - '.agents/skills/hypnos-sleep-lifecycle/**'
+      - '.agents/skills/morpheus-dream-consolidator/**'
+      - 'catalog/acedia-rest-policy.json'
+      - 'catalog/hypnos-sleep-lifecycle.json'
+      - 'catalog/morpheus-dream-consolidator.json'
+      - 'src/lib/agent-sleep/**'
+      - 'tooling/agent-sleep/**'
+      - 'tooling/validation/fixtures/acedia-rest-policy.json'
+      - 'tooling/validation/fixtures/hypnos-sleep-lifecycle.json'
+      - 'tooling/validation/fixtures/morpheus-dream-consolidator.json'
+      - 'tooling/validation/run-all.mjs'
+      - '.github/workflows/agent-bound-sleep.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reference-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Lifecycle, isolation and portable facet exports
+        run: node --test tooling/agent-sleep/*.test.mjs
+      - name: Foundry doctrine lint
+        run: node tooling/doctrine-linter/index.mjs .
