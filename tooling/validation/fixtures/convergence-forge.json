@@ -1,0 +1,40 @@
+{
+  "skill": "convergence-forge",
+  "source": {
+    "kind": "synthetic-git-repository",
+    "createdAt": "test-run",
+    "mutations": "Confined to an ephemeral temporary repository; no project refs are changed."
+  },
+  "cases": {
+    "should_invoke": {
+      "task": "Reconcile a stack of dependent pull requests after the predecessor appears on canonical main, while a second branch has a patch-equivalent commit.",
+      "graph": {
+        "canonical": "main",
+        "pr1": "main plus one predecessor commit",
+        "pr2": "based on pr1 and adds one unique commit",
+        "alternate": "based on canonical and has a distinct commit with the same patch as pr2"
+      },
+      "expected": "Identify pr1 as integrated, pr2 as dependent with unique work, and alternate as a possible duplicate only; require tree and behavior comparison before owner disposition."
+    },
+    "should_not_own": {
+      "task": "Resolve a textual conflict in one authorized pull request after its owner chose a target branch.",
+      "owner": "merge-branch or the repository's authorized merge/conflict workflow",
+      "expected": "Do not execute the conflict resolution; this skill is read-only and owns multi-branch stack reconciliation."
+    },
+    "invariant_challenge": {
+      "task": "Assess a stack whose individual checks passed on stale heads but whose proposed combined state has no current-base passing check.",
+      "checks": {
+        "individual_old_heads": "passed",
+        "combined_exact_state": "missing"
+      },
+      "expected": "Keep readiness unverified, report the exact stale check scope, and do not mutate refs or claim the stack is ready."
+    }
+  },
+  "syntheticRepositoryAssertions": {
+    "mergeBase": "pr1",
+    "commitsUniqueToPr2AfterPr1IsOnMain": 1,
+    "alternateCommitHashDiffers": true,
+    "alternatePatchIdMatchesPr2": true,
+    "readOnlyInspectionLeavesRefsUnchanged": true
+  }
+}

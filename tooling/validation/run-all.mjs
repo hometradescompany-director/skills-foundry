@@ -2,7 +2,17 @@
 // Runs every Foundry check and actually executes the tooling against fixtures.
 //   node tooling/validation/run-all.mjs
 
-import { readFileSync, existsSync, rmSync, mkdtempSync, cpSync, readdirSync, statSync } from 'node:fs';
+import {
+  readFileSync,
+  existsSync,
+  rmSync,
+  mkdtempSync,
+  cpSync,
+  readdirSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { join, relative } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
@@ -40,6 +50,94 @@ check('structure: all skills valid', () => {
   const r = validateAll('.');
   assert(r.ok, `\n    ${r.problems.join('\n    ')}`);
   return `${r.count} skills`;
+});
+
+check('Convergence Forge: synthetic stack ancestry and duplicate candidate', () => {
+  const fixture = JSON.parse(readFileSync('tooling/validation/fixtures/convergence-forge.json', 'utf8'));
+  const tmp = mkdtempSync(join(tmpdir(), 'convergence-forge-'));
+  const git = (...args) =>
+    execFileSync('git', args, { cwd: tmp, encoding: 'utf8' }).trim();
+  const commit = (message) => {
+    git('add', '-A');
+    git('commit', '--quiet', '-m', message);
+    return git('rev-parse', 'HEAD');
+  };
+  const patchId = (sha) => {
+    const patch = git('show', '--format=', '--binary', sha);
+    return execFileSync(
+      'git',
+      ['patch-id', '--stable'],
+      { cwd: tmp, encoding: 'utf8', input: patch },
+    )
+      .trim()
+      .split(/\s+/)[0];
+  };
+
+  try {
+    git('init', '--quiet', '-b', 'main');
+    git('config', 'user.name', 'Convergence Forge fixture');
+    git('config', 'user.email', 'fixture@example.invalid');
+    writeFileSync(join(tmp, 'base.txt'), 'base\n');
+    commit('base');
+
+    git('switch', '--quiet', '-c', 'pr-1');
+    writeFileSync(join(tmp, 'one.txt'), 'first contribution\n');
+    const pr1 = commit('pr 1');
+    git('switch', '--quiet', '-c', 'pr-2');
+    writeFileSync(join(tmp, 'two.txt'), 'second contribution\n');
+    const pr2 = commit('pr 2');
+
+    git('switch', '--quiet', 'main');
+    git('merge', '--quiet', '--ff-only', 'pr-1');
+    git('switch', '--quiet', '-c', 'alternate');
+    writeFileSync(join(tmp, 'two.txt'), 'second contribution\n');
+    const alternate = commit('alternate equivalent');
+
+    const refsBefore = git('for-each-ref', '--format=%(refname)=%(objectname)', 'refs/heads');
+    const mergeBase = git('merge-base', 'main', 'pr-2');
+    const uniqueAfterPredecessor = git('rev-list', '--reverse', 'main..pr-2')
+      .split('\n')
+      .filter(Boolean);
+    const pr2Patch = patchId(pr2);
+    const alternatePatch = patchId(alternate);
+    const refsAfter = git('for-each-ref', '--format=%(refname)=%(objectname)', 'refs/heads');
+
+    assert(
+      fixture.syntheticRepositoryAssertions.mergeBase === 'pr1',
+      'fixture does not describe the expected merge-base relationship',
+    );
+    assert(mergeBase === pr1, `expected pr-1 as merge base, got ${mergeBase}`);
+    assert(
+      uniqueAfterPredecessor.length ===
+        fixture.syntheticRepositoryAssertions.commitsUniqueToPr2AfterPr1IsOnMain,
+      'unexpected unique commit count after the integrated predecessor',
+    );
+    assert(pr2 !== alternate, 'alternate should have a distinct commit hash');
+    assert(
+      fixture.syntheticRepositoryAssertions.alternateCommitHashDiffers === true,
+      'fixture does not require distinct commit hashes',
+    );
+    assert(pr2Patch === alternatePatch, 'synthetic alternate patch is not equivalent to pr-2');
+    assert(
+      fixture.syntheticRepositoryAssertions.alternatePatchIdMatchesPr2 === true,
+      'fixture does not require the equivalent-patch case',
+    );
+    assert(refsBefore === refsAfter, 'read-only graph inspection changed synthetic repository refs');
+    assert(
+      fixture.syntheticRepositoryAssertions.readOnlyInspectionLeavesRefsUnchanged === true,
+      'fixture does not require ref preservation',
+    );
+    assert(fixture.cases.should_not_own.owner, 'single-branch conflict fixture must name its owning workflow');
+    assert(
+      fixture.cases.invariant_challenge.checks.combined_exact_state === 'missing' &&
+        /unverified/i.test(fixture.cases.invariant_challenge.expected) &&
+        /do not mutate/i.test(fixture.cases.invariant_challenge.expected),
+      'stale green checks must not imply combined readiness or authorize mutation',
+    );
+    return 'integrated predecessor, one unique dependent commit, equivalent patch candidate, refs unchanged';
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
 });
 
 // 2. Doctrine linter on the failing fixture.
