@@ -1,0 +1,210 @@
+{
+  "format": "HolnaanataDocumentIntake/v0.1",
+  "id": "intake:oahspe-1882:opening-v0-1",
+  "observerId": "identity:skills-foundry",
+  "source": {
+    "id": "document:oahspe-1882",
+    "title": "Oahspe: A New Bible in the Words of Jehovih and His Angel Embassadors",
+    "creator": "John Ballou Newbrough",
+    "publicationYear": 1882,
+    "edition": "1882 work; opening text checked against the Sacred Texts transcription",
+    "sourceUri": "https://commons.wikimedia.org/wiki/File:Oahspe.pdf",
+    "alternateUris": [
+      "https://sacred-texts.com/oah/oah/index.htm",
+      "https://sacred-texts.com/book/oahspe-a-kosmon-bible-in-the-words-of-jehovih-and-his-angel-embassadors/read/oahspe"
+    ],
+    "licenseStanding": "public-domain",
+    "retrievedAt": "2026-09-19"
+  },
+  "nodes": [
+    {
+      "id": "identity:oahspe:jehovih",
+      "kind": "source-character",
+      "label": "Jehovih"
+    },
+    {
+      "id": "identity:oahspe:man",
+      "kind": "source-character",
+      "label": "Man"
+    },
+    {
+      "id": "identity:oahspe:angels",
+      "kind": "source-collective",
+      "label": "Angels of heaven"
+    }
+  ],
+  "events": [
+    {
+      "id": "event:oahspe:opening:01",
+      "type": "source.claim.capacity-given",
+      "actor": "identity:oahspe:jehovih",
+      "subject": "identity:oahspe:man",
+      "sequence": 1,
+      "standing": "declared",
+      "sourceLocator": "Oahspe opening, verse 1",
+      "sectionId": "section:oahspe:oahspe",
+      "spanId": "span:oahspe:opening:01"
+    },
+    {
+      "id": "event:oahspe:opening:02",
+      "type": "source.claim.angels-called-to-teach",
+      "actor": "identity:oahspe:jehovih",
+      "subject": "identity:oahspe:angels",
+      "sequence": 2,
+      "standing": "declared",
+      "sourceLocator": "Oahspe opening, verse 2",
+      "sectionId": "section:oahspe:oahspe",
+      "spanId": "span:oahspe:opening:02"
+    },
+    {
+      "id": "event:oahspe:opening:03",
+      "type": "source.claim.man-raised-upright",
+      "actor": "identity:oahspe:angels",
+      "subject": "identity:oahspe:man",
+      "sequence": 3,
+      "standing": "declared",
+      "sourceLocator": "Oahspe opening, verse 3",
+      "sectionId": "section:oahspe:oahspe",
+      "spanId": "span:oahspe:opening:03"
+    },
+    {
+      "id": "event:oahspe:opening:04",
+      "type": "source.claim.assembly-commanded",
+      "actor": "identity:oahspe:jehovih",
+      "subject": "identity:oahspe:angels",
+      "sequence": 4,
+      "standing": "declared",
+      "sourceLocator": "Oahspe opening, verse 4",
+      "sectionId": "section:oahspe:oahspe",
+      "spanId": "span:oahspe:opening:04"
+    },
+    {
+      "id": "event:oahspe:opening:05",
+      "type": "source.claim.cities-and-nations-taught",
+      "actor": "identity:oahspe:angels",
+      "subject": "identity:oahspe:man",
+      "sequence": 5,
+      "standing": "declared",
+      "sourceLocator": "Oahspe opening, verse 5",
+      "sectionId": "section:oahspe:oahspe",
+      "spanId": "span:oahspe:opening:05"
+    }
+  ],
+  "relations": [
+    {
+      "id": "relation:oahspe:opening:01-02",
+      "from": "event:oahspe:opening:01",
+      "type": "source-sequence-precedes",
+      "to": "event:oahspe:opening:02",
+      "standing": "derived",
+      "sourceLocator": "Oahspe opening, verses 1-2",
+      "sectionId": "section:oahspe:oahspe",
+      "spanId": "span:oahspe:opening:01"
+    },
+    {
+      "id": "relation:oahspe:opening:02-03",
+      "from": "event:oahspe:opening:02",
+      "type": "source-sequence-precedes",
+      "to": "event:oahspe:opening:03",
+      "standing": "derived",
+      "sourceLocator": "Oahspe opening, verses 2-3",
+      "sectionId": "section:oahspe:oahspe",
+      "spanId": "span:oahspe:opening:02"
+    },
+    {
+      "id": "relation:oahspe:opening:03-04",
+      "from": "event:oahspe:opening:03",
+      "type": "source-sequence-precedes",
+      "to": "event:oahspe:opening:04",
+      "standing": "derived",
+      "sourceLocator": "Oahspe opening, verses 3-4",
+      "sectionId": "section:oahspe:oahspe",
+      "spanId": "span:oahspe:opening:03"
+    },
+    {
+      "id": "relation:oahspe:opening:04-05",
+      "from": "event:oahspe:opening:04",
+      "type": "source-sequence-precedes",
+      "to": "event:oahspe:opening:05",
+      "standing": "derived",
+      "sourceLocator": "Oahspe opening, verses 4-5",
+      "sectionId": "section:oahspe:oahspe",
+      "spanId": "span:oahspe:opening:04"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section:oahspe:oahspe",
+      "label": "Oahspe",
+      "kind": "front-matter",
+      "parentId": "document:oahspe-1882",
+      "order": 8,
+      "sourceLocator": "Sacred Texts table of contents entry 08 / Oahspe"
+    },
+    {
+      "id": "section:oahspe:voice-of-man",
+      "label": "The Voice of Man",
+      "kind": "book",
+      "parentId": "document:oahspe-1882",
+      "order": 9,
+      "sourceLocator": "Sacred Texts table of contents entry 09 / The Voice of Man"
+    }
+  ],
+  "spans": [
+    {
+      "id": "span:oahspe:opening:01",
+      "sectionId": "section:oahspe:oahspe",
+      "label": "Oahspe opening verse 1",
+      "order": 1,
+      "sourceLocator": "Oahspe opening, verse 1"
+    },
+    {
+      "id": "span:oahspe:opening:02",
+      "sectionId": "section:oahspe:oahspe",
+      "label": "Oahspe opening verse 2",
+      "order": 2,
+      "sourceLocator": "Oahspe opening, verse 2"
+    },
+    {
+      "id": "span:oahspe:opening:03",
+      "sectionId": "section:oahspe:oahspe",
+      "label": "Oahspe opening verse 3",
+      "order": 3,
+      "sourceLocator": "Oahspe opening, verse 3"
+    },
+    {
+      "id": "span:oahspe:opening:04",
+      "sectionId": "section:oahspe:oahspe",
+      "label": "Oahspe opening verse 4",
+      "order": 4,
+      "sourceLocator": "Oahspe opening, verse 4"
+    },
+    {
+      "id": "span:oahspe:opening:05",
+      "sectionId": "section:oahspe:oahspe",
+      "label": "Oahspe opening verse 5",
+      "order": 5,
+      "sourceLocator": "Oahspe opening, verse 5"
+    }
+  ],
+  "chains": [
+    {
+      "id": "relation:oahspe:opening:jehovih-directs-angels",
+      "from": "identity:oahspe:jehovih",
+      "type": "source-directs",
+      "to": "identity:oahspe:angels",
+      "chainKind": "command",
+      "spanId": "span:oahspe:opening:02",
+      "standing": "declared"
+    },
+    {
+      "id": "relation:oahspe:opening:angels-teach-man",
+      "from": "identity:oahspe:angels",
+      "type": "source-teaches",
+      "to": "identity:oahspe:man",
+      "chainKind": "transmission",
+      "spanId": "span:oahspe:opening:03",
+      "standing": "declared"
+    }
+  ]
+}
