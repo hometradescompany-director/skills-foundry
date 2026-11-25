@@ -6,8 +6,8 @@ Status: proposed. Review for #91 and #109. No runtime contract or activation is 
 
 | Responsibility | Current owner and evidence |
 | --- | --- |
-| Federation identity, authority decisions, and accepted event custody within the declared seam | [Atlas federation declaration](https://github.com/hometradescompany-director/atlas/blob/a240532f00400312d66e9b90bdf6a6b6be01f833f7a0b8e3cdfe6e7c4960da5924db78c25263f2a7/src/modules/software/federation-repository-declarations.ts) |
-| Residence, readiness, local admission, and resident handoffs | [Swarm Home Hub Atlas federation](https://github.com/hometradescompany-director/Swarm-Home-Hub/blob/aab8e3cdfe6e7c4960da5924db78c25263f2a7/docs/ATLAS_FEDERATION.md) and [handshake contract](https://github.com/hometradescompany-director/Swarm-Home-Hub/blob/aab8e3cdfe6e7c4960da5924db78c25263f2a7/docs/FEDERATION_HANDSHAKE_V1.md) |
+| Federation identity, authority decisions, and accepted event custody within the declared seam | [Atlas federation declaration](https://github.com/hometradescompany-director/atlas/blob/a240532f00400312d66e9b90bdf6a6b6be01f833/src/modules/software/federation-repository-declarations.ts) |
+| Residence, readiness, local admission, and resident handoffs | [Swarm Home Hub Atlas federation](https://github.com/hometradescompany-director/Swarm-Home-Hub/blob/f7a0b8e3cdfe6e7c4960da5924db78c25263f2a7/docs/ATLAS_FEDERATION.md) and [handshake contract](https://github.com/hometradescompany-director/Swarm-Home-Hub/blob/f7a0b8e3cdfe6e7c4960da5924db78c25263f2a7/docs/FEDERATION_HANDSHAKE_V1.md) |
 | Procedure, validation, and packaging for reusable skills | Skills Foundry, as recorded in the Atlas federation declaration |
 | Generic message schema and recipient interruption policy | Ownership is open. Existing federation admission covers a declared work or residence boundary. The Atlas quick-message route is a template UI. Neither establishes custody of a generic messaging contract. |
 
