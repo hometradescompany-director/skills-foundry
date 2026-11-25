@@ -15,4 +15,35 @@ describe('Holoñata identity registry', () => {
     expect(identityRegistryFindings(collision).some((x) => x.includes('alias collision'))).toBe(true);
     expect(identityRegistryFindings(identities, [{ fromId: 'identity:atlas', intoId: 'identity:alice', evidenceRef: '', at: '2026-09-18' }])).toContain('identity merge requires evidence');
   });
+  test('resolves repeated alias values only within an explicit namespace version', () => {
+    const federated = [
+      ...identities,
+      {
+        id: 'identity:atlas-v2',
+        kind: 'system',
+        aliases: [
+          {
+            value: 'Atlas',
+            namespace: 'partner',
+            version: '2.0',
+            evidenceRef: 'event:3',
+          },
+        ],
+      },
+    ];
+
+    expect(resolveIdentity('Atlas', federated)).toBeUndefined();
+    expect(
+      resolveIdentity('Atlas', federated, {
+        namespace: 'name',
+        version: '1.0',
+      })?.id,
+    ).toBe('identity:atlas');
+    expect(
+      resolveIdentity('Atlas', federated, {
+        namespace: 'partner',
+        version: '2.0',
+      })?.id,
+    ).toBe('identity:atlas-v2');
+  });
 });

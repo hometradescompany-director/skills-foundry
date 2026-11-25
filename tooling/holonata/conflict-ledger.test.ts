@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 import {
+  appendClaimCorrection,
   appendConflictResolution,
   conflictLedgerFindings,
+  correctionLedgerFindings,
   detectDirectConflictCandidates,
   projectConflict,
   type ConflictResolution,
@@ -200,5 +202,53 @@ describe('HOLNAANATA conflict ledger', () => {
         older,
       ),
     ).toThrow('precedes latest resolution');
+  });
+
+  test('corrections append a provenance-linked successor without replacing either claim', () => {
+    const originalClaims = claims();
+    const replacement: SemanticClaim = {
+      ...originalClaims[0]!,
+      id: 'claim:left-corrected',
+      valueRef: 'status:pending',
+      observedAt: '2026-09-19T00:04:00Z',
+      provenanceRef: 'prov:left-corrected',
+    };
+    const allClaims = [...originalClaims, replacement];
+    const originalCorrections: Parameters<typeof appendClaimCorrection>[1] = [];
+    const corrections = appendClaimCorrection(allClaims, originalCorrections, {
+      id: 'correction:left',
+      correctedClaimRef: 'claim:left',
+      replacementClaimRef: replacement.id,
+      sourceRef: 'source:correction',
+      provenanceRef: 'prov:correction',
+      at: '2026-09-19T02:00:00+02:00',
+      effect: 'corrects',
+    });
+
+    expect(corrections[0]?.at).toBe('2026-09-19T00:00:00.000Z');
+    expect(corrections[0]?.correctedClaimRef).toBe('claim:left');
+    expect(corrections[0]?.replacementClaimRef).toBe(replacement.id);
+    expect(originalCorrections).toEqual([]);
+    expect(allClaims.map((claim) => claim.id)).toContain('claim:left');
+    expect(allClaims.map((claim) => claim.id)).toContain(replacement.id);
+    expect(correctionLedgerFindings(allClaims, corrections)).toEqual([]);
+  });
+
+  test('corrections reject missing source links and self-replacement', () => {
+    const correction = {
+      id: 'correction:invalid',
+      correctedClaimRef: 'claim:left',
+      replacementClaimRef: 'claim:left',
+      sourceRef: '',
+      provenanceRef: '',
+      at: '2026-09-19T00:04:00Z',
+      effect: 'supersedes' as const,
+    };
+
+    expect(correctionLedgerFindings(claims(), [correction])).toEqual([
+      'correction:invalid: correction cannot target itself',
+      'correction:invalid: sourceRef is required',
+      'correction:invalid: provenanceRef is required',
+    ]);
   });
 });

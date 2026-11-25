@@ -32,6 +32,20 @@ export interface TransformationFieldQuery {
   eventRefs?: readonly string[];
 }
 
+export const MAX_SCOPED_TRANSFORMATION_QUERY_LIMIT = 1000;
+
+export interface ScopedTransformationFieldQueryPlan {
+  scope: readonly string[];
+  standing?: readonly SemanticStanding[];
+  limit: number;
+}
+
+export interface ScopedTransformationFieldQueryReceipt {
+  plan: ScopedTransformationFieldQueryPlan;
+  query: TransformationFieldQueryReceipt;
+  truncated: boolean;
+}
+
 export interface TransformationFieldEventResult {
   eventRef: string;
   kind: TransformationKind;
@@ -204,6 +218,48 @@ export function transformationFieldQuery(
     ambiguousTimestampGroups,
     authorityGranted: false,
     occurrenceClaimed: false,
+  };
+}
+
+export function scopedTransformationFieldQuery(
+  doc: HIRDocument,
+  plan: ScopedTransformationFieldQueryPlan,
+): ScopedTransformationFieldQueryReceipt {
+  if (
+    plan.scope.length === 0 ||
+    plan.scope.some((eventRef) => !eventRef.trim())
+  ) {
+    throw new Error('query scope must contain at least one event reference');
+  }
+  if (
+    !Number.isInteger(plan.limit) ||
+    plan.limit < 1 ||
+    plan.limit > MAX_SCOPED_TRANSFORMATION_QUERY_LIMIT
+  ) {
+    throw new Error(
+      `query limit must be an integer in 1..${MAX_SCOPED_TRANSFORMATION_QUERY_LIMIT}`,
+    );
+  }
+
+  const scopedEvents = transformationFieldQuery(doc, {
+    eventRefs: [...new Set(plan.scope)],
+    ...(plan.standing ? { standing: plan.standing } : {}),
+  });
+  const results = scopedEvents.results.slice(0, plan.limit);
+  const query = {
+    ...scopedEvents,
+    matchedEventRefs: results.map((result) => result.eventRef),
+    results,
+  };
+
+  return {
+    plan: {
+      scope: [...plan.scope],
+      ...(plan.standing ? { standing: [...plan.standing] } : {}),
+      limit: plan.limit,
+    },
+    query,
+    truncated: scopedEvents.results.length > plan.limit,
   };
 }
 

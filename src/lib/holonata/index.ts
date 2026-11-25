@@ -54,3 +54,6 @@ export * from './counterfactual-interventions';
 export * from './import-boundary';
 export * from './resource-budgets';
 export * from './projection-safety';
+export * from './schema-migrations';
+export * from './namespace-federation';
+export * from './receipt-chain';

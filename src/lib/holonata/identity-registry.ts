@@ -1,6 +1,7 @@
 export interface IdentityAlias { value: string; namespace: string; version: string; evidenceRef: string; }
 export interface CanonicalIdentity { id: string; kind: string; aliases: readonly IdentityAlias[]; }
 export interface IdentityMerge { fromId: string; intoId: string; evidenceRef: string; at: string; }
+export interface IdentityAliasScope { namespace: string; version: string; }
 
 export function identityRegistryFindings(identities: readonly CanonicalIdentity[], merges: readonly IdentityMerge[] = []): string[] {
   const findings: string[] = [];
@@ -26,9 +27,20 @@ export function identityRegistryFindings(identities: readonly CanonicalIdentity[
   return findings;
 }
 
-export function resolveIdentity(value: string, identities: readonly CanonicalIdentity[]): CanonicalIdentity | undefined {
+export function resolveIdentity(
+  value: string,
+  identities: readonly CanonicalIdentity[],
+  scope?: IdentityAliasScope,
+): CanonicalIdentity | undefined {
   const direct = identities.find((identity) => identity.id === value);
   if (direct) return direct;
-  const matches = identities.filter((identity) => identity.aliases.some((alias) => alias.value === value));
+  const matches = identities.filter((identity) =>
+    identity.aliases.some(
+      (alias) =>
+        alias.value === value &&
+        (!scope ||
+          (alias.namespace === scope.namespace && alias.version === scope.version)),
+    ),
+  );
   return matches.length === 1 ? matches[0] : undefined;
 }
