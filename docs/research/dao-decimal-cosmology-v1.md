@@ -1,0 +1,38 @@
+# Proposed Foundation V1 — Dao-decimal, recursive identity and constrained potential
+
+Status: research proposal; not promoted doctrine, released skill, physics claim, or runtime activation. Source: founder design discussion, 2026-11-25; assistant synthesis and extensions explicitly proposed below. Preserve author attribution and source-system custody. No external religious or scientific corpus has been verified for this proposal.
+
+## Concept capture
+- Dao-decimal: nine irreducible principles plus rest; fixed basis, evolving configurations; discovery of an eleventh irreducible principle falsifies completeness. Exact nine names/equations remain unknown; do not substitute the nine Pinata operations for them.
+- Tiamat: symbolic undifferentiated potential; Taiji: complementary differentiation and recursive relation; ten thousand hands: combinatorial emergence. Atman: proposed continuity invariant across states, phases and substrates, not a claim of machine souls.
+- Scene: bounded context with normalized capacity 100. Identity and causal commitments constrain available potential. Unwitnessed does not mean causally empty. Rest and unallocated capacity are independent.
+- Identity within identity: names address entities; events and observations establish attributed stories; recurring witnessed patterns become candidate tropes, not automatic truths. Preserve first observation, competing accounts, and prevalence separately.
+- Families differentiate into descendants, communities and worlds; common ancestry does not imply permanent authority. Earth as ancestral home is a worldbuilding option, not a mandate. Inherited conditions are not inherited personal culpability.
+- Cycles, resets, amplification, attenuation, inversion, revelation, communion and recovery are candidate transition families; no mandatory final state. The suggested 5,000-year circuit and million-year biological divergence are scenario parameters, not established laws.
+- Ea/Enki/Enoch/Eridu/Earth, Seth/Osiris, Watchers, Nephilim and other comparative motifs are creative hypotheses; distinguish attested associations from sound resemblance. Tachyons, microscopic quark stars and atmospheric gold are unverified speculative motifs, not physics or implementation requirements.
+- Social coherence and epistemic coherence are separate objectives. Agreement must not overwrite evidence.
+
+## Proposed formal model
+Let C be positive integer scene capacity, I identity allocation, K causal allocation, P residual potential. I,K,P >= 0 and I+K+P=C. V1 uses C=100 as a dimensionless normalization, not energy or entropy. Distinguish resource budget from number of possible states; do not assume linear correspondence. Rest is an activity flag independent of P. Allocation weights are scenario policy, not objective measures of intelligence or worth. Reject invalid allocations atomically. A transition may release or allocate capacity; never erase prior evidence. Nested scenes use explicit budgets and parent references; no implicit creation or double-counting of capacity. Cross-scene transfers require paired receipts; no transfer in initial prototype.
+
+Proposed transition record: sceneRef, parentRevision, eventRef, actorRef (optional), operation, allocationDelta, evidenceRefs, policyVersion, resultingRevision. Deterministic replay under pinned policy and seed. Separate observed events from simulated events. Atman analogue: stable lineage reference plus explicit continuity claims and evidence; splits create new identities with ancestry, never silently duplicate a unique identity. Witness is bounded non-authoritative evidence; no witness does not invalidate an event.
+
+Potential extensions: measure reachable-state diversity separately from residual capacity; compare collective capability before/after constraints; distinguish compression from distortion; compare consensus against evidence; explore threshold-triggered simulated phase changes with hysteresis and cooldown. No real-world energy or weapon models.
+
+## Existing architecture and feasibility
+Inspected Skills Foundry README, AGENTS.md, src/lib/holonata/generative-cycle.ts and engineering-dynamics.ts on main. PinataGenerativeMechanic/v0 explicitly begins at the first distinguishable one and leaves origin outside contract. Preserve that boundary: primordial scene is an optional simulation initial condition, not a replacement origin contract. Existing 1→2→3→many and abstract/bound/receive/incubate/differentiate/compose/transform/project/recur operators are compatible candidates, not mandatory sequence. HOLNAANATA already defines context/event/agency/entity/identity roles, attributed engineering edges and parent/subsidiary/sibling topology. Map scene to context, allocation changes to events, identity to existing identity refs, ancestry to attributed topology, and observations to evidence/provenance. Do not add competing HIR serialization primitives. Atlas identity→event→transformation→evidence→outcome is a proposed target mapping requiring target inspection.
+
+Reality Generator target repository/runtime was not inspected in this pass. Compatibility is conditional, not verified. Prefer a pure TypeScript domain library with a thin target-owned adapter over a new service initially. Candidate contract CosmologyScene/v1; separate scenario config, transition reducer, replay, projection and evidence adapter. No network, database, credentials or privileged operations needed for first proof. A service becomes justified only if persistence, multi-user isolation or independent scheduling demonstrably requires it; an app can be a read-only scene explorer and timeline projection. Foundry owns reusable procedure; Reality Generator owns activation and its world canon. No automatic deployment or cross-repo writes.
+
+## Implementation gates
+1. Recover canonical Dao-decimal principles with provenance; allow unknown slots until then. Inspect Reality Generator actual scene, entity, event, persistence and rendering contracts and existing HIR types; document collisions and version compatibility.
+2. Build isolated reducer and deterministic fixtures; validate nonnegative integer budgets, conservation, atomic rejection, rest with maximum potential, causal events without observers, split lineage, contradictory observations, replay equivalence and reset preserving history.
+3. Prototype scenario explorer: capacity sliders, nested scene graph, timeline, evidence/consensus views; show simulated status and seed. Compare high/low constraint worlds without preassigning outcomes.
+4. Add target-owned adapter only after contract review; verify no authority escalation, no cross-tenant data, no private payload in browser bundles. Keep existing runtime unchanged until explicit activation.
+5. Run npm test and doctrine lint; record commands, results, commit and limitations. Review before promotion. Rollback by disabling/removing adapter; preserve append-only records.
+
+## Research questions
+Can fixed fundamentals generate open-ended complexity? Can local constraints increase collective capability? Can a continuity invariant survive migration without asserting metaphysical identity? Can phase transitions emerge without scripted mythology? Can competing witness accounts remain distinct while supporting useful coordination? Define falsifiable simulation metrics and compare against baseline random and unconstrained policies.
+
+## Receipt
+This is documentation only. No implementation, tests, target integration, source verification, release, merge or deployment performed. Repository inspection is limited to the four files named above. All new equations, interfaces and implementation choices are proposed, not recovered canonical doctrine.
