@@ -17,4 +17,4 @@ This skill is advisory. It never authorises execution or overrides target-platfo
 9. Reconcile uncertain acknowledgements before repeating externally visible operations. Never duplicate payments, messages or mutations on timeout alone.
 10. Preserve competing hypotheses, timestamps, refusals and final outcome. A failed route is a receipt, not a verdict.
 
-The accompanying decision-matrix design is retained in the conversation artifact `causality-gundam-multipath-addon.zip`. Codex should migrate the complete specification and tests into the plugin repository before release.
+Read the [decision matrix](references/decision-matrix.md) for the scoring model, dispatch boundaries, and acceptance scenarios.
