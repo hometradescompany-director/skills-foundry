@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { artifacts, targets, describeMaybe } from "@/lib/foundry";
+import { WorkbenchDemo } from "@/components/WorkbenchDemo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -177,6 +178,8 @@ function FoundryIndex() {
           <FoundryLineage />
         </div>
       </header>
+
+      <WorkbenchDemo />
 
       <div className="mx-auto max-w-6xl px-6 py-12">
         <div className="mb-5 flex items-end justify-between gap-5">
