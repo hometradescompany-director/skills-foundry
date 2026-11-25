@@ -14,7 +14,7 @@ const normalizedTime = (value: string): string => {
   return new Date(parsed).toISOString();
 };
 
-const receiptBytes = (receipt: ContinuityReceipt): Uint8Array =>
+const receiptBytes = (receipt: ContinuityReceipt) =>
   new TextEncoder().encode(
     JSON.stringify([
       receipt.id,
@@ -39,10 +39,16 @@ export async function hashReceipt(
 
 export async function receiptFindings(
   receipts: readonly ContinuityReceipt[],
+  expectedHeadHash?: string,
 ): Promise<string[]> {
   const findings: string[] = [];
   const ids = new Set<string>();
   let previousAt = Number.NEGATIVE_INFINITY;
+
+  if (receipts.length === 0) {
+    findings.push('receipt chain requires at least one receipt');
+    return findings;
+  }
 
   for (let index = 0; index < receipts.length; index += 1) {
     const receipt = receipts[index]!;
@@ -100,6 +106,20 @@ export async function receiptFindings(
     }
     if (receipt.previousHash !== expectedPreviousHash) {
       findings.push(`${receipt.id}: broken receipt chain`);
+    }
+  }
+
+  if (!expectedHeadHash) {
+    findings.push('expected head hash is required');
+  } else if (!/^[a-f0-9]{64}$/.test(expectedHeadHash)) {
+    findings.push('expected head hash must be a SHA-256 digest');
+  } else {
+    try {
+      if (expectedHeadHash !== (await hashReceipt(receipts.at(-1)!))) {
+        findings.push('receipt head does not match expected hash');
+      }
+    } catch {
+      findings.push('receipt head is incomplete');
     }
   }
 

@@ -137,8 +137,9 @@ standing. Neither linked receipts into a tamper-evident ordered sequence.
 
 **Disposition — integrated:** add an ordered SHA-256 continuity receipt chain
 using Web Crypto, with predecessor linkage and timestamp checks. The module
-contains no Node-only imports; a digest establishes byte continuity, not
-payload truth or authority.
+contains no Node-only imports. Verification also requires a separately retained
+expected head hash so mutations to the final receipt are detectable; a digest
+establishes byte continuity, not payload truth or authority.
 
 ## Evidence and limits
 

@@ -22,7 +22,7 @@ describe('Holoñata continuity receipt chain', () => {
       at: '2026-09-20T00:01:00Z',
     };
 
-    expect(await receiptFindings([first, second])).toEqual([]);
+    expect(await receiptFindings([first, second], await hashReceipt(second))).toEqual([]);
     expect(await hashReceipt(first)).toMatch(/^[a-f0-9]{64}$/);
   });
 
@@ -36,11 +36,37 @@ describe('Holoñata continuity receipt chain', () => {
     };
 
     expect(
-      await receiptFindings([{ ...first, payloadHash: 'payload:changed' }, second]),
+      await receiptFindings(
+        [{ ...first, payloadHash: 'payload:changed' }, second],
+        await hashReceipt(second),
+      ),
     ).toContain('receipt:second: broken receipt chain');
     expect(
-      await receiptFindings([first, { ...second, previousHash: undefined }]),
+      await receiptFindings(
+        [first, { ...second, previousHash: undefined }],
+        await hashReceipt(second),
+      ),
     ).toContain('receipt:second: previousHash is required');
+  });
+
+  test('detects mutation of the final receipt using an independently retained head hash', async () => {
+    const second: ContinuityReceipt = {
+      id: 'receipt:second',
+      previousHash: await hashReceipt(first),
+      payloadHash: 'payload:second',
+      actorRef: 'actor:two',
+      at: '2026-09-20T00:01:00Z',
+    };
+
+    expect(
+      await receiptFindings(
+        [first, { ...second, actorRef: 'actor:changed' }],
+        await hashReceipt(second),
+      ),
+    ).toContain('receipt head does not match expected hash');
+    expect(await receiptFindings([first, second])).toContain(
+      'expected head hash is required',
+    );
   });
 
   test('requires a complete chain origin and valid receipt timestamps', async () => {
@@ -53,11 +79,12 @@ describe('Holoñata continuity receipt chain', () => {
           actorRef: 'actor:three',
           at: 'not-a-time',
         },
-      ]),
+      ], 'trusted-head'),
     ).toEqual([
       'receipt:first: first receipt cannot name a predecessor',
       'receipt:invalid: receipt at must be a valid timestamp',
       'receipt:invalid: previousHash is required',
+      'expected head hash must be a SHA-256 digest',
     ]);
   });
 });
