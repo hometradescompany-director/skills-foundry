@@ -1,0 +1,8 @@
+# Security and recovery design
+Treat browser, network, clients and identity assertions as untrusted until verified. Require unpredictable short-lived single-use server challenges bound to ceremony and session; verify origin, RP ID, signature, user verification and credential ownership using a maintained WebAuthn library. Handle authenticator counters according to library guidance, including synced credentials. Store public keys and credential metadata only; never store fingerprints, face scans or private keys. Use secure HttpOnly cookies, session rotation, CSRF protections, rate limits, revocation and short-lived scoped tokens. Do not log secrets or raw authentication payloads.
+
+## Recovery
+Enroll multiple independent credentials while authenticated with fresh verification. Offer offline high-entropy single-use recovery codes stored hashed, and hardware keys. Recovery must not rely on a fingerprint on an unregistered device, email alone for privileged accounts, or a single cloud provider. Apply notification, cooldown and additional independent approval for privileged recovery. Revoke lost credentials and affected sessions. Test device loss, stolen session, replay, phishing, account enumeration, recovery abuse and cross-tenant access.
+
+## Founder enrollment
+Verify founder identity through an existing trusted administrative process before binding the first credential. Require a second independent credential and offline recovery material before enabling privileged operations. No hardcoded founder identity, biometric collection, permanent superuser bypass or automatic authority escalation. Founder status and permissions are separately governed. Never commit recovery material.
