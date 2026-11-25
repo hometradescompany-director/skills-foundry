@@ -56,6 +56,23 @@ export interface ConflictResolution {
   note?: string;
 }
 
+export type ClaimCorrectionEffect =
+  | 'corrects'
+  | 'narrows'
+  | 'renames'
+  | 'reattributes'
+  | 'supersedes';
+
+export interface ClaimCorrection {
+  id: string;
+  correctedClaimRef: string;
+  replacementClaimRef: string;
+  sourceRef: string;
+  provenanceRef: string;
+  at: string;
+  effect: ClaimCorrectionEffect;
+}
+
 export interface ConflictProjection {
   contract: typeof HOLNAANATA_CONFLICT_LEDGER_CONTRACT;
   conflict: SemanticConflict;
@@ -176,6 +193,70 @@ export function conflictLedgerFindings(
   }
 
   return findings;
+}
+
+export function correctionLedgerFindings(
+  claims: readonly SemanticClaim[],
+  corrections: readonly ClaimCorrection[],
+): string[] {
+  const findings: string[] = [];
+  const claimIds = new Set(claims.map((claim) => claim.id));
+  const correctionIds = new Set<string>();
+  let previousAt = Number.NEGATIVE_INFINITY;
+
+  for (const correction of corrections) {
+    if (!correction.id) findings.push('correction id is required');
+    if (correctionIds.has(correction.id)) {
+      findings.push(`duplicate correction id: ${correction.id}`);
+    }
+    correctionIds.add(correction.id);
+
+    if (!claimIds.has(correction.correctedClaimRef)) {
+      findings.push(
+        `${correction.id}: unknown corrected claim ${correction.correctedClaimRef}`,
+      );
+    }
+    if (!claimIds.has(correction.replacementClaimRef)) {
+      findings.push(
+        `${correction.id}: unknown replacement claim ${correction.replacementClaimRef}`,
+      );
+    }
+    if (correction.correctedClaimRef === correction.replacementClaimRef) {
+      findings.push(`${correction.id}: correction cannot target itself`);
+    }
+    if (!correction.sourceRef) findings.push(`${correction.id}: sourceRef is required`);
+    if (!correction.provenanceRef) {
+      findings.push(`${correction.id}: provenanceRef is required`);
+    }
+    if (!correction.at || !Number.isFinite(Date.parse(correction.at))) {
+      findings.push(`${correction.id}: at must be a valid timestamp`);
+    } else {
+      const currentAt = Date.parse(correction.at);
+      if (currentAt < previousAt) {
+        findings.push(`${correction.id}: correction ledger is not append-ordered`);
+      }
+      previousAt = currentAt;
+    }
+  }
+
+  return findings;
+}
+
+export function appendClaimCorrection(
+  claims: readonly SemanticClaim[],
+  corrections: readonly ClaimCorrection[],
+  correction: ClaimCorrection,
+): ClaimCorrection[] {
+  const next = [...corrections, correction];
+  const findings = correctionLedgerFindings(claims, next);
+  if (findings.length > 0) {
+    throw new Error(`Invalid claim correction: ${findings.join(', ')}`);
+  }
+
+  return [
+    ...corrections,
+    { ...correction, at: iso(correction.at, 'at') },
+  ];
 }
 
 export function detectDirectConflictCandidates(

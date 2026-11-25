@@ -6,6 +6,7 @@ import {
 } from '../../src/lib/holonata/holon-transformation';
 import {
   reconstructActiveBoundary,
+  scopedTransformationFieldQuery,
   transformationFieldQuery,
 } from '../../src/lib/holonata/transformation-field-query';
 
@@ -150,5 +151,36 @@ describe('Holoñata transformation field query', () => {
         to: '2026-09-20T08:00:00+10:00',
       }),
     ).toThrow('query.from must not be later than query.to');
+  });
+
+  test('scoped query plans bound results and retain standing filters', () => {
+    const receipt = scopedTransformationFieldQuery(fixture(), {
+      scope: ['event:fuse-ab', 'event:fuse-cd', 'event:fuse-all'],
+      standing: ['observed'],
+      limit: 1,
+    });
+
+    expect(receipt.query.matchedEventRefs).toEqual(['event:fuse-ab']);
+    expect(receipt.query.results).toHaveLength(1);
+    expect(receipt.truncated).toBe(true);
+    expect(receipt.plan.scope).toHaveLength(3);
+  });
+
+  test('scoped query plans reject empty scope and out-of-range limits', () => {
+    expect(() =>
+      scopedTransformationFieldQuery(fixture(), { scope: [], limit: 1 }),
+    ).toThrow('query scope');
+    expect(() =>
+      scopedTransformationFieldQuery(fixture(), {
+        scope: ['event:fuse-ab'],
+        limit: 1001,
+      }),
+    ).toThrow('query limit');
+    expect(() =>
+      scopedTransformationFieldQuery(fixture(), {
+        scope: ['event:fuse-ab'],
+        limit: 1.5,
+      }),
+    ).toThrow('query limit');
   });
 });
