@@ -1,0 +1,51 @@
+{
+  "name": "dependency-triage",
+  "displayName": "Dependency Triage",
+  "artifactClass": "skill",
+  "version": "1.0.0",
+  "lifecycleStatus": "draft",
+  "source": {
+    "project": "Personal Dependency Triage skill",
+    "projectId": {
+      "state": "unknown"
+    },
+    "snapshotOrCommit": "fecc680",
+    "paths": [
+      "SKILL.md"
+    ],
+    "harvestedAt": "2026-11-26",
+    "evidenceStatus": "known"
+  },
+  "lineage": {
+    "predecessor": {
+      "state": "unknown"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "compatibility": {
+    "targets": [
+      "generic"
+    ],
+    "runtimeRequirements": []
+  },
+  "dependencies": [],
+  "tests": {
+    "status": "Personal skill structure validated; Foundry behavior fixtures authored",
+    "lastVerified": "2026-11-26"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched"
+  },
+  "transformationNotes": "Preserved the evidence-first workflow and added Foundry metadata, operational examples, and behavior fixtures."
+}
