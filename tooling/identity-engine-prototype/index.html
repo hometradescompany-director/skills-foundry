@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Isolated localhost WebAuthn contract prototype for the Foundry Identity Engine."
+    />
+    <title>Foundry Identity Engine Prototype</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Skills Foundry tooling</p>
+        <h1>Identity Engine prototype</h1>
+        <p class="lede">
+          Disposable localhost passkey registration and authentication. This
+          surface grants no application authority and stores no biometric or
+          private-key material.
+        </p>
+      </header>
+
+      <section aria-labelledby="browser-heading" class="panel">
+        <h2 id="browser-heading">Browser readiness</h2>
+        <p id="browser-status" role="status">Checking WebAuthn support…</p>
+      </section>
+
+      <section aria-labelledby="session-heading" class="panel">
+        <h2 id="session-heading">Prototype session</h2>
+        <dl>
+          <div><dt>Session</dt><dd id="session-kind">Loading…</dd></div>
+          <div><dt>Principal</dt><dd id="principal-name">None</dd></div>
+          <div><dt>Authority</dt><dd>Not granted</dd></div>
+        </dl>
+        <div class="actions">
+          <button id="local-session" type="button">
+            Start local prototype session
+          </button>
+          <button id="logout" type="button" class="secondary">Sign out</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="ceremony-heading" class="panel">
+        <h2 id="ceremony-heading">Passkey ceremonies</h2>
+        <div class="actions">
+          <button id="register" type="button">Register passkey</button>
+          <button id="authenticate" type="button">Sign in with passkey</button>
+        </div>
+        <p class="hint">
+          Credentials enrolled here are scoped to the configured prototype RP
+          and disappear from server state when the process stops.
+        </p>
+      </section>
+
+      <section aria-labelledby="credentials-heading" class="panel">
+        <h2 id="credentials-heading">Credential metadata</h2>
+        <ul id="credentials">
+          <li>No credentials in this process.</li>
+        </ul>
+      </section>
+
+      <p id="operation-status" class="operation" role="status" aria-live="polite">
+        Ready.
+      </p>
+    </main>
+    <script type="module" src="/src/client.ts"></script>
+  </body>
+</html>
