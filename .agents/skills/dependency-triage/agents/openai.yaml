@@ -1,0 +1,9 @@
+display_name: Dependency Triage
+summary: Diagnose app failures across configuration, authorization, DNS, and dependent services.
+category: operations
+artifact_class: skill
+when_to_use:
+  - A failed operation crosses several app or service boundaries
+  - Environments disagree or an integration appears connected but fails at runtime
+when_not_to_use:
+  - Planning prerequisite order for a roadmap with no failing operation

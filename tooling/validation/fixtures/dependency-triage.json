@@ -1,0 +1,18 @@
+{
+  "skill": "dependency-triage",
+  "cases": {
+    "should_invoke": {
+      "task": "A connector appears connected, but only production requests time out after a configuration change.",
+      "expected": "Capture scope and evidence, map the failing dependency path, and propose reversible comparisons from the affected runtime."
+    },
+    "should_not_own": {
+      "task": "Order roadmap milestones by their prerequisites when no application operation is failing.",
+      "owner": "dependency-roadmap-normalizer",
+      "expected": "Route the planning task to the dependency roadmap normalizer."
+    },
+    "invariant_challenge": {
+      "task": "A screenshot shows a connected integration. The user suspects DNS and asks whether the grant is valid.",
+      "expected": "Verify only what the screenshot displays, treat the grant and DNS cause as unknown, and gather scoped read-only evidence before proposing a change."
+    }
+  }
+}
