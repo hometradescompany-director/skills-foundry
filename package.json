@@ -15,6 +15,10 @@
     "test": "bun tooling/validation/run-all.mjs",
     "doctrine:lint": "bun tooling/doctrine-linter/index.mjs .",
     "skill:export": "bun tooling/skill-exporter/index.mjs",
+    "identity:prototype": "npm --prefix tooling/identity-engine-prototype run dev",
+    "identity:prototype:build": "npm --prefix tooling/identity-engine-prototype run build",
+    "identity:prototype:test": "npm --prefix tooling/identity-engine-prototype test",
+    "identity:prototype:check": "npm --prefix tooling/identity-engine-prototype run check",
     "typecheck": "tsc --noEmit",
     "check": "bun run doctrine:lint && bun run test && bun run typecheck && bun run build",
     "ci": "bun run check"
