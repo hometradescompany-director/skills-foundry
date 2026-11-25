@@ -12,18 +12,27 @@ plugin payloads.
 
 Source: [Temporal semantics for Holoñata](https://github.com/hometradescompany-director/skills-foundry/pull/15).
 
-**Existing owner:** `src/lib/holonata/event-ledger.ts` (`SemanticEvent`,
-`eventLedgerFindings`).
+**Existing owners:** `src/lib/holonata/types.ts` (`TemporalAnchor`) and
+`schema.ts` own HIR temporal shape; `reality-format.ts` owns timeline ordering;
+`transformation-field-query.ts` owns transformation time windows.
+`src/lib/holonata/event-ledger.ts` separately owns `SemanticEvent` timestamps.
 
-**Mainline coverage:** events already distinguish `occurredAt` from
-`recordedAt`, but there was no observation/capture time or canonical timestamp
-comparison.
+**Mainline coverage:** HIR anchors carry sequence, point/interval strings, and
+clock metadata; the reality timeline sorts those anchors, while transformation
+queries require one unambiguous `at` anchor. The separate event ledger already
+distinguishes `occurredAt` from `recordedAt`. None provides observation/capture
+fields or normalized instant comparisons for that event-ledger contract.
 
 **Disposition — integrated:** retain the existing event ledger as owner, add
 optional observation and capture times, normalize all supplied times to UTC in
 a returned projection, and compare ordering by instant. Event inputs are not
 modified. Focused tests cover normalization, impossible capture ordering,
-ingestion ordering, and invalid timestamps.
+ingestion ordering, and invalid timestamps. Canonical HIR anchors and reality
+timeline behavior are unchanged.
+
+**Owner decision needed:** decide whether timestamp validation and
+normalization should also apply to canonical HIR anchors and reality timeline
+ordering, or remain scoped to the event-ledger ingestion contract.
 
 ### PR #16 — Correction ledger
 
@@ -61,6 +70,9 @@ existing unplanned query behavior remains compatible.
 **Owner decision needed:** the source proposal's `includeSuperseded` flag has no
 defined meaning for transformation-event queries. Decide whether this belongs
 to a future claim/evidence query owner before adding it; it is not inferred here.
+Also decide whether PR #18 is limited to transformation-field queries or
+intends a broader query API across HIR record types; no general query owner is
+established by the current modules.
 
 ### PR #22 — Schema migration contracts
 
