@@ -27,3 +27,16 @@ Begin with deterministic offline validation over a versioned envelope and explic
 - Review the draft contract and recipient policy against the confirmed boundaries. Keep initial verification synthetic and omit network dispatch, deployment, and configuration changes.
 
 Keep #91 open until the implementation has its own reviewed evidence.
+
+## Remaining gates (#110)
+
+The offline baseline landed in Atlas #280 (shared contract) and [Swarm Home Hub #514](https://github.com/hometradescompany-director/Swarm-Home-Hub/pull/514) (local recipient policy, head `fbbe75e6620635c6fe276b988994328ee678d7d9`). Swarm #514 adds `evaluateRecipientMessage`, which refuses without consent, batches liveness, quiet-hours and non-urgent candidates, and carries no transport status. The Atlas pull requests could not be read from this repository's tooling, so their state below is as reported in #110 and is not independently verified.
+
+| Gate | Owner | Status | Exit evidence |
+| --- | --- | --- | --- |
+| Receipt projection and state isolation | Atlas | Draft Atlas #281. Three focused cases passed under Node's test runner. | Native Atlas CI result reviewed and recorded. |
+| Synthetic integration | Atlas contract with Swarm policy | Open | Atlas eligibility, duplicate and coalesced outcomes exercised with Swarm consent, quiet hours and liveness batching. Only eligible candidates reach local policy. No delivery result implies observation or action. |
+| Trusted evidence | Existing identity/capability and Witness adapters | Open | Adapters identified and bound by reference. State-specific attestation ownership validated. Fails closed when verification is absent. |
+| Durable replay and admission | Existing owner-backed persistence seam | Open | Seam selected. Restart, concurrent retry, bounded rate and backpressure behaviour verified before any transport integration. |
+
+Each gate closes only on reviewed evidence in its owning repository. Validation stays offline: no network dispatch, infrastructure, activation or deployment is part of this follow-up. Skills Foundry does not hold the contract or the policy; it records the tracker and may later package a reviewed procedure.
