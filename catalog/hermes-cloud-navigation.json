@@ -1,0 +1,54 @@
+{
+  "name": "hermes-cloud-navigation",
+  "displayName": "Hermes Cloud Navigation",
+  "artifactClass": "skill",
+  "version": "0.3.0",
+  "lifecycleStatus": "tested",
+  "source": {
+    "project": "Hermes Atlas Debian",
+    "snapshotOrCommit": {
+      "state": "known",
+      "sha256": "acf114fc2a303edc98f536a9a5f00c779fa5d003e74c23aee17850cfad97b5fe"
+    },
+    "paths": [
+      "docs/harvests/hermes-2026-12-31.md"
+    ],
+    "harvestedAt": "2026-12-31",
+    "evidenceStatus": "known",
+    "note": "Official CLI references plus derived original learning text; not live provider state."
+  },
+  "lineage": {
+    "predecessor": {
+      "state": "known",
+      "artifact": "Hermes v0.2",
+      "sha256": "acf114fc2a303edc98f536a9a5f00c779fa5d003e74c23aee17850cfad97b5fe"
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "compatibility": {
+    "targets": [
+      "atlas"
+    ],
+    "runtimeRequirements": []
+  },
+  "dependencies": [],
+  "tests": {
+    "status": "local-upstream-structural-validator-and-fixtures-passing",
+    "lastVerified": "2026-12-31"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "not_searched"
+  },
+  "transformationNotes": "Derived plan-only procedure and reference projection. No authority to use cloud services or modify Atlas doctrine."
+}
